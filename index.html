@@ -1,1272 +1,465 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yasir Hamadelnil | Certified SAFe® 6 Agilist, IT Project Manager & Cloud Specialist</title>
-  
-  <meta name="description" content="Executive portfolio of Yasir Hamadelnil, Certified SAFe® 6 Agilist, IT Project Manager & Cloud Infrastructure Delivery Lead with 10+ years directing mission-critical enterprise systems in Canada and globally.">
-  <meta name="keywords" content="IT Project Manager, Cloud Engineer, SAFe 6 Agilist, Systems Administrator, Microsoft Azure, Entra ID, VMware, Toronto, Milton, Ontario">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yasir Hamadelnil | Certified SAFe® 6 Agilist, Senior IT Project Manager &amp; Cloud Infrastructure Specialist</title>
+  <meta name="description" content="Yasir Hamadelnil is a Certified SAFe® 6 Agilist and Senior IT Project Manager with 10+ years running data center redesigns, multi-cloud migrations and enterprise rollouts.">
   <meta name="author" content="Yasir Hamadelnil">
-  
-  <!-- Open Graph Meta -->
-  <meta property="og:title" content="Yasir Hamadelnil | IT Project Manager & Cloud Specialist">
-  <meta property="og:description" content="Certified SAFe® 6 Agilist directing enterprise IT infrastructure, disaster recovery, and multi-cloud delivery.">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta property="og:title" content="Yasir Hamadelnil | Senior IT Project Manager &amp; Cloud Infrastructure Specialist">
+  <meta property="og:description" content="Certified SAFe® 6 Agilist running disaster recovery, multi-cloud and enterprise delivery programs.">
   <meta property="og:type" content="website">
-  
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <meta property="og:image" content="profile.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239D7833'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23FFFFFF'%3EY%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          },
-          colors: {
-            brand: {
-              cyan: '#22d3ee',
-              teal: '#14b8a6',
-              emerald: '#10b981',
-              purple: '#a855f7',
-              blue: '#3b82f6'
-            },
-            dark: {
-              base: '#090d16',
-              surface: '#0f172a',
-              card: '#131e33',
-              cardHover: '#182640',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderHover: 'rgba(34, 211, 238, 0.3)'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0891b2;
-    }
-
-    /* Ambient Glow Effects */
-    .glow-cyan {
-      box-shadow: 0 0 40px -10px rgba(34, 211, 238, 0.25);
-    }
-    .glow-emerald {
-      box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
-    }
-    .glow-card {
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Subtle Animated Grid Background */
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body class="bg-dark-base text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-black">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ========================================================================= -->
-  <!-- 1. STICKY EXECUTIVE NAVIGATION -->
-  <!-- ========================================================================= -->
-  <header class="sticky top-0 z-50 bg-dark-base/85 backdrop-blur-md border-b border-dark-border transition-all">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo / Monogram -->
-      <a href="#" class="flex items-center gap-3.5 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 via-slate-900 to-purple-500/20 border border-cyan-500/40 flex items-center justify-center shadow-lg shadow-cyan-500/10 group-hover:scale-105 transition-transform">
-          <span class="font-mono font-black text-cyan-400 text-sm tracking-wider">YH</span>
-        </div>
-        <div>
-          <div class="font-bold text-white text-sm tracking-tight flex items-center gap-2">
-            Yasir Hamadelnil
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800/60 hidden sm:inline-block">SAFe® 6</span>
-          </div>
-          <div class="text-[11px] text-slate-400">IT Project Manager & Cloud Specialist</div>
-        </div>
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M6 12l6 6 6-6M5 21h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4M15 10h3.5M15 13.5h3.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  </svg>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Yasir Hamadelnil, back to top">
+        <span class="brand__mark" aria-hidden="true">YH</span>
+        <span class="brand__name">Yasir Hamadelnil</span>
       </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium text-slate-300">
-        <a href="#specializations" class="hover:text-cyan-400 transition">Specializations</a>
-        <a href="#case-studies" class="hover:text-cyan-400 transition">Case Studies</a>
-        <a href="#skills" class="hover:text-cyan-400 transition">Skills Matrix</a>
-        <a href="#experience" class="hover:text-cyan-400 transition">Experience</a>
-        <a href="#credentials" class="hover:text-cyan-400 transition">Credentials</a>
-      </nav>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-3">
-        <!-- Contact CTA -->
-        <a href="#contact" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-cyan-500/20 transition-transform hover:scale-[1.02]">
-          <span>Get In Touch</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
+      <ul class="nav__links">
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="btn btn--brass btn--sm" type="button" data-open-drawer>Contact</button>
+        <button class="btn btn--ghost btn--sm nav__burger" type="button" data-open-menu aria-label="Open menu">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
       </div>
-
-    </div>
+    </nav>
   </header>
 
-  <!-- ========================================================================= -->
-  <!-- 2. HERO SECTION -->
-  <!-- ========================================================================= -->
-  <section class="relative pt-16 pb-20 overflow-hidden bg-grid">
-    <!-- Ambient radial glow behind hero -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-cyan-500/10 via-purple-500/10 to-transparent blur-3xl pointer-events-none rounded-full"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Column: Executive Bio & CTAs -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Status Pill -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>AVAILABLE FOR SENIOR IT PM & CLOUD ROLES • GTA & REMOTE</span>
-          </div>
-
-          <!-- Main Title -->
-          <div class="space-y-3">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-              Engineering Resilient Infrastructure. <br>
-              <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-                Leading Agile Delivery.
-              </span>
-            </h1>
-            <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
-              I am an enterprise IT Project Manager and Cloud Infrastructure Specialist with over a decade of hands-on experience directing mission-critical architectures ($0.5M–$2M scope), multi-site disaster recovery, and cross-functional teams across telecommunications, financial services, and retail.
-            </p>
-          </div>
-
-          <!-- Verified Badges Strip -->
-          <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-card border border-dark-border">
-              <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
-              <span class="font-semibold text-white">SAFe® 6 Agilist</span>
-            </div>
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-card border border-dark-border">
-              <i data-lucide="cloud" class="w-4 h-4 text-cyan-400"></i>
-              <span>Microsoft Azure & Entra ID</span>
-            </div>
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-card border border-dark-border">
-              <i data-lucide="server" class="w-4 h-4 text-purple-400"></i>
-              <span>Windows Server (SME) & VMware</span>
-            </div>
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-card border border-dark-border">
-              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
-              <span>Milton, ON (Permanent Resident)</span>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#case-studies" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all hover:scale-105">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Explore Case Studies</span>
-            </a>
-
-            <a href="#contact" class="px-5 py-3.5 rounded-xl bg-dark-card hover:bg-dark-cardHover text-slate-200 font-semibold text-sm border border-dark-border hover:border-cyan-500/50 flex items-center gap-2 transition">
-              <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
-              <span>Direct Enquiry</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/yasir-hamadelnil" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-card hover:bg-dark-cardHover text-slate-300 hover:text-white border border-dark-border transition" title="LinkedIn Profile">
-              <i data-lucide="linkedin" class="w-4 h-4 text-blue-400"></i>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- Right Column: Profile Showcase Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-md">
-            
-            <!-- Glowing background card frame -->
-            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500/30 via-purple-500/20 to-teal-500/30 blur-xl opacity-75"></div>
-
-            <div class="relative rounded-3xl bg-dark-card border border-dark-border p-6 shadow-2xl space-y-6">
-              
-              <!-- Photo Container -->
-              <div class="relative w-full aspect-[4/4.5] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
-                <img src="profile.jpg" onerror="this.src='profile.jpg.jpg'" alt="Yasir Hamadelnil" class="w-full h-full object-cover object-top filter contrast-[1.05]" />
-                
-                <!-- Bottom gradient overlay -->
-                <div class="absolute inset-0 bg-gradient-to-t from-dark-base via-transparent to-transparent opacity-80"></div>
-
-                <!-- Floating Bottom Badge -->
-                <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-dark-surface/90 backdrop-blur-md border border-dark-border text-xs flex items-center justify-between">
-                  <div>
-                    <div class="font-bold text-white">Yasir Hamadelnil</div>
-                    <div class="text-[11px] text-cyan-400 font-mono">SAFe® 6 Agilist • B.IT • PG-Dip</div>
-                  </div>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-950"></span>
-                </div>
-              </div>
-
-              <!-- Quick Highlights Grid -->
-              <div class="grid grid-cols-2 gap-3 text-xs">
-                <div class="p-3 rounded-xl bg-dark-surface/70 border border-dark-border space-y-1">
-                  <div class="text-slate-400 font-medium">Primary Focus</div>
-                  <div class="font-bold text-white flex items-center gap-1.5">
-                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-cyan-400"></i>
-                    <span>IT Project Lead</span>
-                  </div>
-                </div>
-                <div class="p-3 rounded-xl bg-dark-surface/70 border border-dark-border space-y-1">
-                  <div class="text-slate-400 font-medium">Core Stack</div>
-                  <div class="font-bold text-white flex items-center gap-1.5">
-                    <i data-lucide="cloud" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span>Azure & VMware</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Executive KPI Ribbon (4 Metrics) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 pt-10 border-t border-dark-border">
-        
-        <div class="p-5 rounded-2xl bg-dark-card/60 border border-dark-border space-y-1 hover:border-cyan-500/40 transition">
-          <div class="text-3xl sm:text-4xl font-black text-white font-mono">10+ <span class="text-cyan-400 text-2xl">Yrs</span></div>
-          <div class="text-xs font-semibold text-slate-300">Enterprise Systems Delivery</div>
-          <div class="text-[11px] text-slate-400">Full lifecycle SDLC & infrastructure governance</div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-dark-card/60 border border-dark-border space-y-1 hover:border-teal-500/40 transition">
-          <div class="text-3xl sm:text-4xl font-black text-teal-300 font-mono">$0.5M–$2M</div>
-          <div class="text-xs font-semibold text-slate-300">Project Financial Scope</div>
-          <div class="text-[11px] text-slate-400">Delivered within budget and on critical path</div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-dark-card/60 border border-dark-border space-y-1 hover:border-purple-500/40 transition">
-          <div class="text-3xl sm:text-4xl font-black text-purple-300 font-mono">1,000+</div>
-          <div class="text-xs font-semibold text-slate-300">Enterprise Users Migrated</div>
-          <div class="text-[11px] text-slate-400">Zero downtime M365 & Entra ID hybrid sync</div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-dark-card/60 border border-dark-border space-y-1 hover:border-emerald-500/40 transition">
-          <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-mono">99.98%</div>
-          <div class="text-xs font-semibold text-slate-300">High Availability SLA</div>
-          <div class="text-[11px] text-slate-400">Utility-grade disaster recovery architecture</div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 3. STRATEGIC SPECIALIZATIONS (3 CORE PILLARS) -->
-  <!-- ========================================================================= -->
-  <section id="specializations" class="py-20 bg-dark-surface/40 border-t border-b border-dark-border">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-      
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Core Capabilities</span>
-        <h2 class="text-3xl font-extrabold text-white tracking-tight">Strategic Areas of Expertise</h2>
-        <p class="text-sm text-slate-400">
-          Bridging technical architectural depth with executive Agile governance to deliver high-impact enterprise outcomes.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <!-- Pillar 1: Project Management -->
-        <div class="p-8 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/40 transition-all space-y-5 glow-card">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">
-            <i data-lucide="target" class="w-6 h-6"></i>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-lg font-bold text-white">IT Project Management & Agile Governance</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Certified Scaled Agile Framework (SAFe 6 Agilist) and Google PM credentials guiding cross-functional teams (developers, architects, BAs, QA, operations) through the full SDLC.
-            </p>
-          </div>
-          <ul class="text-xs text-slate-300 space-y-2.5 pt-2 border-t border-slate-800">
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> Sprint Planning & Backlog Grooming (Jira / Azure DevOps)</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> Work Breakdown Structure (WBS) & MS Project Schedules</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> Scope Management, Budget Controls & Vendor RFPs</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> Risk Mitigation & Executive Stakeholder Reporting</li>
-          </ul>
-        </div>
-
-        <!-- Pillar 2: Cloud Infrastructure -->
-        <div class="p-8 rounded-3xl bg-dark-card border border-dark-border hover:border-teal-500/40 transition-all space-y-5 glow-card">
-          <div class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center font-bold">
-            <i data-lucide="cloud" class="w-6 h-6"></i>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-lg font-bold text-white">Cloud Platforms & Hybrid Identity</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Comprehensive cloud infrastructure design across Microsoft Azure and Oracle Cloud (OCI). Deep mastery in hybrid identity synchronization for large-scale enterprise estates.
-            </p>
-          </div>
-          <ul class="text-xs text-slate-300 space-y-2.5 pt-2 border-t border-slate-800">
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0"></i> Azure Virtual Machines, VNets & Network Security Groups</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0"></i> Microsoft Entra ID (Azure AD) & Azure AD Connect Sync</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0"></i> Role-Based Access Control (RBAC), MFA & Security Hardening</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-400 shrink-0"></i> Azure SQL Database, Static Web Apps & Serverless Functions</li>
-          </ul>
-        </div>
-
-        <!-- Pillar 3: Systems & Data Center -->
-        <div class="p-8 rounded-3xl bg-dark-card border border-dark-border hover:border-purple-500/40 transition-all space-y-5 glow-card">
-          <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
-            <i data-lucide="server" class="w-6 h-6"></i>
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-lg font-bold text-white">Systems, SAN Fabrics & Disaster Recovery</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Windows Server Subject Matter Expert (SME) with extensive virtualization and storage engineering experience across VMware ESXi, Huawei Dorado all-flash SAN, and HA clusters.
-            </p>
-          </div>
-          <ul class="text-xs text-slate-300 space-y-2.5 pt-2 border-t border-slate-800">
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0"></i> Windows Server (2012–2022) SME & Active Directory DS</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0"></i> VMware vSphere / ESXi Clusters & vCenter Server</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0"></i> Huawei OceanStor Dorado 6000 All-Flash SAN Fabrics</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400 shrink-0"></i> Multi-Site Disaster Recovery (DR) & HA Firewall Clustering</li>
-          </ul>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 4. FEATURED PROJECT CASE STUDIES (FILTERABLE BENTO GRID) -->
-  <!-- ========================================================================= -->
-  <section id="case-studies" class="py-24">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-      
-      <!-- Section Header & Filter Controls -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="space-y-2">
-          <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Enterprise Portfolio</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Featured Case Studies</h2>
-          <p class="text-sm text-slate-400 max-w-xl">
-            Real enterprise engagements demonstrating technical delivery, budget governance, and tangible business metrics.
-          </p>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="flex flex-wrap items-center gap-2" id="project-filters">
-          <button class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition" data-filter="all">All (6)</button>
-          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-dark-card hover:bg-slate-800 text-slate-300 border border-dark-border transition" data-filter="pm">Project Management (3)</button>
-          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-dark-card hover:bg-slate-800 text-slate-300 border border-dark-border transition" data-filter="cloud">Cloud & Infrastructure (3)</button>
-          <button class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-dark-card hover:bg-slate-800 text-slate-300 border border-dark-border transition" data-filter="erp">WMS & ERP (2)</button>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" id="top">
+      <div class="hero__copy">
+        <p class="hero__status"><span class="dot" aria-hidden="true"></span>Open to senior IT PM and cloud roles in the GTA and remote</p>
+        <h1 class="hero__title">
+          <span class="ln"><span>I move enterprise</span></span>
+          <span class="ln"><span>systems without</span></span>
+          <span class="ln"><span>stopping the business.</span></span>
+        </h1>
+        <p class="hero__lede">For 10+ years I have run data center redesigns, multi-cloud migrations and enterprise rollouts for telecom, financial services and retail operators, on schedule and inside budget.</p>
+        <ul class="badges" aria-label="Headline credentials">
+          <li>Certified SAFe® 6 Agilist</li>
+          <li>Senior IT Project Manager</li>
+          <li>Enterprise Cloud Infrastructure</li>
+        </ul>
+        <div class="hero__cta">
+          <a class="btn btn--brass" href="#case-studies">Inspect Case Studies
+            <span class="btn__ico"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <button class="btn btn--ghost" type="button" data-open-drawer>Connect / Book Briefing</button>
         </div>
       </div>
 
-      <!-- Case Studies Bento Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-        
-        <!-- Case Study 1: Data Center DR (Zain) -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="cloud pm">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/60">Telecommunications</span>
-              <span class="text-[11px] font-mono text-emerald-400">99.98% SLA</span>
-            </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition">
-              Multi-Site Data Center Redesign & Disaster Recovery
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Directed enterprise DR deployment for Zain KTN DC to Port Sudan DC, commissioning Huawei Dorado 6000 all-flash SAN array, VMware ESXi compute clusters, optical DWDM links, and 3 firewall HA clusters 100% on schedule.
-            </p>
-          </div>
-          
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Scale:</strong> 1,000+ Enterprise Users • Multi-Site</div>
-              <div><strong class="text-slate-300">Stack:</strong> Huawei OceanStor Dorado 6000, VMware, DWDM</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Huawei SAN</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">VMware ESXi</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">HA Firewalls</span>
-            </div>
-          </div>
+      <figure class="plate">
+        <img src="profile.jpg" width="896" height="1195" alt="Portrait of Yasir Hamadelnil in a dark blazer and round glasses" fetchpriority="high">
+        <figcaption>
+          <span>Yasir Hamadelnil</span>
+          <span>Milton, Ontario</span>
+        </figcaption>
+      </figure>
+
+      <div class="hud shell" role="group" aria-label="Delivery telemetry. Select a figure to see what it measures.">
+        <div class="hud__grid">
+          <button class="hud__cell" type="button" aria-pressed="true" data-read="Enterprise systems work since January 2015, from retail IT administration to telecom program leadership.">
+            <span class="hud__val" data-count="10" data-suffix="+">10+</span>
+            <span class="hud__lab">Years Enterprise Delivery</span>
+          </button>
+          <button class="hud__cell" type="button" aria-pressed="false" data-read="Budgets directed across telecom, finance and retail programs, with individual scopes from $0.5M to $2M.">
+            <span class="hud__val" data-count="1.8" data-dec="1" data-prefix="$" data-suffix="M+">$1.8M+</span>
+            <span class="hud__lab">Budgets Directed</span>
+          </button>
+          <button class="hud__cell" type="button" aria-pressed="false" data-read="Uptime held for core transaction processing on Windows Server and Azure VMs over 12 months at a remittance institution.">
+            <span class="hud__val" data-count="99.9" data-dec="1" data-suffix="%">99.9%</span>
+            <span class="hud__lab">Uptime SLA</span>
+          </button>
+          <button class="hud__cell" type="button" aria-pressed="false" data-read="Phase gates signed off with no open defects carried into the next phase.">
+            <span class="hud__val" data-count="100" data-suffix="%">100%</span>
+            <span class="hud__lab">Zero-Defect Phase-Gate Sign-offs</span>
+          </button>
         </div>
+        <p class="hud__read" aria-live="polite">Enterprise systems work since January 2015, from retail IT administration to telecom program leadership.</p>
+      </div>
+    </section>
 
-        <!-- Case Study 2: WMS & Oracle ERP ($191K / $788K) -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="pm erp">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-800/60">Supply Chain / WMS</span>
-              <span class="text-[11px] font-mono text-cyan-400">$191K WMS Scope</span>
+    <!-- Architecture -->
+    <section class="section wrap" id="architecture" aria-labelledby="h-arch">
+      <header class="head">
+        <h2 id="h-arch">What I am brought in to run</h2>
+        <p>Four disciplines, each backed by a delivered program. Open any one to see the system behind it.</p>
+      </header>
+      <div class="shell">
+        <div class="bento">
+          <a class="tile tile--7" href="#case-wms" data-case="case-wms">
+            <h3>Enterprise Agile Delivery</h3>
+            <p>Bi-weekly sprint planning, standups and retrospectives across distributed engineering teams, with executive burn-down reporting and zero sprint slippage.</p>
+            <div class="wbs" aria-hidden="true">
+              <i style="--s:0;--w:28"></i><i style="--s:18;--w:34"></i><i style="--s:44;--w:22"></i><i style="--s:58;--w:42"></i>
             </div>
-            <h3 class="text-lg font-bold text-white">
-              Enterprise WMS & Oracle ERP Host Integration
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Managed the $191K EPG LFS V9 integration with core Oracle ERP across 4 warehouses, directing FSD/IFD specs, IPsec VPN, EPG TIMESQUARE cockpit, RF handheld terminal scanning (EAN128), and UAT on schedule under a $788K contract.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Scope:</strong> 4 Regional Warehouses • Wall-to-Wall Inventory</div>
-              <div><strong class="text-slate-300">Stack:</strong> EPG LFS V9, Oracle ERP, IPsec VPN, RF Terminals</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">EPG LFS V9</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Oracle ERP</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">FSD / IFD</span>
-            </div>
-          </div>
+            <ul class="tags"><li>SAFe 6</li><li>Scrum</li><li>Kanban</li><li>WBS scheduling</li></ul>
+            <span class="tile__go">See the WMS rollout <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="tile tile--5" href="#case-cloud" data-case="case-cloud">
+            <h3>Multi-Cloud Infrastructure</h3>
+            <p>Azure workloads, Oracle Cloud foundations and Microsoft 365 tenants in production, plus a Proxmox virtualization lab running around the clock.</p>
+            <ul class="tags"><li>Azure</li><li>OCI</li><li>M365 Enterprise</li><li>Proxmox</li></ul>
+            <span class="tile__go">See the identity program <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="tile tile--5" href="#case-ktn" data-case="case-ktn">
+            <h3>Disaster Recovery &amp; Data Center Engineering</h3>
+            <p>All-flash storage, compute clusters and an inter-site optical link, commissioned between Khartoum and Port Sudan 100% on schedule.</p>
+            <ul class="tags"><li>Huawei Dorado 6000</li><li>FC SAN</li><li>Optical DWDM</li></ul>
+            <span class="tile__go">See the DR redesign <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="tile tile--7" href="#case-aidoms" data-case="case-aidoms">
+            <h3>Practical AI &amp; Systems Modernization</h3>
+            <p>Sagittarius AIDOMS coordinates a fleet of specialist agents across seven departments, reporting to one executive dashboard. It runs the operations of my own firm, so every automation is tested on real work first.</p>
+            <ul class="tags"><li>Sagittarius AIDOMS</li><li>Multi-agent automation</li><li>Live dashboards</li></ul>
+            <span class="tile__go">See the AI platform <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
         </div>
+      </div>
+    </section>
 
-        <!-- Case Study 3: M365 & Entra ID (1,000+ Users) -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="cloud pm">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800/60">Enterprise Cloud</span>
-              <span class="text-[11px] font-mono text-emerald-400">100% Adoption</span>
-            </div>
-            <h3 class="text-lg font-bold text-white">
-              Microsoft 365 Enterprise Migration & Hybrid Identity
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Transitioned 1,000+ enterprise users to Microsoft 365 with Azure AD Connect hybrid identity synchronization and Entra ID governance, achieving 100% user adoption on schedule with zero unscheduled business downtime.
-            </p>
-          </div>
+    <!-- Case studies -->
+    <section class="section wrap" id="case-studies" aria-labelledby="h-case">
+      <header class="head">
+        <h2 id="h-case">Four programs, drawn as built</h2>
+        <p>Each drawing shows what was delivered. Select a component to read what it did in the program.</p>
+      </header>
 
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Outcome:</strong> Zero Downtime • Modern Workplace</div>
-              <div><strong class="text-slate-300">Stack:</strong> Microsoft 365, Azure AD Connect, Entra ID, MFA</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">M365 Admin</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Azure AD Connect</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Hybrid Identity</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study 4: Home Express Canada Rollout -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="cloud pm">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800/60">Financial Services</span>
-              <span class="text-[11px] font-mono text-cyan-400">2-Week Launch</span>
-            </div>
-            <h3 class="text-lg font-bold text-white">
-              Canadian Branch Infrastructure & Remittance Delivery
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Planned and launched complete IT and cloud networking for the Mississauga branch within 2 weeks, linking Azure VNets to UK data centers via IPsec VPN and coordinating iOS/Android remittance app releases with 95% first-time UAT pass rate.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Compliance:</strong> 100% Canadian Financial Regulation Compliance</div>
-              <div><strong class="text-slate-300">Stack:</strong> Azure VNets, Windows Server VMs, Azure NSGs, IPsec</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Azure VNets</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Mobile Apps</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">FinTech Security</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study 5: Retail ERP (SAP to Odoo) -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="erp">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-800/60">Retail Franchise</span>
-              <span class="text-[11px] font-mono text-emerald-400">-60% OpEx</span>
-            </div>
-            <h3 class="text-lg font-bold text-white">
-              Corporate ERP Migration (SAP to Odoo 8 / 11)
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Migrated retail operations from SAP to Odoo ERP across 12 branch locations within 9 months, cutting operational software expenses (OpEx) by 60% with zero data loss. Upgraded to Odoo 11 and validated POS terminal compatibility across all stores.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Locations:</strong> 12 Optical Stores & Central Labs • 500+ Staff</div>
-              <div><strong class="text-slate-300">Stack:</strong> Odoo ERP, SAP Migration, POS Terminals, Active Directory</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Odoo ERP</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">SAP Migration</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">POS Hardware</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case Study 6: Cloud-Native Web Platform & PMS -->
-        <div class="project-card p-7 rounded-3xl bg-dark-card border border-dark-border hover:border-cyan-500/50 transition-all space-y-4 glow-card flex flex-col justify-between" data-category="cloud pm">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800/60">Modern Web & Cloud</span>
-              <span class="text-[11px] font-mono text-cyan-400">-25% Latency</span>
-            </div>
-            <h3 class="text-lg font-bold text-white">
-              Cloud-Native Web Platform & Performance Management System
-            </h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Delivered a corporate web platform on Azure Static Web Apps in 4 months with 6 developers, integrating Azure Functions serverless APIs to cut manual workflow time by 25%. Built a cloud PMS on Azure App Services with CI/CD on a $100K budget.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 space-y-1">
-              <div><strong class="text-slate-300">Timeline:</strong> 4 Months • CI/CD Pipelines</div>
-              <div><strong class="text-slate-300">Stack:</strong> Azure Static Web Apps, Functions, App Services, CI/CD</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Azure Static Apps</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Azure Functions</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">CI/CD DevOps</span>
-            </div>
-          </div>
-        </div>
-
+      <div class="tabs" role="tablist" aria-label="Case studies">
+        <button role="tab" id="tab-wms" aria-controls="case-wms" aria-selected="true" type="button"><span>Case 1</span>WMS &amp; logistics</button>
+        <button role="tab" id="tab-ktn" aria-controls="case-ktn" aria-selected="false" tabindex="-1" type="button"><span>Case 2</span>DR data center</button>
+        <button role="tab" id="tab-cloud" aria-controls="case-cloud" aria-selected="false" tabindex="-1" type="button"><span>Case 3</span>Cloud &amp; identity</button>
+        <button role="tab" id="tab-aidoms" aria-controls="case-aidoms" aria-selected="false" tabindex="-1" type="button"><span>Case 4</span>AIDOMS platform</button>
       </div>
 
-    </div>
-  </section>
+      <article class="case shell" id="case-wms" role="tabpanel" aria-labelledby="tab-wms" tabindex="0">
+        <div class="case__in">
+          <div class="case__draw"><div class="stage" data-stage="wms"></div><p class="stage__read" aria-live="polite"></p></div>
+          <div class="case__txt">
+            <h3>Zain Sudan WMS &amp; TIMESQUARE logistics rollout</h3>
+            <p class="case__who">QAST, for Zain Sudan</p>
+            <p>Warehouse operations across four sites needed one system of record, tied directly into the core Oracle ERP.</p>
+            <p>I managed the EPG LFS V9 integration end to end: FSD and IFD specifications, the IPsec VPN, RF handheld terminals scanning EAN128, the TIMESQUARE monitoring cockpit, wall-to-wall inventory reconciliation and UAT.</p>
+            <p>The rollout finished on schedule, under a $788K contract.</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>WMS integration</dt><dd>$191K</dd></div>
+            <div><dt>Total contract</dt><dd>$788K</dd></div>
+            <div><dt>Facilities live</dt><dd>4</dd></div>
+            <div><dt>ERP host</dt><dd>Oracle</dd></div>
+          </dl>
+        </div>
+      </article>
 
-  <!-- ========================================================================= -->
-  <!-- 5. INTERACTIVE TECHNICAL SKILLS MATRIX -->
-  <!-- ========================================================================= -->
-  <section id="skills" class="py-20 bg-dark-surface/40 border-t border-b border-dark-border">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-      
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Enterprise Toolchain</span>
-        <h2 class="text-3xl font-extrabold text-white tracking-tight">Technical Skills Matrix</h2>
-        <p class="text-sm text-slate-400">
-          Comprehensive inventory of verified enterprise platforms, server environments, and governance methodologies.
-        </p>
+      <article class="case shell" id="case-ktn" role="tabpanel" aria-labelledby="tab-ktn" tabindex="0">
+        <div class="case__in">
+          <div class="case__draw"><div class="stage" data-stage="ktn"></div><p class="stage__read" aria-live="polite"></p></div>
+          <div class="case__txt">
+            <h3>KTN DR Khartoum data center redesign</h3>
+            <p class="case__who">QAST, for Zain Sudan</p>
+            <p>A tier-1 telecom operator needed its Khartoum data center rebuilt with a working recovery path to a second site.</p>
+            <p>I directed the multi-site deployment from KTN to the Port Sudan DC, commissioning an all-flash Huawei OceanStor Dorado 6000 FC SAN, VMware ESXi clusters, an optical DWDM inter-DC link and three firewall HA clusters.</p>
+            <p>Every workstream was commissioned on schedule, and the service met its SLA in full.</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>SLA achieved</dt><dd>100%</dd></div>
+            <div><dt>On schedule</dt><dd>100%</dd></div>
+            <div><dt>Firewall HA clusters</dt><dd>3</dd></div>
+            <div><dt>Linked data centers</dt><dd>2</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case shell" id="case-cloud" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0">
+        <div class="case__in">
+          <div class="case__draw"><div class="stage" data-stage="cloud"></div><p class="stage__read" aria-live="polite"></p></div>
+          <div class="case__txt">
+            <h3>Enterprise cloud &amp; identity transformation</h3>
+            <p class="case__who">QAST for Zain Sudan, and Mnour Optics</p>
+            <p>1,000+ people had to move to Microsoft 365 without losing a working day, while on-premises identity stayed in service.</p>
+            <p>I ran the migration with Azure AD Connect hybrid sync into Entra ID, with Intune handling device management. Adoption reached 100% on schedule, with zero unscheduled downtime.</p>
+            <p>The same cost discipline runs back to Mnour Optics, where moving 12 branches from SAP to Odoo cut operational software spend by 60% with zero data loss.</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>Users migrated</dt><dd>1,000+</dd></div>
+            <div><dt>User adoption</dt><dd>100%</dd></div>
+            <div><dt>Unscheduled downtime</dt><dd>Zero</dd></div>
+            <div><dt>OpEx cut, SAP to Odoo</dt><dd>60%</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case shell" id="case-aidoms" role="tabpanel" aria-labelledby="tab-aidoms" tabindex="0">
+        <div class="case__in">
+          <div class="case__draw"><div class="stage" data-stage="aidoms"></div><p class="stage__read" aria-live="polite"></p></div>
+          <div class="case__txt">
+            <h3>Sagittarius IT Services &amp; the AIDOMS AI platform</h3>
+            <p class="case__who">Sagittarius IT Services. We Aim High.</p>
+            <p>A small technology firm needs the coverage of a full operating team without the headcount.</p>
+            <p>AIDOMS is my answer: an autonomous agent fleet organized as seven departments under one orchestrator, from revenue operations to cyber security and governance.</p>
+            <p>A real-time executive dashboard shows the fleet's work in one place, with a person approving what leaves the building.</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>Departments</dt><dd>7</dd></div>
+            <div><dt>Orchestrator</dt><dd>1</dd></div>
+            <div><dt>Executive view</dt><dd>Real time</dd></div>
+            <div><dt>Agents in the fleet</dt><dd>8</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section wrap" id="timeline" aria-labelledby="h-time">
+      <header class="head">
+        <h2 id="h-time">A decade of delivery, by the numbers</h2>
+        <p>Every role, with what changed because of the work.</p>
+      </header>
+
+      <div class="gantt" aria-hidden="true">
+        <div class="gantt__row"><span>Project Manager, QAST</span><i style="--s:63.9;--w:34.7"></i></div>
+        <div class="gantt__row"><span>Coordinator, Home Express</span><i style="--s:71.5;--w:9.7"></i></div>
+        <div class="gantt__row"><span>Team Leader, QAST</span><i style="--s:41.7;--w:22.2"></i></div>
+        <div class="gantt__row"><span>Sysadmin, Mnour Optics</span><i style="--s:0;--w:40.8"></i></div>
+        <div class="gantt__axis"><span>2015</span><span>2018</span><span>2021</span><span>2024</span><span>2027</span></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Category 1 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-cyan-400 font-bold text-sm">
-            <i data-lucide="check-square" class="w-4 h-4"></i>
-            <span>Project Governance & SDLC</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">SAFe® 6 Agilist</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Scrum & Agile</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Waterfall / Hybrid</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Sprint Planning</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">WBS Scheduling</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Jira & Confluence</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Microsoft Project</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure DevOps</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Vendor RFPs</span>
-          </div>
-        </div>
-
-        <!-- Category 2 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-teal-400 font-bold text-sm">
-            <i data-lucide="cloud-rain" class="w-4 h-4"></i>
-            <span>Cloud & Hybrid Identity</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Microsoft Azure</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure VMs</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure VNets</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Microsoft Entra ID</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure AD Connect</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Role-Based Access (RBAC)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure SQL Database</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure Static Apps</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">OCI Foundations</span>
-          </div>
-        </div>
-
-        <!-- Category 3 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-purple-400 font-bold text-sm">
-            <i data-lucide="cpu" class="w-4 h-4"></i>
-            <span>Server OS & Virtualization</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Windows Server (SME)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Active Directory (AD DS)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Group Policy (GPOs)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">VMware vSphere</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">VMware ESXi Clusters</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">VMware vCenter</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Microsoft Hyper-V</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Ubuntu / RHEL Linux</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">DNS, DHCP, IIS</span>
-          </div>
-        </div>
-
-        <!-- Category 4 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-emerald-400 font-bold text-sm">
-            <i data-lucide="database" class="w-4 h-4"></i>
-            <span>SAN Storage & Data Center</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Huawei Dorado 6000 SAN</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Fibre Channel (FC) Fabrics</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">SAN Switch Zoning</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Multi-Site DR Architecture</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Optical DWDM Links</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">HA Firewall Clusters</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">IPsec Site-to-Site VPN</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">UPS & Rack Deployments</span>
-          </div>
-        </div>
-
-        <!-- Category 5 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-amber-400 font-bold text-sm">
-            <i data-lucide="boxes" class="w-4 h-4"></i>
-            <span>Enterprise WMS, ERP & Apps</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">EPG LFS V9 WMS</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">EPG TIMESQUARE Cockpit</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">RF Scanning (EAN128)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Oracle ERP Integration</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Odoo ERP Modules</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">SAP Data Migration</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Interface Flow Design (IFD)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">REST & SOAP Web Services</span>
-          </div>
-        </div>
-
-        <!-- Category 6 -->
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-3">
-          <div class="flex items-center gap-2.5 text-blue-400 font-bold text-sm">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>ITSM, Security & Operations</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">ITIL v3 / v4 Foundation</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Incident & Change Mgmt</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">SLA Governance (98%+)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Root Cause Analysis (RCA)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Standard Runbooks (SOPs)</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Azure Network Security Groups</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Canadian Financial Compliance</span>
-            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-900 text-slate-200 border border-slate-800 font-medium">Hardware Lifecycle Mgmt</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 6. PROFESSIONAL EXPERIENCE WALKTHROUGH -->
-  <!-- ========================================================================= -->
-  <section id="experience" class="py-24">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-      
-      <div class="space-y-2">
-        <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Career Milestones</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Professional Experience</h2>
-        <p class="text-sm text-slate-400 max-w-xl">
-          Demonstrated leadership across telecommunications, international money remittance, and retail enterprise IT.
-        </p>
-      </div>
-
-      <!-- Experience Timeline Container -->
-      <div class="space-y-8 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-slate-800">
-        
-        <!-- Experience 1 -->
-        <div class="relative pl-12 space-y-3">
-          <div class="absolute left-3.5 top-1.5 w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-dark-base"></div>
-          
-          <div class="p-7 rounded-3xl bg-dark-card border border-dark-border space-y-4 glow-card">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-white">IT Project Manager & Infrastructure Delivery Lead</h3>
-                <div class="text-xs font-semibold text-cyan-400">QAST (Kuwaiti Sudanese Holding Company / Zain Telecommunications Contract)</div>
-              </div>
-              <div class="text-xs font-mono px-3 py-1 rounded-lg bg-dark-surface border border-slate-800 text-slate-300">
-                Sept 2022 – Present
-              </div>
-            </div>
-            
-            <p class="text-xs text-slate-400">
-              Leading enterprise infrastructure, technical projects, and systems engineering for Zain Sudan (tier-1 telecom provider serving 1,000+ staff).
-            </p>
-
-            <ul class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800/80">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                <span><strong>Data Center & Disaster Recovery:</strong> Directed multi-site DR deployment from Zain KTN DC to Port Sudan DC, commissioning Huawei Dorado 6000 SAN and VMware clusters 100% on schedule.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                <span><strong>Tier-1 WMS & Oracle Integration:</strong> Managed $191K EPG LFS V9 integration across 4 warehouses, directing FSD/IFD specs, IPsec VPN, and RF terminals on schedule under a $788K contract.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                <span><strong>M365 Enterprise Migration:</strong> Migrated 1,000+ users to Microsoft 365 with Azure AD Connect hybrid identity sync, achieving 100% user adoption on schedule with zero downtime.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-                <span><strong>Agile Delivery Governance:</strong> Led bi-weekly sprint planning, standups, and retrospectives across distributed engineering teams with zero sprint slippage.</span>
-              </li>
+      <ol class="roles">
+        <li class="role">
+          <p class="role__date">Sept 2022 to present</p>
+          <div>
+            <h3>IT Project Manager &amp; Infrastructure Delivery Lead</h3>
+            <p class="role__org">QAST, on the Zain Telecommunications contract. Khartoum and remote.</p>
+            <ul>
+              <li>Directed the KTN to Port Sudan DR deployment, commissioning Dorado 6000 storage, VMware clusters and 3 firewall HA clusters 100% on schedule.</li>
+              <li>Managed the $191K EPG LFS V9 and Oracle ERP integration across 4 warehouses under a $788K contract, on schedule.</li>
+              <li>Migrated 1,000+ users to Microsoft 365 with 100% adoption and zero unscheduled downtime.</li>
+              <li>Delivered a performance management system on Azure App Services with a 6-person team in 6 months on a $100K budget, lifting tracking efficiency 40%.</li>
+              <li>Led an 8-person team deploying Odoo ERP Warehouse in 5 months, lifting inventory tracking efficiency 30%.</li>
+              <li>Shipped the corporate portal on Azure Static Web Apps in 4 months with 6 developers, cutting manual workflow time 25%.</li>
             </ul>
           </div>
-        </div>
-
-        <!-- Experience 2 -->
-        <div class="relative pl-12 space-y-3">
-          <div class="absolute left-3.5 top-1.5 w-3.5 h-3.5 rounded-full bg-teal-400 ring-4 ring-dark-base"></div>
-          
-          <div class="p-7 rounded-3xl bg-dark-card border border-dark-border space-y-4 glow-card">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-white">IT & Project Coordinator / Systems Administrator (Contract)</h3>
-                <div class="text-xs font-semibold text-teal-400">Home Express International Corporation Inc. — Mississauga, ON, Canada</div>
-              </div>
-              <div class="text-xs font-mono px-3 py-1 rounded-lg bg-dark-surface border border-slate-800 text-slate-300">
-                Aug 2023 – Sept 2024
-              </div>
-            </div>
-            
-            <p class="text-xs text-slate-400">
-              Global remittance institution delivering secure cross-border financial transactions across 120+ countries.
-            </p>
-
-            <ul class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800/80">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
-                <span><strong>Canada Branch Infrastructure Rollout:</strong> Planned and deployed complete IT and cloud networking for the Mississauga branch within 2 weeks, linking Azure VNets to UK data centers via IPsec VPN.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
-                <span><strong>Mobile Remittance App Delivery:</strong> Coordinated iOS and Android app deliverables, securing 100% stakeholder sign-off in 3 months with a 95% first-time UAT pass rate.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i>
-                <span><strong>Cloud Security & Compliance:</strong> Enforced network security using Azure NSGs and Entra ID, ensuring 100% compliance with Canadian financial regulations over 12 months.</span>
-              </li>
+        </li>
+        <li class="role">
+          <p class="role__date">Aug 2023 to Sept 2024</p>
+          <div>
+            <h3>IT &amp; Project Coordinator / Systems Administrator (Contract)</h3>
+            <p class="role__org">Home Express International Corporation. Mississauga, Ontario.</p>
+            <ul>
+              <li>Deployed IT and cloud networking for the Mississauga branch in 2 weeks, linking Azure VNets to UK data centers over IPsec VPN.</li>
+              <li>Coordinated iOS and Android remittance app delivery to 100% stakeholder sign-off in 3 months, with a 95% first-time UAT pass rate.</li>
+              <li>Held 99.9% uptime for core transaction processing over 12 months, cutting local downtime 20%.</li>
+              <li>Enforced Azure NSG and Entra ID policy for 100% compliance with Canadian financial regulations over 12 months.</li>
             </ul>
           </div>
-        </div>
-
-        <!-- Experience 3 -->
-        <div class="relative pl-12 space-y-3">
-          <div class="absolute left-3.5 top-1.5 w-3.5 h-3.5 rounded-full bg-purple-400 ring-4 ring-dark-base"></div>
-          
-          <div class="p-7 rounded-3xl bg-dark-card border border-dark-border space-y-4 glow-card">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-white">User Support & Infrastructure Operations Team Leader</h3>
-                <div class="text-xs font-semibold text-purple-400">QAST (Kuwaiti Sudanese Holding Company / Zain Telecommunications Contract)</div>
-              </div>
-              <div class="text-xs font-mono px-3 py-1 rounded-lg bg-dark-surface border border-slate-800 text-slate-300">
-                Jan 2020 – Sept 2022
-              </div>
-            </div>
-
-            <ul class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800/80">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                <span><strong>Helpdesk SLA Governance:</strong> Managed 8 support engineers delivering Tier 1–3 IT services for 1,000+ users, maintaining 98%+ SLA adherence across 700+ monthly incidents.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                <span><strong>ITIL Process Re-engineering:</strong> Implemented ITIL-aligned Incident, Request, and Change Management workflows, boosting ticket resolution efficiency by 50% within 6 months.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
-                <span><strong>SOP Runbooks:</strong> Authored SOP runbooks for Azure administration and desktop troubleshooting, cutting vendor escalations by 50% over 1 year.</span>
-              </li>
+        </li>
+        <li class="role">
+          <p class="role__date">Jan 2020 to Sept 2022</p>
+          <div>
+            <h3>User Support &amp; Infrastructure Operations Team Leader</h3>
+            <p class="role__org">QAST, on the Zain Telecommunications contract. Khartoum.</p>
+            <ul>
+              <li>Managed 8 engineers delivering Tier 1 to 3 support for 1,000+ users, holding 98%+ SLA adherence across 700+ monthly incidents.</li>
+              <li>Introduced ITIL-aligned incident, request and change workflows, improving ticket resolution efficiency 50% in 6 months.</li>
+              <li>Wrote SOP runbooks that sped first-contact resolution 15% and halved vendor escalations in a year.</li>
             </ul>
           </div>
-        </div>
-
-        <!-- Experience 4 -->
-        <div class="relative pl-12 space-y-3">
-          <div class="absolute left-3.5 top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-dark-base"></div>
-          
-          <div class="p-7 rounded-3xl bg-dark-card border border-dark-border space-y-4 glow-card">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-white">System Administrator</h3>
-                <div class="text-xs font-semibold text-slate-300">Mnour Optics — Khartoum, Sudan & Cairo, Egypt</div>
-              </div>
-              <div class="text-xs font-mono px-3 py-1 rounded-lg bg-dark-surface border border-slate-800 text-slate-300">
-                Jan 2015 – Nov 2019
-              </div>
-            </div>
-
-            <ul class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800/80">
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
-                <span><strong>SAP to Odoo 8 Migration:</strong> Migrated retail operations across 12 branch locations within 9 months, cutting operational software expenses (OpEx) by 60% with zero data loss.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
-                <span><strong>Multi-Site Infrastructure:</strong> Administered Windows Server Active Directory and physical server racks across 12 stores, sustaining 99.8% network availability.</span>
-              </li>
+        </li>
+        <li class="role">
+          <p class="role__date">Jan 2015 to Nov 2019</p>
+          <div>
+            <h3>System Administrator</h3>
+            <p class="role__org">Mnour Optics. Khartoum, Sudan and Cairo, Egypt.</p>
+            <ul>
+              <li>Migrated 12 branches from SAP to Odoo 8 in 9 months, cutting operational software spend 60% with zero data loss.</li>
+              <li>Upgraded to Odoo 11 and validated POS compatibility across 12 stores in 3 months.</li>
+              <li>Administered Active Directory, server racks and cabling across 12 stores at 99.8% network availability.</li>
             </ul>
           </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Skills -->
+    <section class="section wrap" id="skills" aria-labelledby="h-skills">
+      <header class="head">
+        <h2 id="h-skills">The working toolkit</h2>
+        <p>Used in production on the programs above, grouped by the job each one does.</p>
+      </header>
+      <div class="shell">
+        <div class="matrix">
+          <section aria-labelledby="sk1">
+            <h3 id="sk1">Systems &amp; Cloud</h3>
+            <ul>
+              <li>Microsoft Azure IaaS and PaaS</li><li>Entra ID and Azure AD Connect</li><li>Microsoft 365 and Intune</li><li>Oracle Cloud Infrastructure</li>
+              <li>Windows Server 2012 to 2022 (SME)</li><li>VMware vSphere, ESXi, vCenter</li><li>Proxmox VE and Hyper-V</li><li>Ubuntu and Red Hat Linux</li>
+              <li>Huawei Dorado 6000, FC SAN</li><li>DWDM, OSPF, IPsec VPN</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sk2">
+            <h3 id="sk2">Delivery &amp; Agile</h3>
+            <ul>
+              <li>SAFe 6, Scrum, Kanban</li><li>Waterfall and hybrid delivery</li><li>Full SDLC management</li><li>WBS and resource planning</li>
+              <li>Budget and financial oversight</li><li>Risk and dependency control</li><li>Vendor RFP and RFQ management</li><li>Jira and Confluence</li>
+              <li>Microsoft Project</li><li>Azure DevOps</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sk3">
+            <h3 id="sk3">Enterprise Applications</h3>
+            <ul>
+              <li>EPG LFS V9 WMS</li><li>EPG TIMESQUARE</li><li>RF scanning (EAN128)</li><li>Oracle ERP integration</li>
+              <li>Odoo ERP administration</li><li>SAP migration</li><li>Azure SQL and MySQL</li><li>REST and SOAP services</li>
+              <li>Interface flow design (IFD)</li><li>Exchange and SharePoint Online</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sk4">
+            <h3 id="sk4">Governance &amp; Compliance</h3>
+            <ul>
+              <li>ITIL v3 and v4 practice</li><li>SLA governance at 98%+</li><li>Incident, problem and change</li><li>Root cause analysis</li>
+              <li>SOPs and runbooks</li><li>RBAC and MFA</li><li>Access auditing</li><li>Server and endpoint hardening</li>
+              <li>Business continuity and DR tests</li><li>Canadian remittance compliance</li>
+            </ul>
+          </section>
         </div>
-
       </div>
+    </section>
 
+    <!-- Credentials -->
+    <section class="section wrap" id="credentials" aria-labelledby="h-cred">
+      <header class="head">
+        <h2 id="h-cred">Credentials and accreditations</h2>
+        <p>Earned and in-progress items are marked, so you can see exactly where each one stands.</p>
+      </header>
+      <div class="shell">
+        <ul class="creds">
+          <li class="cred cred--lead"><h3>Certified SAFe® 6 Agilist</h3><p>Scaled Agile Inc.</p><span class="st st--ok">Earned 2023</span></li>
+          <li class="cred"><h3>Post Graduate Diploma, Business Systems Analysis &amp; Project Management</h3><p>CCBST, Toronto</p><span class="st st--ok">Completed 2025</span></li>
+          <li class="cred"><h3>Oracle Cloud Infrastructure 2023 Foundations Associate</h3><p>Oracle, 1Z0-1085-23</p><span class="st st--ok">Earned 2023</span></li>
+          <li class="cred"><h3>Google Foundations of Project Management</h3><p>Google</p><span class="st st--ok">Earned 2021</span></li>
+          <li class="cred"><h3>ITIL Foundation in IT Service Management</h3><p>AXELOS</p><span class="st st--ok">Earned 2016</span></li>
+          <li class="cred"><h3>MCTS: Windows Server 2008 Active Directory</h3><p>Microsoft</p><span class="st st--ok">Earned 2013</span></li>
+          <li class="cred"><h3>Bachelor of Information Technology</h3><p>The Future University, Khartoum</p><span class="st st--ok">Completed 2012</span></li>
+          <li class="cred"><h3>Microsoft Azure Administrator Associate (AZ-104)</h3><p>Microsoft</p><span class="st st--wip">In progress</span></li>
+          <li class="cred"><h3>PMP® Project Management Professional</h3><p>Project Management Institute</p><span class="st st--wip">Exam prep in progress</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section wrap contact" id="contact" aria-labelledby="h-contact">
+      <div class="contact__lead">
+        <h2 id="h-contact">Have a system that cannot go down? Let's talk it through.</h2>
+        <p>Canadian Permanent Resident based in Milton, Ontario, open to hybrid or onsite work in the GTA and remote roles across Canada.</p>
+        <button class="btn btn--brass" type="button" data-open-drawer>Connect / Book Briefing
+          <span class="btn__ico"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      </div>
+      <div class="shell">
+        <div class="direct">
+          <div class="direct__row"><div><span>Email</span><a data-email-link href="#contact"><span data-email>Loading</span></a></div>
+            <button class="iconbtn" type="button" data-copy="email" aria-label="Copy email address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+          <div class="direct__row"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/yasir-hamadelnil" target="_blank" rel="noopener noreferrer">yasir-hamadelnil</a></div>
+            <svg class="ico ico--mute" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Sagittarius IT Services</p>
+      <p>We Aim High. Precision Tech. Practical AI. Enterprise Reliability.</p>
     </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 7. EDUCATION, CERTIFICATIONS & CREDENTIALS -->
-  <!-- ========================================================================= -->
-  <section id="credentials" class="py-20 bg-dark-surface/40 border-t border-b border-dark-border">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-      
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Verified Credentials</span>
-        <h2 class="text-3xl font-extrabold text-white tracking-tight">Education & Certifications</h2>
-        <p class="text-sm text-slate-400">
-          Academic foundation in Project Management and Computer Science, backed by global vendor certifications.
-        </p>
-      </div>
-
-      <!-- Education Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-2">
-          <div class="text-xs font-mono text-cyan-400">Canada • 2025</div>
-          <h3 class="text-base font-bold text-white">Post Graduate Diploma in Business Systems Analysis & Project Management</h3>
-          <div class="text-xs text-slate-300">Canadian College of Business, Science & Technology (CCBST) • Toronto, ON</div>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-dark-card border border-dark-border space-y-2">
-          <div class="text-xs font-mono text-purple-400">2012</div>
-          <h3 class="text-base font-bold text-white">Bachelor of Information Technology (B.IT)</h3>
-          <div class="text-xs text-slate-300">The Future University • Khartoum, Sudan</div>
-        </div>
-
-      </div>
-
-      <!-- Certifications Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-4">
-        
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="badge-check" class="w-4 h-4 text-cyan-400"></i>
-            <span>Certified SAFe® 6 Agilist</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Scaled Agile Inc. • 2023</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="badge-check" class="w-4 h-4 text-teal-400"></i>
-            <span>Oracle Cloud (OCI) Foundations</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Oracle (1Z0-1085-23) • 2023</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="badge-check" class="w-4 h-4 text-amber-400"></i>
-            <span>Google Project Management</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Google • 2021</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="badge-check" class="w-4 h-4 text-blue-400"></i>
-            <span>ITIL Foundation in ITSM</span>
-          </div>
-          <div class="text-[11px] text-slate-400">AXELOS • 2016</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="badge-check" class="w-4 h-4 text-purple-400"></i>
-            <span>Microsoft MCTS Active Directory</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Microsoft • 2013</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
-            <span>Azure Administrator (AZ-104)</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Candidate / In Progress</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
-            <span>PMP® (Exam Candidate)</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Project Management Institute</div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-dark-card border border-dark-border space-y-1">
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
-            <span>TMU Workplace Communication</span>
-          </div>
-          <div class="text-[11px] text-slate-400">Toronto Metropolitan Univ • 2023</div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 8. CONTACT & EXECUTIVE ENQUIRY SECTION -->
-  <!-- ========================================================================= -->
-  <section id="contact" class="py-24 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Column: Direct Contacts -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="space-y-2">
-            <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-widest">Connect Directly</span>
-            <h2 class="text-3xl font-extrabold text-white tracking-tight">Let's Discuss Enterprise Delivery</h2>
-            <p class="text-sm text-slate-400">
-              Open to senior roles in IT Project Management, Cloud & Systems Leadership across the Greater Toronto Area (Hybrid/Onsite) and Remote Canada.
-            </p>
-          </div>
-
-          <!-- Contact Details Cards -->
-          <div class="space-y-3 text-xs">
-            
-            <a href="#contact-form" class="p-4 rounded-2xl bg-dark-card border border-dark-border hover:border-cyan-500/50 flex items-center gap-3.5 transition group">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold shrink-0">
-                <i data-lucide="message-square" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="text-slate-400 font-medium">Direct Enquiry</div>
-                <div class="text-white font-bold group-hover:text-cyan-400 transition">Submit Executive Enquiry</div>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/yasir-hamadelnil" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-dark-card border border-dark-border hover:border-blue-500/50 flex items-center gap-3.5 transition group">
-              <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold shrink-0">
-                <i data-lucide="linkedin" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="text-slate-400 font-medium">LinkedIn Network</div>
-                <div class="text-white font-bold group-hover:text-blue-400 transition">linkedin.com/in/yasir-hamadelnil</div>
-              </div>
-            </a>
-
-            <div class="p-4 rounded-2xl bg-dark-card border border-dark-border flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold shrink-0">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="text-slate-400 font-medium">Work Authorization</div>
-                <div class="text-white font-bold">Canadian Permanent Resident</div>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-dark-card border border-dark-border flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="text-slate-400 font-medium">Location</div>
-                <div class="text-white font-bold">Milton, ON, Canada (Halton / GTA)</div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Right Column: Interactive Contact Form -->
-        <div class="lg:col-span-7">
-          <div class="p-8 sm:p-10 rounded-3xl bg-dark-card border border-dark-border shadow-2xl space-y-6 glow-card">
-            
-            <div class="space-y-1">
-              <h3 class="text-xl font-bold text-white">Send Direct Enquiry</h3>
-              <p class="text-xs text-slate-400">Fill out this quick form to initiate an introductory conversation.</p>
-            </div>
-
-            <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1">
-                  <label class="text-xs font-semibold text-slate-300">Your Name *</label>
-                  <input type="text" id="contact-name" required placeholder="e.g. Sarah Jenkins" class="w-full bg-dark-base border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
-                </div>
-                <div class="space-y-1">
-                  <label class="text-xs font-semibold text-slate-300">Your Email *</label>
-                  <input type="email" id="contact-email" required placeholder="s.jenkins@company.com" class="w-full bg-dark-base border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-300">Subject / Role Inquiry *</label>
-                <input type="text" id="contact-subject" required placeholder="e.g. IT Project Manager Opportunity / Technical Architecture" class="w-full bg-dark-base border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-300">Message *</label>
-                <textarea id="contact-message" required rows="4" placeholder="Hello Yasir, we are interested in discussing your experience with enterprise systems..." class="w-full bg-dark-base border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"></textarea>
-              </div>
-
-              <!-- Dispatch Channel Selection -->
-              <div class="space-y-1.5 pt-1">
-                <label class="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                  <span>Send via:</span>
-                  <span class="text-[10px] text-slate-500 font-normal">Choose your preferred provider</span>
-                </label>
-                <div class="grid grid-cols-3 gap-2">
-                  <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-dark-base border border-slate-700 cursor-pointer hover:border-cyan-500/50 transition text-[11px] text-slate-300 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/10 has-[:checked]:text-cyan-300">
-                    <input type="radio" name="send-channel" value="gmail" checked class="hidden">
-                    <span class="font-medium">Gmail (Web)</span>
-                  </label>
-                  <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-dark-base border border-slate-700 cursor-pointer hover:border-cyan-500/50 transition text-[11px] text-slate-300 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/10 has-[:checked]:text-cyan-300">
-                    <input type="radio" name="send-channel" value="outlook" class="hidden">
-                    <span class="font-medium">Outlook (Web)</span>
-                  </label>
-                  <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl bg-dark-base border border-slate-700 cursor-pointer hover:border-cyan-500/50 transition text-[11px] text-slate-300 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/10 has-[:checked]:text-cyan-300">
-                    <input type="radio" name="send-channel" value="default" class="hidden">
-                    <span class="font-medium">Default App</span>
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" id="btn-submit-contact" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.01]">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Send Message</span>
-              </button>
-            </form>
-
-            <div id="contact-success" class="hidden p-5 rounded-2xl bg-dark-base/90 border border-cyan-500/40 text-slate-200 text-xs space-y-3 shadow-xl">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2 text-emerald-400 font-bold">
-                  <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
-                  <span>Enquiry formatted & dispatched</span>
-                </div>
-                <span class="text-[10px] font-mono text-cyan-400">Direct Delivery</span>
-              </div>
-              <p class="text-[11px] text-slate-400">
-                If your email composer didn't open automatically, use any direct channel below:
-              </p>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                <a id="link-gmail" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 text-center font-semibold text-[11px] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="external-link" class="w-3 h-3"></i>
-                  <span>Gmail Web</span>
-                </a>
-                <a id="link-outlook" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 text-center font-semibold text-[11px] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="external-link" class="w-3 h-3"></i>
-                  <span>Outlook Web</span>
-                </a>
-                <a id="link-default" href="#" class="px-2.5 py-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-center font-semibold text-[11px] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="mail" class="w-3 h-3"></i>
-                  <span>Mail App</span>
-                </a>
-                <button type="button" id="btn-copy-msg" onclick="copyPreparedEnquiry()" class="px-2.5 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-center font-semibold text-[11px] transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="copy" class="w-3 h-3"></i>
-                  <span id="copy-btn-text">Copy Text</span>
-                </button>
-              </div>
-              <div id="copy-toast" class="hidden text-[10px] text-emerald-400 font-mono text-center pt-1">
-                ✓ Full enquiry & recipient copied to clipboard!
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 9. FOOTER -->
-  <!-- ========================================================================= -->
-  <footer class="bg-dark-base border-t border-dark-border py-12">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-400">
-      
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-dark-card border border-dark-border flex items-center justify-center font-mono font-bold text-cyan-400 text-xs">
-          YH
-        </div>
-        <div>
-          <div class="font-bold text-white">Yasir Hamadelnil</div>
-          <div class="text-[11px] text-slate-500">Certified SAFe® 6 Agilist • IT Project Manager</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-6">
-        <a href="#specializations" class="hover:text-cyan-400 transition">Specializations</a>
-        <a href="#case-studies" class="hover:text-cyan-400 transition">Case Studies</a>
-        <a href="#skills" class="hover:text-cyan-400 transition">Skills</a>
-        <a href="#credentials" class="hover:text-cyan-400 transition">Credentials</a>
-        <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
-      </div>
-
-      <div class="text-[11px] font-mono text-slate-500">
-        © 2026 Yasir Hamadelnil. All Rights Reserved.
-      </div>
-
-    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
   </footer>
 
-  <!-- ========================================================================= -->
-  <!-- 10. CLIENT-SIDE INTERACTION SCRIPT -->
-  <!-- ========================================================================= -->
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+  <!-- Mobile menu -->
+  <dialog class="menu" id="menu" aria-label="Site menu">
+    <div class="menu__top">
+      <span class="brand__mark" aria-hidden="true">YH</span>
+      <button class="iconbtn" type="button" data-close aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ul>
+      <li style="--i:0"><a href="#architecture">Architecture</a></li>
+      <li style="--i:1"><a href="#case-studies">Case Studies</a></li>
+      <li style="--i:2"><a href="#timeline">Timeline</a></li>
+      <li style="--i:3"><a href="#skills">Skills</a></li>
+      <li style="--i:4"><a href="#credentials">Credentials</a></li>
+      <li style="--i:5"><a href="#contact">Contact</a></li>
+    </ul>
+  </dialog>
 
-    // Project Filter Functionality
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+  <!-- Contact drawer -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__in">
+      <div class="drawer__top">
+        <h2 id="drawer-title">Book a briefing</h2>
+        <button class="iconbtn" type="button" data-close aria-label="Close contact drawer"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="drawer__sub">Tell me about the role or program. This composes an email to me in the app you choose, so nothing is stored on this site.</p>
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Toggle active button style
-        filterBtns.forEach(b => {
-          b.classList.remove('active', 'bg-cyan-500', 'text-slate-950');
-          b.classList.add('bg-dark-card', 'text-slate-300');
-        });
-        btn.classList.add('active', 'bg-cyan-500', 'text-slate-950');
-        btn.classList.remove('bg-dark-card', 'text-slate-300');
+      <div class="quick">
+        <button class="chip" type="button" data-copy="email"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copy email</button>
+        <a class="chip" href="https://www.linkedin.com/in/yasir-hamadelnil" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
 
-        const filter = btn.getAttribute('data-filter');
+      <form id="lead" novalidate>
+        <div class="field"><label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="field"><label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+        <div class="field"><label for="f-subject">Role or program</label>
+          <input id="f-subject" name="subject" type="text" required aria-describedby="e-subject"><p class="err" id="e-subject"></p></div>
+        <div class="field"><label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="4" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+        <fieldset class="seg"><legend>Compose in</legend>
+          <label><input type="radio" name="channel" value="gmail" checked><span>Gmail</span></label>
+          <label><input type="radio" name="channel" value="outlook"><span>Outlook</span></label>
+          <label><input type="radio" name="channel" value="mailto"><span>Mail app</span></label>
+        </fieldset>
+        <button class="btn btn--brass btn--full" type="submit">Compose email</button>
+      </form>
 
-        projectCards.forEach(card => {
-          const categories = card.getAttribute('data-category') || '';
-          if (filter === 'all' || categories.includes(filter)) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+      <div class="done" id="lead-done" hidden tabindex="-1">
+        <p class="done__t">Your draft is ready to send</p>
+        <p>It should have opened in your chosen app. If it did not, open it here:</p>
+        <div class="quick">
+          <a class="chip" id="l-gmail" target="_blank" rel="noopener noreferrer" href="#">Gmail</a>
+          <a class="chip" id="l-outlook" target="_blank" rel="noopener noreferrer" href="#">Outlook</a>
+          <a class="chip" id="l-mailto" href="#">Mail app</a>
+          <button class="chip" type="button" id="l-copy">Copy message</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
-        lucide.createIcons();
-      });
-    });
-
-    // Contact Form Handler & Multi-Channel Dispatcher
-    let lastPreparedPayload = '';
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const subject = document.getElementById('contact-subject').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-
-      // Obfuscated recipient decoded in runtime memory
-      const recipient = atob('eWFzaXIuaGFtYWRlbG5pbEBnbWFpbC5jb20=');
-      const formattedSubject = `[Portfolio Inquiry] ${subject}`;
-      const formattedBody = `Name: ${name}\nEmail: ${email}\nRole / Subject: ${subject}\n\nMessage:\n${message}\n\n---\nSent via Yasir Hamadelnil Executive Portfolio`;
-
-      // Store payload for clipboard copy button
-      lastPreparedPayload = `To: ${recipient}\nSubject: ${formattedSubject}\n\n${formattedBody}`;
-
-      // Build target URIs
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(formattedBody)}`;
-      const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(recipient)}&subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(formattedBody)}`;
-      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(formattedBody)}`;
-
-      // Wire fallback action links
-      document.getElementById('link-gmail').href = gmailUrl;
-      document.getElementById('link-outlook').href = outlookUrl;
-      document.getElementById('link-default').href = mailtoUrl;
-
-      // Reveal status panel
-      const successBox = document.getElementById('contact-success');
-      successBox.classList.remove('hidden');
-      lucide.createIcons();
-
-      // Detect selected channel
-      const selectedChannel = document.querySelector('input[name="send-channel"]:checked')?.value || 'gmail';
-
-      if (selectedChannel === 'gmail') {
-        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-      } else if (selectedChannel === 'outlook') {
-        window.open(outlookUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        // Safe default client dispatch without creating blank popup tabs
-        const tempLink = document.createElement('a');
-        tempLink.href = mailtoUrl;
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-      }
-    }
-
-    function copyPreparedEnquiry() {
-      if (!lastPreparedPayload) return;
-      navigator.clipboard.writeText(lastPreparedPayload).then(() => {
-        const toast = document.getElementById('copy-toast');
-        const btnText = document.getElementById('copy-btn-text');
-        if (toast) toast.classList.remove('hidden');
-        if (btnText) btnText.textContent = 'Copied!';
-        setTimeout(() => {
-          if (toast) toast.classList.add('hidden');
-          if (btnText) btnText.textContent = 'Copy Text';
-        }, 3000);
-      }).catch(() => {
-        // Fallback for non-secure contexts if needed
-        const ta = document.createElement('textarea');
-        ta.value = lastPreparedPayload;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        const toast = document.getElementById('copy-toast');
-        if (toast) toast.classList.remove('hidden');
-      });
-    }
-  </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
