@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 02: Enterprise Active Directory Security &amp; Threat Detection Environment | Yasir Hamadelnil</title>
+  <meta name="description" content="A strictly isolated cybersecurity and threat-detection lab modeling enterprise Active Directory hardening, centralized Wazuh SIEM ingestion, Sysmon endpoint telemetry, vulnerability management, and structured incident response.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 02 · Networking &amp; Security</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Networking &amp; Security</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Active Directory Security &amp; Threat Detection Environment</h1>
+      <p class="lab-hero__sub">A strictly isolated cybersecurity and threat-detection lab modeling enterprise Active Directory hardening, centralized Wazuh SIEM ingestion, Sysmon endpoint telemetry, vulnerability management, and structured incident response.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Active Directory</li><li>Wazuh SIEM</li><li>Sysmon</li><li>Greenbone</li><li>Wireshark</li><li>Atomic Red Team</li><li>Windows Server</li><li>Ubuntu Server</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Demonstrates practical Blue Team engineering, Windows Event Log correlation, Active Directory tiering, and disciplined incident investigation for IT Operations, Infrastructure Security, and Security-conscious Systems Administration roles.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Many corporate Active Directory environments suffer from overly permissive service accounts, unmonitored PowerShell execution, flat network access, and fragmented event logs that delay detection of credential abuse or lateral movement.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Build an air-gapped / host-only Active Directory security lab with dual domain controllers and Windows endpoints.</li><li>Deploy Wazuh Manager/Indexer/Dashboard on Ubuntu Server and stream Sysmon + Windows Security logs from all Windows hosts.</li><li>Configure custom Wazuh detection rules for Kerberoasting indicators, brute-force authentication, privileged group changes, and encoded PowerShell.</li><li>Run credentialed Greenbone Community Edition vulnerability assessments and document remediation workflows.</li><li>Execute controlled Atomic Red Team adversary emulation strictly inside the isolated lab and author incident response playbooks.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Tuning Sysmon configuration (SwiftOnSecurity / Olaf Hartong baseline) to capture high-signal telemetry without flooding Wazuh storage.</li><li>Ensuring zero network leakage from the isolated security lab segment onto production or home networks.</li><li>Correlating multi-source artifacts (Windows Security Event IDs 4625/4728/4769, Sysmon Event IDs 1/3/10, and Wireshark pcaps) into concise incident reports.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>The parameters below represent simulated corporate security assumptions used to design lab detection rules, log retention, and escalation playbooks.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Meridian Financial Services (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Scope</dt><dd>2 Domain Controllers · 2 Member Endpoints · 1 SIEM Node</dd></div>
+        <div class="assump"><dt>Isolation Boundary</dt><dd>Host-Only Proxmox Bridge (vmbr2 · 172.16.20.0/24 · No WAN Route)</dd></div>
+        <div class="assump"><dt>Detection Focus</dt><dd>MITRE ATT&amp;CK Credential Access, Privilege Escalation &amp; Execution</dd></div>
+        <div class="assump"><dt>Telemetry Sources</dt><dd>Windows Security, PowerShell ScriptBlock (4104), Sysmon, Packet Capture</dd></div>
+        <div class="assump"><dt>Governance Model</dt><dd>Least Privilege · Tiered Admin Accounts · Documented IR Playbooks</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Complete L2/L3 network isolation so controlled Atomic Red Team tests can never affect external hosts.</li><li>Real-time SIEM alerting on Event IDs 4625 (failed logon), 4728/4732 (privileged group modification), 4769 (RC4 TGS requests), and 4104 (suspicious PowerShell).</li><li>Baseline vulnerability scan via Greenbone before and after GPO hardening to measure risk reduction.</li><li>Repeatable incident response triage templates capturing timeline, affected accounts, containment, and eradication steps.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Every Windows domain controller and endpoint sits inside an isolated Proxmox bridge with no outbound routing. Wazuh agents forward Sysmon and Windows Security events over TLS to the Ubuntu SIEM server, while Greenbone scans internal lab hosts and Wireshark captures traffic on mirror/endpoint interfaces.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph ISOLATED["Strictly Isolated Security Lab VLAN"]
+    AD["Active Directory Domain (2 DCs)"]
+    ENDP["Windows Endpoints (Sysmon + Wazuh)"]
+    SIM["Controlled Atomic Red Team Tests"]
+  end
+  subgraph SOC["Monitoring & Vulnerability Plane"]
+    WAZ["Wazuh SIEM & Dashboard"]
+    GVM["Greenbone Vulnerability Scanner"]
+    PCAP["Wireshark Packet Analysis"]
+  end
+  SIM --> ENDP
+  AD -->|"Security & AD Logs"| WAZ
+  ENDP -->|"Sysmon + PowerShell 4104"| WAZ
+  GVM -.->|"Scheduled Internal Scans"| AD
+  GVM -.->|"Scheduled Internal Scans"| ENDP
+  PCAP -.->|"Protocol Inspection"| AD</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph SEG["Isolated Bridge vmbr2 (172.16.20.0/24 · Air-Gapped)"]
+    DC1["SEC-DC01 · Windows Server<br/>AD DS / Sysmon / Wazuh Agent"]
+    DC2["SEC-DC02 · Windows Server<br/>Secondary AD DS / Wazuh Agent"]
+    WS1["WS-FIN01 · Windows Endpoint<br/>Standard User + Atomic Red Team"]
+    WS2["WS-ADM01 · Windows Admin Workstation<br/>Privileged Account + Wireshark"]
+    SIEM["SOC01 · Ubuntu Server<br/>Wazuh Manager + Indexer + Dashboard"]
+    SCAN["SCAN01 · Ubuntu Server<br/>Greenbone Community Edition"]
+  end
+  DC1 <-->|"AD Replication"| DC2
+  DC1 -->|"TCP 1514 TLS"| SIEM
+  DC2 -->|"TCP 1514 TLS"| SIEM
+  WS1 -->|"Sysmon EID 1/3/10 + PS 4104"| SIEM
+  WS2 -->|"Admin Logon EID 4672"| SIEM
+  SCAN -.->|"Authenticated SMB/Port Scan"| DC1
+  SCAN -.->|"Authenticated SMB/Port Scan"| WS1</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> All offensive emulation (Atomic Red Team) and vulnerability scans (Greenbone) are strictly confined to the isolated vmbr2 lab subnet with zero routing to external networks.</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Windows Server &amp; Active Directory</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Multi-DC identity target with tiered admin policies &amp; audit GPOs</td>
+            <td>SEC-DC01, SEC-DC02</td>
+            <td>Microsoft 180-Day Evaluation</td>
+            <td>Primary enterprise identity plane targeted in real corporate intrusions.</td>
+          </tr>
+          <tr>
+            <td>Windows Endpoints</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Simulated user &amp; admin workstations running Sysmon and agents</td>
+            <td>WS-FIN01, WS-ADM01</td>
+            <td>Microsoft Evaluation</td>
+            <td>Reproduces realistic endpoint telemetry and privilege boundaries.</td>
+          </tr>
+          <tr>
+            <td>Wazuh (Manager, Indexer, Dashboard)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Centralized SIEM log ingestion, correlation rules &amp; alerting</td>
+            <td>SOC01 (Ubuntu Server)</td>
+            <td>Open Source (GPLv2 / Apache 2.0)</td>
+            <td>Full-featured open-source SIEM with native Windows Event &amp; MITRE ATT&amp;CK mapping.</td>
+          </tr>
+          <tr>
+            <td>Sysinternals Sysmon</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Deep process creation, network connection, and LSASS access logging</td>
+            <td>All Windows Lab Hosts</td>
+            <td>Freeware (Microsoft Sysinternals)</td>
+            <td>Captures command-line and process-tree telemetry missing from default Windows logs.</td>
+          </tr>
+          <tr>
+            <td>Greenbone Community Edition</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Internal vulnerability scanning and GPO hardening verification</td>
+            <td>SCAN01 (Ubuntu Server)</td>
+            <td>Open Source (GPL)</td>
+            <td>Industry-recognized open-source vulnerability scanner for before/after remediation.</td>
+          </tr>
+          <tr>
+            <td>Wireshark</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Deep packet capture for Kerberos, SMB, LDAP, and DNS inspection</td>
+            <td>WS-ADM01 / SOC01</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Essential for validating encryption, SMB signing, and detecting cleartext traffic.</td>
+          </tr>
+          <tr>
+            <td>Atomic Red Team</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Repeatable, scoped MITRE ATT&amp;CK test triggers inside isolated lab</td>
+            <td>WS-FIN01 (Isolated Only)</td>
+            <td>Open Source (MIT)</td>
+            <td>Provides controlled, auditable validation of Wazuh detection rules without malware.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Isolated host-only Proxmox bridge (vmbr2) with no external gateway, Proxmox VE 9.1.4 host, Windows Server/Client Evaluation ISOs, and Ubuntu Server LTS.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Hardened Multi-DC Identity &amp; Advanced Audit Policy</h3>
+          </div>
+          <p>Deploy SEC-DC01 and SEC-DC02 with separated standard vs. privileged accounts and enable granular Windows Advanced Audit Policy and PowerShell ScriptBlock Logging via GPO.</p>
+          <ul class="lab-list"><li>Separate daily user accounts from Tier-0 admin accounts (adm-* prefix) and place privileged users in the Protected Users group.</li><li>Enable Advanced Audit Policy GPO: Logon/Logoff, Account Management, Directory Service Access, and Process Creation (with command-line auditing).</li><li>Enable PowerShell Module Logging and ScriptBlock Logging (Event ID 4104) across all Windows hosts.</li><li>Deploy Sysmon using a tuned modular XML config targeting process creation, network connections, and registry persistence.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Sysmon &amp; Audit Validation (Windows Endpoint)
+sysmon64.exe -accepteula -i sysmonconfig-lab.xml
+auditpol /get /category:&quot;Account Logon&quot;,&quot;Logon/Logoff&quot;,&quot;Account Management&quot;
+Get-WinEvent -LogName &quot;Microsoft-Windows-Sysmon/Operational&quot; -MaxEvents 5 | Select-Object TimeCreated, Id, Message</code></pre>
+          <p><b>Validation:</b> Confirm Sysmon service is running and Event IDs 1 (Process Create) and 4104 (PowerShell ScriptBlock) populate locally.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Wazuh SIEM Deployment &amp; Custom AD Detection Rules</h3>
+          </div>
+          <p>Deploy Wazuh all-in-one stack on SOC01, enroll all Windows hosts with agent authentication, and configure custom local_rules.xml alerts for AD abuse patterns.</p>
+          <ul class="lab-list"><li>Install Wazuh Indexer, Manager, and Dashboard on SOC01; restrict web dashboard strictly to lab management access.</li><li>Configure ossec.conf on Windows agents to collect Security, System, Sysmon/Operational, and PowerShell/Operational channels.</li><li>Author custom Wazuh rules raising high-severity alerts on Event ID 4728 (Domain Admins addition), Event ID 4769 with RC4 encryption (0x17), and encoded PowerShell (-enc/-EncodedCommand).</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code>&lt;!-- Sanitized Wazuh Custom Rule Snippet (/var/ossec/etc/rules/local_rules.xml) --&gt;
+&lt;group name=&quot;local,ad_security,&quot;&gt;
+  &lt;rule id=&quot;100110&quot; level=&quot;12&quot;&gt;
+    &lt;if_sid&gt;60103&lt;/if_sid&gt;
+    &lt;field name=&quot;win.system.eventID&quot;&gt;^4728$|^4732$&lt;/field&gt;
+    &lt;field name=&quot;win.eventdata.targetUserName&quot;&gt;Domain Admins|Enterprise Admins&lt;/field&gt;
+    &lt;description&gt;AD Security: Privileged group membership modified&lt;/description&gt;
+    &lt;mitre&gt;&lt;id&gt;T1098&lt;/id&gt;&lt;/mitre&gt;
+  &lt;/rule&gt;
+&lt;/group&gt;</code></pre>
+          <p><b>Validation:</b> Run wazuh-logtest against sample Event ID 4728 JSON and confirm Rule 100110 fires at level 12 with MITRE T1098 tag.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>Greenbone Baseline Scanning &amp; Controlled Detection Testing</h3>
+          </div>
+          <p>Run baseline vulnerability scans with Greenbone, remediate high findings (SMB signing, LLMNR/NBT-NS), and validate alerts using controlled Atomic Red Team tests.</p>
+          <ul class="lab-list"><li>Execute baseline Greenbone scan against SEC-DC01 and WS-FIN01 and export initial finding counts.</li><li>Apply hardening GPOs disabling LLMNR, enforcing SMBv2/v3 signing, and tightening NTLM policies; re-scan to verify closure.</li><li>Run scoped Atomic Red Team PowerShell and account discovery tests on isolated WS-FIN01 and verify alert fidelity in Wazuh.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Controlled Lab Detection Test (Isolated WS-FIN01 Only)
+# Simulates MITRE T1059.001 encoded command visibility without malicious payload
+$cmd = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes(&quot;Write-Output 'Lab Telemetry Test'&quot;))
+powershell.exe -NoProfile -EncodedCommand $cmd</code></pre>
+          <p><b>Validation:</b> Confirm Wazuh Dashboard alerts within 30 seconds displaying decoded PowerShell ScriptBlock (Event ID 4104) and Sysmon Process Create (Event ID 1).</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>High Wazuh alert volume from noisy Sysmon rules can fill lab disks quickly; configure explicit exclusions for trusted OS background paths and enforce Indexer retention policies.</li><li>Clock skew greater than 5 minutes breaks Kerberos authentication and misaligns SIEM timelines; point all lab hosts to SEC-DC01 NTP.</li><li>Verify Windows Firewall on SOC01 permits TCP 1514 (agent events) and 1515 (enrollment) strictly from 172.16.20.0/24.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Password Spray &amp; Brute-Force Authentication Burst</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A compromised lab workstation attempts rapid authentication failures against multiple Finance user accounts.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Multiple Event ID 4625 failures accumulate across domain controllers from a single internal source IP.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Filter Wazuh authentication dashboard by Event ID 4625 and source IP; cross-check lockout events (Event ID 4740) and Wireshark Kerberos pre-auth error traffic.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Isolate source endpoint in lab, verify lockout policy triggered cleanly, reset targeted test account credentials, and document source host triage.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Wazuh correlation rule triggers aggregated brute-force alert and zero unauthorized Event ID 4624 logons occurred.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Correlating low-and-slow failed logins across multiple usernames catches password spraying that single-account lockout policies miss.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>Unauthorized Addition to Domain Admins Group</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated privilege escalation test adds a standard user account to the Domain Admins security group.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>An unapproved Tier-0 privilege change creates immediate full-forest compromise risk.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Wazuh Rule 100110 alert containing Event ID 4728, SubjectUserName (actor), MemberName (added user), and timestamp; correlate with logon session ID.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Remove unauthorized member immediately, revoke active Kerberos TGTs, audit actor account activity via Sysmon process history, and verify Protected Users enforcement.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Get-ADGroupMember &quot;Domain Admins&quot; matches approved baseline and removal generates audited Event ID 4729.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Real-time alerting on Tier-0 group changes turns silent persistence into an immediately actionable incident.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Encoded PowerShell Reconnaissance Execution</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated attacker invokes an obfuscated PowerShell command on WS-FIN01 to enumerate domain trusts and shares.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Base64-encoded command lines obscure intent from casual log inspection.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Correlate Sysmon Event ID 1 (parent process, command line) with PowerShell Event ID 4104 (de-obfuscated script block text) inside Wazuh.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Document decoded script actions, verify Constrained Language Mode GPO coverage for non-IT users, and isolate host for artifact review.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify Event ID 4104 logged the complete readable script body and Constrained Language Mode blocks unauthorized .NET invocation.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>ScriptBlock Logging paired with Sysmon parent-child process trees eliminates obfuscation blind spots.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Kerberoasting TGS Request Anomaly (RC4 Encryption Downgrade)</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A lab account requests Kerberos service tickets (TGS) for multiple Service Principal Names using weak RC4 encryption (0x17).</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Offline cracking of weak service account hashes could expose privileged application identities.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Event ID 4769 on SEC-DC01 filtering Ticket Encryption Type = 0x17 and non-machine Service Names; inspect Wireshark Kerberos TGS-REQ/TGS-REP frames.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Migrate simulated service accounts to Group Managed Service Accounts (gMSA) with 120-character rotating passwords and enforce AES-256 Kerberos encryption via GPO.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Re-run test query and verify AES-256 (0x12) enforcement and gMSA authentication continuity.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Replacing static service account passwords with gMSAs neutralizes Kerberoasting structurally.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Greenbone Vulnerability Finding: Unsigned SMB &amp; LLMNR Exposure</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Initial authenticated Greenbone scan flags SMB signing not required and active LLMNR multicast name resolution on Windows endpoints.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Unsigned SMB and LLMNR enable credential relay attacks on local corporate subnets.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review Greenbone CVE/finding report and confirm unsigned SMB negotiation in Wireshark capture.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Deploy GPO enforcing Microsoft network server/client digitally sign communications (Always) and disabling Multicast Name Resolution (LLMNR).</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Re-run Greenbone scan to confirm finding transitions to remediated and confirm SMB signing flag = required in Wireshark.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Pairing vulnerability scanning with GPO remediation produces verifiable, audit-ready security hardening.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>Detection rules, Sysmon configs, and incident response playbooks are documented for execution inside the isolated vmbr2 lab bridge; screenshots and scan diffs remain pending lab execution.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Wazuh Dashboard &amp; Custom Rule 100110 Alert Proof</td>
+            <td>Screenshot of Wazuh MITRE ATT&amp;CK alert &amp; JSON event</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Sysmon + PowerShell 4104 Correlated Timeline</td>
+            <td>Sanitized log export from isolated test run</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Greenbone Before/After Hardening Scan Comparison</td>
+            <td>PDF summary diff showing SMB/LLMNR closure</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Wireshark Kerberos / SMB Signing Verification</td>
+            <td>Sanitized packet dissection screenshot</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Incident Response Triage Playbook Pack</td>
+            <td>Markdown IR runbooks for all 5 scenarios</td>
+            <td><span class="ver-pending">Documented · Pending Live Drill</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Active Directory Security &amp; Tiering</li><li>Wazuh SIEM Administration</li><li>Sysmon Telemetry Engineering</li><li>Windows Event Log Analysis</li><li>MITRE ATT&amp;CK Detection Mapping</li><li>PowerShell Security Auditing</li><li>Greenbone Vulnerability Management</li><li>Wireshark Packet Analysis</li><li>Incident Response Documentation</li><li>Group Policy Hardening</li><li>Controlled Security Testing</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Building realistic enterprise Active Directory detection and incident-response capabilities safely inside an isolated home lab without risking external networks or relying on costly commercial SIEM licenses.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Implement centralized logging, custom AD attack detections, vulnerability verification, and five documented incident response workflows using open-source Blue Team tooling.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>An air-gapped Proxmox bridge isolates dual domain controllers, simulated user/admin endpoints, a Wazuh SIEM node, and a Greenbone scanner.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Phased deployment covering AD tiering and audit GPOs, Sysmon and Wazuh custom rule engineering, and Greenbone before/after hardening plus controlled Atomic Red Team validation.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Balancing Sysmon signal fidelity against log volume and correlating Windows Security, PowerShell 4104, and packet captures into a single timeline.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Addressed NTP drift impacts on Kerberos/SIEM correlation, firewall port scoping for Wazuh enrollment, and index retention limits.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Complete isolated architecture, custom Wazuh rule logic, GPO hardening baseline, and five IR playbooks are authored; live scan exports and alert screenshots are queued for lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Default Windows logging misses critical execution context—combining Sysmon, ScriptBlock Logging, and tiered AD hygiene dramatically improves visibility.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add automated Wazuh active-response containment drills and integrate Velociraptor for live DFIR artifact collection.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4-minute Blue Team demonstration highlighting network isolation, live Wazuh alerting on Active Directory abuse, and structured incident triage.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Isolation &amp; Lab Architecture</td>
+            <td>Show Proxmox isolated vmbr2 bridge and Mermaid topology.</td>
+            <td>Explain strict lab isolation and how Sysmon, Windows Event Logs, Wazuh, and Greenbone work together.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:40</span></td>
+            <td>Wazuh SIEM &amp; Custom AD Rules</td>
+            <td>Display Wazuh Dashboard, enrolled Windows agents, and local_rules.xml.</td>
+            <td>Walk through custom detection rules targeting Domain Admin modifications, RC4 Kerberos downgrades, and encoded PowerShell.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:40 – 2:45</span></td>
+            <td>Controlled Simulation &amp; Detection</td>
+            <td>Run benign encoded PowerShell test on WS-FIN01; switch to Wazuh alert.</td>
+            <td>Demonstrate real-time alert correlation showing Sysmon process lineage alongside decoded PowerShell Event ID 4104.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:45 – 3:35</span></td>
+            <td>Greenbone Hardening Verification</td>
+            <td>Compare baseline vs. post-GPO scan findings.</td>
+            <td>Show how GPO hardening closes SMB signing and LLMNR exposures with measurable scan validation.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:35 – 4:15</span></td>
+            <td>Incident Response &amp; Governance</td>
+            <td>Show structured IR checklist and remediation summary.</td>
+            <td>Close on repeatable incident response documentation and least-privilege AD governance.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-01.html"><span class="lab-pager__dir">← Previous Lab (01)</span><span class="lab-pager__t">Enterprise Hybrid Infrastructure &amp; Cloud Integration</span></a>
+    <a class="lab-pager__next" href="project-03.html"><span class="lab-pager__dir">Next Lab (03) →</span><span class="lab-pager__t">Enterprise Virtualization &amp; Private Cloud Infrastructure</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

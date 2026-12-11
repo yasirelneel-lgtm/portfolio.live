@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 07: Enterprise Network Operations Centre (NOC) &amp; Infrastructure Monitoring | Yasir Hamadelnil</title>
+  <meta name="description" content="A unified infrastructure observability and NOC platform pairing Zabbix (enterprise SNMP, ICMP, and Windows/Linux availability) with Prometheus, Grafana, Loki, Alloy, and Alertmanager for high-resolution metrics, log aggregation, capacity analysis, and alert escalation.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 07 · Monitoring &amp; IT Operations</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Monitoring &amp; IT Operations</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Network Operations Centre (NOC) &amp; Infrastructure Monitoring</h1>
+      <p class="lab-hero__sub">A unified infrastructure observability and NOC platform pairing Zabbix (enterprise SNMP, ICMP, and Windows/Linux availability) with Prometheus, Grafana, Loki, Alloy, and Alertmanager for high-resolution metrics, log aggregation, capacity analysis, and alert escalation.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Zabbix</li><li>Prometheus</li><li>Grafana</li><li>Grafana Loki</li><li>Grafana Alloy</li><li>Alertmanager</li><li>SNMP</li><li>Node &amp; Windows Exporter</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Models the daily operational command plane required by IT Operations Managers, Infrastructure Leads, and SRE/NOC teams to detect outages early, analyze root causes across metrics and logs simultaneously, and support SLA reporting.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Reactive IT teams discover server outages or disk exhaustion only after end users open tickets, because metrics, network SNMP counters, and system logs sit in disconnected consoles with noisy, unactionable alerts.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Deploy a centralized observability stack (Zabbix + Prometheus + Grafana + Loki + Alertmanager) monitoring mixed Windows, Linux, and network targets.</li><li>Instrument Linux servers with Node Exporter + Grafana Alloy, Windows servers with Windows Exporter + Alloy, and network gateways via SNMPv3.</li><li>Build role-tailored Grafana NOC dashboards correlating CPU, RAM, disk I/O, network throughput, service uptime, and live Loki error logs.</li><li>Configure tiered Alertmanager and Zabbix routing/escalation rules (Warning vs. Critical, deduplication, silence windows) to eliminate alert fatigue.</li><li>Simulate service outages, disk-fill events, and CPU saturation to practice structured root-cause investigation and capacity planning.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Preventing alert fatigue by distinguishing transient CPU spikes from sustained saturation using PromQL for: duration clauses and Alertmanager grouping.</li><li>Correlating host-level Prometheus metrics with Loki log streams using consistent instance and environment labels via Grafana Alloy.</li><li>Sizing time-series retention and Loki chunk storage cleanly inside bounded home-lab disk space.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated NOC operational assumptions define the monitored fleet, alert severity tiers, and capacity-reporting cadence.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Vanguard Regional Infrastructure Operations (Fictional)</dd></div>
+        <div class="assump"><dt>Monitored Estate</dt><dd>Windows Servers · Ubuntu Linux Hosts · OPNsense Network Gateways</dd></div>
+        <div class="assump"><dt>Observability Pillars</dt><dd>Metrics (Prometheus/Zabbix) + Logs (Loki/Alloy) + Availability (SNMP/ICMP)</dd></div>
+        <div class="assump"><dt>Alert Severity Model</dt><dd>P1 Critical (Page/Immediate) · P2 Warning (Queue) · Maintenance Silences</dd></div>
+        <div class="assump"><dt>Target Detection SLA</dt><dd>Alert Firing Within 60–90 Seconds of Simulated Service Outage (To Be Measured)</dd></div>
+        <div class="assump"><dt>Capacity Cadence</dt><dd>30-Day Storage &amp; Memory Trend Forecasting in Grafana</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Single-pane Grafana NOC view combining Zabbix availability, Prometheus host telemetry, and Loki log panels.</li><li>Automated alert escalation separating transient blips from sustained 2-minute service failures.</li><li>Encrypted or LAN-isolated exporter scrape endpoints with zero unauthenticated public exposure.</li><li>Repeatable post-incident review notes linking alert timestamp, metric anomaly, and root-cause log line.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Monitored Windows, Linux, and network nodes expose standardized telemetry (Node Exporter, Windows Exporter, SNMPv3, and Grafana Alloy log forwarders). Prometheus scrapes metrics and evaluates Alertmanager rules, Loki indexes logs, Zabbix tracks SNMP/availability triggers, and Grafana unifies every source into NOC dashboards.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph TARGETS["Monitored Enterprise Targets"]
+    LIN["Ubuntu Linux Servers<br/>Node Exporter + Alloy"]
+    WIN["Windows Servers<br/>Windows Exporter + Alloy"]
+    NET["Firewalls & Switches<br/>SNMPv3 + ICMP"]
+  end
+  subgraph OBS["Observability & Alerting Core"]
+    PROM["Prometheus + Alertmanager"]
+    LOKI["Grafana Loki (Log Store)"]
+    ZAB["Zabbix Server (Availability & SNMP)"]
+  end
+  GRAF["Grafana NOC Dashboards & SLA Views"]
+  LIN --> PROM
+  WIN --> PROM
+  LIN -->|"Logs"| LOKI
+  WIN -->|"Event Logs"| LOKI
+  NET -->|"SNMPv3"| ZAB
+  PROM --> GRAF
+  LOKI --> GRAF
+  ZAB --> GRAF</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph AGENTS["Monitored Fleet · 172.16.70.0/24"]
+    H1["MON-LNX01 · Ubuntu<br/>Node Exporter :9100 + Alloy"]
+    H2["MON-WIN01 · Windows Server<br/>Windows Exporter :9182 + Alloy"]
+    H3["MON-GW01 · OPNsense<br/>SNMPv3 UDP :161"]
+  end
+  subgraph NOC["NOC Control Node · MON-NOC01"]
+    PR["Prometheus :9090<br/>15s Scrape + Alert Rules"]
+    AM["Alertmanager :9093<br/>Group / Dedupe / Route"]
+    LK["Grafana Loki :3100<br/>Label-Indexed Log Streams"]
+    ZB["Zabbix Server + UI<br/>SNMP Poller + SLA Triggers"]
+    GF["Grafana :3000<br/>Unified NOC & Capacity Boards"]
+  end
+  PR -->|"HTTP Scrape :9100"| H1
+  PR -->|"HTTP Scrape :9182"| H2
+  H1 -->|"Push Logs :3100"| LK
+  H2 -->|"Push Event Logs :3100"| LK
+  ZB -->|"SNMPv3 Poll"| H3
+  PR --> AM
+  GF --> PR
+  GF --> LK
+  GF --> ZB</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Zabbix</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>SNMP network device monitoring, ICMP checks, and SLA service trees</td>
+            <td>MON-NOC01</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Unmatched out-of-the-box SNMP templates and enterprise SLA service tracking.</td>
+          </tr>
+          <tr>
+            <td>Prometheus</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Pull-based time-series metrics engine &amp; PromQL alerting rules</td>
+            <td>MON-NOC01</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Cloud-native standard for high-resolution host, container, and app telemetry.</td>
+          </tr>
+          <tr>
+            <td>Grafana</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Unified NOC visualization fusing Prometheus, Loki, and Zabbix panels</td>
+            <td>MON-NOC01</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Single operational glass for executives and engineers across all data sources.</td>
+          </tr>
+          <tr>
+            <td>Grafana Loki &amp; Grafana Alloy</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Lightweight log aggregation (Loki) &amp; unified telemetry collector (Alloy)</td>
+            <td>MON-NOC01 &amp; Monitored Hosts</td>
+            <td>Open Source (AGPLv3 / Apache 2.0)</td>
+            <td>Modern replacement for Promtail with low memory footprint and label parity.</td>
+          </tr>
+          <tr>
+            <td>Node Exporter &amp; Windows Exporter</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>OS-level CPU, memory, disk, network, and Windows service metrics</td>
+            <td>Linux &amp; Windows Targets</td>
+            <td>Open Source (Apache 2.0 / MIT)</td>
+            <td>Lightweight, production-proven metric endpoints with minimal host overhead.</td>
+          </tr>
+          <tr>
+            <td>Alertmanager</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Alert deduplication, inhibition rules, silences, and escalation routing</td>
+            <td>MON-NOC01</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Prevents alert storms by grouping correlated downstream failures.</td>
+          </tr>
+          <tr>
+            <td>SNMPv3</td>
+            <td><span class="ver-real">Protocol Standard</span></td>
+            <td>Authenticated, encrypted polling of firewall/switch interfaces</td>
+            <td>Network Gateways -&gt; Zabbix</td>
+            <td>IETF Standard</td>
+            <td>Eliminates cleartext SNMPv2c community strings.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Dedicated NOC Ubuntu VM (MON-NOC01) with Docker Compose or native systemd services, plus at least one Windows Server, one Ubuntu target, and one OPNsense/SNMP gateway.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Prometheus, Loki, Alertmanager &amp; Grafana Core Stack</h3>
+          </div>
+          <p>Deploy the observability core on MON-NOC01 with persistent volumes, 15-day retention limits, and Prometheus scrape configs for lab targets.</p>
+          <ul class="lab-list"><li>Deploy Prometheus, Alertmanager, Loki, and Grafana via Docker Compose on MON-NOC01 behind localhost/LAN firewall restrictions.</li><li>Install the official Zabbix plugin in Grafana so Zabbix availability sits alongside Prometheus metrics and Loki logs.</li><li>Define Prometheus alert_rules.yml covering HostDown, HighDiskUsage (&gt;85%), SustainedHighCPU (&gt;90% for 5m), and WindowsServiceStopped.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Prometheus Alert Rule Excerpt (alert_rules.yml)
+groups:
+  - name: enterprise_infra
+    rules:
+      - alert: DiskSpaceCritical
+        expr: (1 - (node_filesystem_avail_bytes{fstype!=&quot;tmpfs&quot;} / node_filesystem_size_bytes{fstype!=&quot;tmpfs&quot;})) * 100 &gt; 85
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: &quot;Disk &gt;85% full on {{ $labels.instance }} ({{ $labels.mountpoint }})&quot;</code></pre>
+          <p><b>Validation:</b> Run promtool check rules alert_rules.yml confirming zero syntax errors and verify all targets show UP in Prometheus /targets.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Exporters, Grafana Alloy Log Shipping &amp; SNMPv3</h3>
+          </div>
+          <p>Deploy Node Exporter, Windows Exporter, and Grafana Alloy across monitored targets and configure Zabbix SNMPv3 polling for network gear.</p>
+          <ul class="lab-list"><li>Deploy Node Exporter and Alloy on Linux targets forwarding systemd journal and /var/log/auth.log to Loki with consistent host/env labels.</li><li>Deploy Windows Exporter (collecting cpu, os, logical_disk, service) and Alloy on Windows targets forwarding Application/System events.</li><li>Configure SNMPv3 authPriv credentials in Zabbix and validate interface throughput graphs.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code>// Sanitized Grafana Alloy Pipeline Snippet (config.alloy)
+loki.source.journal &quot;systemd&quot; {
+  forward_to = [loki.write.noc_loki.receiver]
+  labels     = { job = &quot;systemd-journal&quot;, host = &quot;mon-lnx01&quot;, env = &quot;lab&quot; }
+}
+loki.write &quot;noc_loki&quot; {
+  endpoint { url = &quot;http://172.16.70.10:3100/loki/api/v1/push&quot; }
+}</code></pre>
+          <p><b>Validation:</b> Run LogQL query {host=&quot;mon-lnx01&quot;} in Grafana Explore confirming real-time log arrival within seconds.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>NOC Dashboards, Escalation Routing &amp; Capacity Forecasting</h3>
+          </div>
+          <p>Assemble executive SLA &amp; engineering troubleshooting dashboards, tune Alertmanager inhibition/grouping, and run predict_linear capacity queries.</p>
+          <ul class="lab-list"><li>Build unified NOC dashboard: top row SLA/Host UP status, middle row CPU/RAM/Disk/Interface gauges, bottom row correlated Loki error logs.</li><li>Configure Alertmanager group_by: [alertname, instance] and inhibition rule suppressing service alerts when parent HostDown fires.</li><li>Add PromQL predict_linear(node_filesystem_avail_bytes[7d], 30*86400) capacity forecast panel.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized PromQL 30-Day Disk Exhaustion Forecast
+predict_linear(node_filesystem_avail_bytes{mountpoint=&quot;/&quot;}[7d], 30 * 24 * 3600) &lt; 0</code></pre>
+          <p><b>Validation:</b> Trigger a controlled test alert and verify Alertmanager groups duplicate notifications and resolves automatically upon recovery.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>High-cardinality Loki labels (such as IP addresses or request IDs placed as labels instead of log body) degrade Loki query performance—restrict labels to low-cardinality fields (host, job, env, level).</li><li>Ensure scrape_interval (e.g., 15s) matches Grafana $__rate_interval so rate() panels never show empty gaps.</li><li>Lock exporter ports (9100, 9182) strictly to the Prometheus server IP via host firewall (UFW / Windows Firewall).</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Critical Windows Service Crash &amp; Automated Detection</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A critical Windows service (e.g., DNS or IIS/App service) stops unexpectedly on MON-WIN01.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Dependent users experience intermittent application failures.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Alertmanager fires WindowsServiceStopped within 60s; open unified Grafana dashboard to correlate service-down metric with Windows System Event Log error in Loki.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Inspect exact fault reason from Loki event stream, restart service (or remediate dependency), and configure Windows service recovery options.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Windows Exporter metric windows_service_state{state=&quot;running&quot;} returns 1 and Alertmanager dispatches Resolved notice.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Placing Loki logs right beneath service-state panels eliminates tab-switching during live triage.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>Runaway Log File Exhausting Linux Root Partition</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated runaway process writes rapid debug output filling /var/log past 85% disk capacity on MON-LNX01.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>If unchecked, root filesystem reaches 100% and halts database/systemd operations.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>DiskSpaceCritical fires; run du -xh --max-depth=2 /var and inspect Loki volume spike by job label.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Stop offending test process, rotate/truncate bloated log cleanly, and enforce logrotate size limits.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Prometheus disk usage drops below threshold, alert resolves, and 30-day predict_linear forecast returns safe.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Combining static disk thresholds (85%) with linear growth prediction catches both rapid spikes and slow leaks.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Alert Storm Suppression via Alertmanager Inhibition</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Host MON-LNX01 loses power, causing HTTP, Disk, and Node Exporter checks on that host to fail simultaneously.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Without inhibition rules, NOC operators receive 6+ separate critical alerts for a single root-cause outage.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review Alertmanager UI active alerts showing parent HostDown firing alongside inhibited child service alerts.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Validate Alertmanager inhibit_rules mapping source_match severity:critical / alertname:HostDown to mute downstream target alerts on the same instance.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm exactly one grouped root-cause notification dispatches while child alerts show State: Inhibited.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Inhibition and grouping are what separate a sustainable enterprise NOC from noisy unactionable paging.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Network Gateway Interface Saturation &amp; Packet Drops (SNMP)</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated traffic burst saturates a gateway interface on MON-GW01, causing elevated latency and outbound discards.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Inter-site application response times degrade across the subnet.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Zabbix SNMP interface trigger alerts on high utilization and ifOutDiscards; inspect Grafana SNMP bandwidth graph and top-talker flow.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Identify saturated interface and traffic source, apply QoS/shaping policy or isolate runaway transfer.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm ifOutDiscards rate drops to zero and ICMP round-trip time returns to baseline in Zabbix.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Monitoring interface errors and discards alongside raw bandwidth exposes congestion early.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Sustained CPU Saturation &amp; Root-Cause Attribution</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A controlled stress-ng workload pegs CPU above 95% on MON-LNX01 for more than 5 minutes.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Interactive response degrades without crashing the OS.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>SustainedHighCPU alert triggers (ignoring brief 30-second spikes); inspect Grafana CPU breakdown (user vs. iowait vs. steal) and Alloy process logs.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Distinguish user-space compute contention from disk I/O wait, terminate runaway process, and document right-sizing criteria.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify CPU utilization returns below 20% and alert transitions cleanly to Resolved.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Separating user, system, and iowait CPU modes avoids blaming compute when storage latency is the true bottleneck.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>Observability stack configs, PromQL alert rules, Alloy pipelines, and NOC incident playbooks are authored; live Grafana dashboards and measured alert detection latencies will be captured during lab execution.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Unified Grafana NOC Dashboard</td>
+            <td>Screenshot fusing Prometheus, Loki, and Zabbix panels</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Prometheus Targets &amp; Alertmanager Inhibition Proof</td>
+            <td>Screenshot showing UP targets &amp; inhibited child alert</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Grafana Alloy -&gt; Loki Live Log Query</td>
+            <td>LogQL screenshot correlating Windows/Linux errors</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Zabbix SNMPv3 Network Interface Graphs</td>
+            <td>Zabbix host availability &amp; throughput export</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>30-Day Capacity Planning Report</td>
+            <td>Grafana predict_linear trend screenshot &amp; summary</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Zabbix Enterprise Monitoring</li><li>Prometheus &amp; PromQL Alerting</li><li>Grafana Dashboard Engineering</li><li>Grafana Loki &amp; Alloy Log Aggregation</li><li>Alertmanager Routing &amp; Inhibition</li><li>SNMPv3 Network Telemetry</li><li>Windows &amp; Linux Exporters</li><li>SLA &amp; Availability Tracking</li><li>Capacity Planning &amp; Trend Analysis</li><li>NOC Root-Cause Investigation</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Consolidating fragmented Windows, Linux, and network monitoring into a single, low-noise observability platform capable of correlating metrics, logs, and SNMP availability.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Deploy Zabbix + Prometheus + Loki + Alloy + Grafana + Alertmanager with role-based dashboards, alert inhibition, capacity forecasting, and five outage drills.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Monitored hosts expose locked-down exporters and Alloy log streams into a central NOC node feeding unified Grafana dashboards and grouped Alertmanager notifications.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering core stack deployment, cross-platform exporter/SNMP instrumentation, and NOC dashboard + capacity forecast validation.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Controlling Loki label cardinality, tuning alert duration thresholds against noise, and enforcing least-privilege firewalling around exporter endpoints.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented investigation workflows for Windows service crashes, disk-fill spikes, alert storms, SNMP congestion, and CPU iowait attribution.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Full NOC architecture, PromQL rules, Alloy pipeline config, and incident playbooks are complete; live screenshots and alert-latency timings remain pending lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Alert quality matters more than alert volume—inhibition rules and correlated log panels cut mean time to resolution drastically.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add Blackbox Exporter synthetic HTTP/TLS certificate expiry probes and OpenTelemetry tracing for containerized microservices.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4-minute NOC walkthrough showing unified metrics + logs in Grafana, controlled outage injection, and intelligent alert grouping.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Observability Architecture</td>
+            <td>Show Executive Mermaid diagram connecting Zabbix, Prometheus, Loki, and Grafana.</td>
+            <td>Explain why combining Zabbix SNMP with Prometheus metrics and Loki logs covers every enterprise layer.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:45</span></td>
+            <td>Unified Grafana NOC Board</td>
+            <td>Walk through host availability, CPU/RAM/Disk trends, and embedded Loki error logs.</td>
+            <td>Demonstrate single-pane visibility across Windows Server, Ubuntu Linux, and OPNsense firewalls.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:45 – 2:50</span></td>
+            <td>Simulated Outage &amp; Alert Inhibition</td>
+            <td>Stop a monitored service, show Alertmanager firing within 60s, inspect correlated Loki log.</td>
+            <td>Demonstrate rapid detection, root-cause log correlation, and noise suppression.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:50 – 3:35</span></td>
+            <td>Capacity Planning Forecast</td>
+            <td>Show PromQL predict_linear storage trend panel.</td>
+            <td>Explain proactive capacity management before disks or memory hit emergency levels.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:35 – 4:10</span></td>
+            <td>Recovery &amp; Operational Wrap-Up</td>
+            <td>Restore service and show Resolved status across dashboards.</td>
+            <td>Summarize how structured observability supports enterprise SLA governance.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-06.html"><span class="lab-pager__dir">← Previous Lab (06)</span><span class="lab-pager__t">Enterprise Endpoint Management &amp; Microsoft Infrastructure Administration</span></a>
+    <a class="lab-pager__next" href="project-08.html"><span class="lab-pager__dir">Next Lab (08) →</span><span class="lab-pager__t">Enterprise Containerization, Kubernetes &amp; DevOps Infrastructure</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

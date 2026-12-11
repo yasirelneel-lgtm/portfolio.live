@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 04: Enterprise Backup, Disaster Recovery &amp; Business Continuity | Yasir Hamadelnil</title>
+  <meta name="description" content="A structured business continuity and disaster recovery lab modeling a primary corporate environment and secondary recovery zone, enforcing 3-2-1 backup discipline with Proxmox Backup Server, Restic, Syncthing, and repeatable RTO/RPO recovery drills.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 04 · Disaster Recovery &amp; Business Continuity</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Disaster Recovery &amp; Business Continuity</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Backup, Disaster Recovery &amp; Business Continuity</h1>
+      <p class="lab-hero__sub">A structured business continuity and disaster recovery lab modeling a primary corporate environment and secondary recovery zone, enforcing 3-2-1 backup discipline with Proxmox Backup Server, Restic, Syncthing, and repeatable RTO/RPO recovery drills.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>Restic</li><li>Syncthing</li><li>Zabbix</li><li>Ansible</li><li>Ubuntu Server</li><li>Windows Server</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Directly reflects enterprise IT Operations and Infrastructure Leadership responsibilities: protecting critical workloads against accidental deletion, server loss, and ransomware-style corruption through verified, timed recovery playbooks.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Many organizations believe they are protected because nightly backup jobs show &quot;Success,&quot; yet never test bare-metal restoration, ignore silent bit-rot, or fail to measure real Recovery Time Objective (RTO) and Recovery Point Objective (RPO) under outage pressure.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Build a simulated primary workload zone (Windows Server + Ubuntu app/file services) and a logically isolated secondary recovery zone.</li><li>Implement tiered backup automation combining Proxmox Backup Server (VM/CT snapshots), Restic (encrypted file-level backups), and Syncthing (continuous secondary-site file replication).</li><li>Automate backup scheduling, retention pruning, and repository integrity checks via Ansible.</li><li>Monitor backup freshness, storage capacity, and primary node availability in Zabbix.</li><li>Execute and time structured recovery drills (accidental deletion, database/app corruption, full server failure) to record actual RTO and RPO once executed.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Preventing single-point-of-failure backup corruption by enforcing strict separation between primary credentials and backup repository deletion rights.</li><li>Distinguishing between replication (Syncthing—which mirrors deletions rapidly if unversioned) and immutable/versioned backup (PBS + Restic).</li><li>Measuring genuine end-to-end RTO—including network re-pointing, service startup, and data verification—rather than just file copy time.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated corporate business continuity assumptions define the tiering, retention windows, and target RTO/RPO metrics tested in this lab.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Harbourview Distribution Group (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Workloads</dt><dd>Windows File/AD Server + Ubuntu Line-of-Business App &amp; DB</dd></div>
+        <div class="assump"><dt>Simulated Topology</dt><dd>Primary Zone (172.16.40.0/24) + Recovery Zone (172.16.41.0/24)</dd></div>
+        <div class="assump"><dt>Target RPO (Simulated)</dt><dd>Tier-1 Files &lt;= 15 min · Full VMs &lt;= 24h (To Be Measured)</dd></div>
+        <div class="assump"><dt>Target RTO (Simulated)</dt><dd>File Restore &lt;= 15 min · Full Server Restore &lt;= 45 min (To Be Measured)</dd></div>
+        <div class="assump"><dt>Backup Standard</dt><dd>3-2-1 Strategy · Client-Side Encryption · Weekly Integrity Verify</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Automated daily VM snapshots via PBS with scheduled cryptographic chunk verification.</li><li>Hourly Restic encrypted file backups with 7-day / 4-week / 6-month retention policy and automated restic check.</li><li>Syncthing replication configured with Staggered File Versioning on the secondary node to protect against accidental deletion.</li><li>Zabbix alerts firing immediately if any backup job is older than 26 hours or returns a non-zero exit code.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Primary Windows and Ubuntu servers run on the primary Proxmox zone. PBS captures block-level VM snapshots, Restic pushes encrypted file snapshots to an isolated backup repository, and Syncthing replicates hot operational files with staggered versioning to the secondary zone while Zabbix watches job telemetry.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph PRIMARY["Primary Corporate Zone"]
+    WIN["Windows File & Auth Server"]
+    APP["Ubuntu App & Data Server"]
+  end
+  subgraph BACKUP["Backup & Integrity Plane"]
+    PBS["Proxmox Backup Server (VM Level)"]
+    RST["Restic Encrypted Repo (File Level)"]
+  end
+  subgraph DR["Secondary Recovery Zone"]
+    ST["Syncthing Versioned Replica"]
+    STANDBY["Warm Standby Recovery Host"]
+  end
+  ZAB["Zabbix Freshness & Outage Monitor"]
+  WIN --> PBS
+  APP --> PBS
+  APP -->|"Hourly Encrypted Snapshots"| RST
+  APP <-->|"Versioned Sync"| ST
+  PBS -.->|"Timed Restore Drill"| STANDBY
+  RST -.->|"Point-in-Time Restore"| STANDBY
+  ZAB -.-> PRIMARY
+  ZAB -.-> BACKUP</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph Z1["Primary Subnet · 172.16.40.0/24"]
+    W1["PRI-WIN01 · Windows Server<br/>File Shares + Core Services"]
+    L1["PRI-APP01 · Ubuntu Server<br/>App Data + Restic Client + Syncthing"]
+  end
+  subgraph Z2["Backup & Recovery Subnet · 172.16.41.0/24"]
+    PBS["DR-PBS01 · Proxmox Backup Server<br/>Append-Only Datastore + Verify Jobs"]
+    REPO["DR-REPO01 · Ubuntu Backup Target<br/>Restic SFTP Repo + Syncthing Staggered"]
+    REC["DR-STANDBY · Recovery Target VM/Slot"]
+    MON["DR-ZAB01 · Zabbix + Ansible Control"]
+  end
+  W1 -->|"TLS :8007 Snapshot"| PBS
+  L1 -->|"TLS :8007 Snapshot"| PBS
+  L1 -->|"SSH/SFTP Encrypted Chunks"| REPO
+  L1 <-->|"TLS :22000 Versioned Sync"| REPO
+  PBS -.->|"qmrestore Drill"| REC
+  REPO -.->|"restic restore Drill"| REC
+  MON -->|"Backup Age & Host Health"| Z1
+  MON -->|"Verify Job Exit Codes"| Z2</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Proxmox VE</td>
+            <td><span class="ver-real">9.1.4 (Host Verified)</span></td>
+            <td>Hosts primary zone VMs and isolated recovery restore targets</td>
+            <td>Local Homelab Host</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Enables fast isolated restore testing without colliding with live guests.</td>
+          </tr>
+          <tr>
+            <td>Proxmox Backup Server</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>VM/CT incremental backups, pruning, and chunk integrity verification</td>
+            <td>DR-PBS01 (Recovery Subnet)</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Native append-only permission model protects backup history against tampering.</td>
+          </tr>
+          <tr>
+            <td>Restic</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Fast, deduplicated, AES-256 encrypted file-level backups</td>
+            <td>PRI-APP01 -&gt; DR-REPO01</td>
+            <td>Open Source (BSD-2)</td>
+            <td>Cryptographically authenticated file backups with granular point-in-time recovery.</td>
+          </tr>
+          <tr>
+            <td>Syncthing</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Near-real-time encrypted file replication with staggered versioning</td>
+            <td>PRI-APP01 &lt;-&gt; DR-REPO01</td>
+            <td>Open Source (MPL-2.0)</td>
+            <td>Demonstrates continuous replication vs. true immutable backup boundaries.</td>
+          </tr>
+          <tr>
+            <td>Zabbix</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Backup age alerting, storage threshold monitoring, outage detection</td>
+            <td>DR-ZAB01</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Catches silent backup job failures before an incident occurs.</td>
+          </tr>
+          <tr>
+            <td>Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Automates Restic systemd timers, retention policies &amp; DR failover configs</td>
+            <td>DR-ZAB01</td>
+            <td>Open Source (GPLv3)</td>
+            <td>Eliminates manual drift in backup scripts and recovery procedures.</td>
+          </tr>
+          <tr>
+            <td>Ubuntu Server &amp; Windows Server</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Simulated corporate file, identity, and application workloads</td>
+            <td>Primary &amp; Recovery Subnets</td>
+            <td>Open Source / 180-Day Eval</td>
+            <td>Exercises mixed-OS enterprise backup and restore workflows.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Proxmox VE 9.1.4 host with two segmented bridges (Primary 172.16.40.0/24 and DR 172.16.41.0/24), dedicated backup storage volume, and offline password vault for encryption keys.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Primary &amp; Secondary Zone Provisioning</h3>
+          </div>
+          <p>Deploy PRI-WIN01 and PRI-APP01 in the primary zone alongside DR-PBS01, DR-REPO01, and DR-ZAB01 in the recovery zone with restricted firewall rules.</p>
+          <ul class="lab-list"><li>Provision primary Windows and Ubuntu workloads with sample structured corporate datasets (checksummed with sha256sum for restore verification).</li><li>Configure Proxmox Backup Server with a dedicated backup-only user granted DatastoreBackup (append-only, no prune/delete rights from primary hosts).</li><li>Create an offline recovery sheet recording encryption key fingerprints (never stored on the primary server).</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Dataset Checksum Baseline (PRI-APP01)
+find /srv/corp-data -type f -exec sha256sum {} + | sort &gt; /var/backups/baseline.sha256
+# Append-only PBS user setup (DR-PBS01)
+proxmox-backup-manager user create backup-agent@pbs
+proxmox-backup-manager acl update /datastore/dr-store DatastoreBackup --auth-id backup-agent@pbs</code></pre>
+          <p><b>Validation:</b> Verify backup-agent@pbs can write a snapshot to dr-store and receives Permission Denied when attempting to delete an existing snapshot.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Automated Restic Backups &amp; Syncthing Versioned Replication</h3>
+          </div>
+          <p>Deploy Ansible-managed Restic systemd timers for hourly encrypted snapshots and configure Syncthing with staggered versioning to the secondary zone.</p>
+          <ul class="lab-list"><li>Initialize Restic SFTP repository on DR-REPO01 using environment-injected credentials.</li><li>Deploy systemd timer running backup, retention prune (--keep-hourly 24 --keep-daily 7 --keep-weekly 4), and Zabbix sender heartbeat.</li><li>Configure Syncthing folder sync between PRI-APP01 and DR-REPO01 with Staggered File Versioning enabled.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Restic Backup &amp; Integrity Verification Script
+export RESTIC_REPOSITORY=&quot;sftp:restic-svc@172.16.41.20:/srv/restic-repo&quot;
+export RESTIC_PASSWORD_FILE=&quot;/etc/restic/pass.key&quot; # chmod 600 root:root
+restic backup /srv/corp-data --tag hourly
+restic forget --keep-hourly 24 --keep-daily 7 --keep-weekly 4 --prune
+restic check --read-data-subset=10%
+zabbix_sender -z 172.16.41.30 -s &quot;PRI-APP01&quot; -k restic.last_status -o 0</code></pre>
+          <p><b>Validation:</b> Run restic snapshots and restic check confirming zero repository errors and Zabbix receiving status code 0.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>Timed Disaster Recovery &amp; RTO/RPO Measurement Runbook</h3>
+          </div>
+          <p>Execute scripted failure simulations, time every phase from detection to validated service return, and verify SHA-256 dataset integrity post-restore.</p>
+          <ul class="lab-list"><li>Run Scenario 1 (accidental folder deletion) and measure file-level Restic restore duration.</li><li>Run Scenario 2 (full PRI-APP01 server failure) and measure PBS qmrestore duration to DR-STANDBY.</li><li>Compare post-restore sha256sum manifest against baseline.sha256 and log real measured RTO/RPO in the Evidence Ledger.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Point-in-Time Restic Restore &amp; Checksum Verification
+restic restore latest --target /tmp/dr-verify --include /srv/corp-data
+diff -u /var/backups/baseline.sha256 &lt;(find /tmp/dr-verify/srv/corp-data -type f -exec sha256sum {} + | sed 's|/tmp/dr-verify||' | sort)</code></pre>
+          <p><b>Validation:</b> Zero diff lines between baseline.sha256 and restored dataset; log exact stopwatch RTO and snapshot delta RPO.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>Stale Restic lock files left by interrupted network transfers block subsequent backups; verify no active PID holds the repo before running restic unlock.</li><li>Syncthing alone is NOT a disaster recovery backup—without staggered versioning or Restic snapshots, encrypted or deleted files replicate instantly to the peer.</li><li>Always test restoring to an isolated test VM ID first so live MAC/IP conflicts never disrupt the primary subnet.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Accidental Mass Deletion of Departmental Financial Files</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A user deletes a shared directory under /srv/corp-data containing quarterly spreadsheets, and the deletion propagates via Syncthing.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Live primary share and standard replica both show the folder missing.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Confirm deletion timestamp from audit logs; inspect Syncthing .stversions folder and Restic snapshot list (restic snapshots) to locate the last intact point-in-time state.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Restore the exact directory from the preceding hourly Restic snapshot to a staging path, verify file integrity, and copy back into production share.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm sha256sum matches pre-deletion baseline and record actual RPO (age of snapshot) and RTO (time to restore).</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Point-in-time immutable snapshots protect against human error and rapid sync propagation.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>Complete Primary Application Server Failure</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Simulated storage corruption renders PRI-APP01 unbootable during business hours.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Internal web application and file services become unreachable; Zabbix raises critical host-down alert.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Confirm VM boot failure via Proxmox console; verify latest verified PBS snapshot timestamp on DR-PBS01.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Restore PRI-APP01 from PBS onto DR-STANDBY storage, validate network routing and firewall rules, and replay any newer hourly Restic delta if applicable.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify application HTTP health endpoint returns 200, database queries succeed, and document measured full-server RTO.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Combining daily VM-level PBS snapshots with hourly Restic file backups balances fast full-system recovery with tight data RPO.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Silent Backup Job Failure &amp; Zabbix Freshness Alert</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>An SSH key rotation on DR-REPO01 causes the nightly Restic cron/systemd timer on PRI-APP01 to fail silently.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Backup age exceeds 24 hours without any user-facing application outage.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Zabbix triggers backup-freshness alert (&gt;26h since last successful zabbix_sender heartbeat); inspect journalctl -u restic-backup.service on PRI-APP01.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Update the authorized key via Ansible playbook, re-run backup manually, and confirm exit status 0.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify restic snapshots lists current timestamp and Zabbix alert resolves automatically.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Dead-man-switch monitoring (alerting on missing success heartbeats) is essential—otherwise broken backups go unnoticed until disaster strikes.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Corrupted Backup Chunk Detected During Integrity Verification</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Weekly scheduled PBS verification or restic check --read-data-subset flags a simulated corrupted block in secondary storage.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Relying on an unverified corrupt snapshot would cause a restore failure during a real incident.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review PBS verify task log or Restic check stderr to identify the exact damaged chunk/pack ID and affected snapshot.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Run repository repair / prune damaged snapshot, trigger an immediate fresh full verification pass, and inspect underlying SMART/disk health on the backup target.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm subsequent verify job passes 100% clean and fresh snapshot restores successfully to a scratch VM.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Unverified backups are assumptions—automated read-verification catches silent storage degradation early.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Simulated Ransomware Encryption Against Primary Share</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A benign lab script renames and encrypts dummy test files in /srv/corp-data and attempts to erase backup shares using primary server credentials.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Primary dataset is unreadable, and primary host credentials are assumed compromised.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Detect rapid file modification spike via Zabbix/logs; isolate PRI-APP01 network interface immediately in Proxmox.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Verify append-only PBS and restricted SFTP Restic repositories rejected deletion attempts; rebuild PRI-APP01 from clean template/PBS snapshot prior to infection timestamp and restore clean files.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify 100% clean dataset via baseline.sha256 and confirm backup history remained intact throughout.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Least-privilege append-only backup credentials break the blast radius of compromised production hosts.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>DR architecture, append-only permission model, Restic automation scripts, and RTO/RPO measurement templates are complete; actual timed RTO/RPO figures will be populated strictly after executing the lab drills.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>PBS Append-Only Permission Denial Test</td>
+            <td>CLI output proving backup agent cannot delete snapshots</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Restic Check &amp; Retention Prune Logs</td>
+            <td>Sanitized systemd journal + restic check output</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Timed RTO &amp; RPO Measurement Table</td>
+            <td>Recorded stopwatch recovery times for all 5 drills</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>SHA-256 Post-Restore Integrity Diff</td>
+            <td>Zero-diff verification log against baseline manifest</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Zabbix Backup Freshness Dashboard</td>
+            <td>Screenshot showing alert trigger &amp; recovery clear</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Disaster Recovery Architecture</li><li>Business Continuity Planning (BCP)</li><li>RTO &amp; RPO Measurement</li><li>Proxmox Backup Server</li><li>Restic Encrypted Backups</li><li>Syncthing Replication</li><li>Backup Integrity Verification</li><li>Zabbix Alerting &amp; Monitoring</li><li>Ansible Backup Automation</li><li>IT Operational Risk Management</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Designing a verifiable, ransomware-resilient backup and business continuity architecture on open-source tooling while maintaining strict discipline around testing and honest RTO/RPO measurement.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Implement layered VM and file-level backups, enforce append-only backup isolation, detect silent job failures in Zabbix, and validate recovery through five failure drills.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Primary Windows/Ubuntu workloads separated from a recovery subnet housing Proxmox Backup Server, an SFTP Restic repository, Syncthing staggered replicas, and Zabbix monitoring.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering append-only repository hardening, Ansible-managed backup timers with dead-man-switch telemetry, and checksum-verified restore testing.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Distinguishing real-time sync from immutable backup, enforcing credential isolation, and measuring complete end-to-end recovery rather than partial file transfers.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Addressed Restic lock recovery, isolated restore VM ID collision avoidance, and dead-man-switch alerting for broken cron/timer jobs.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Full BCP/DR architecture, scripts, and five timed drill protocols are ready for execution; real measured RTO/RPO values remain pending lab run completion.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>A backup strategy is only as reliable as its last verified restore test and its resistance to primary-host credential compromise.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add automated offsite encrypted sync to cloud object storage (Backblaze B2 / Azure Blob immutable tier) to extend 3-2-1 to 3-2-1-1-0.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4-minute DR &amp; BCP walkthrough demonstrating append-only backup protection, a live server/file failure drill, and SHA-256 verified restoration.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>3-2-1 DR Architecture</td>
+            <td>Show primary vs. recovery subnet Mermaid diagram.</td>
+            <td>Explain how PBS, Restic, Syncthing, and Zabbix divide VM recovery, file recovery, and failure detection.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:35</span></td>
+            <td>Append-Only Security &amp; Automation</td>
+            <td>Show PBS ACL permission denial and Restic systemd timer.</td>
+            <td>Demonstrate why primary servers can write backups but cannot erase history.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:35 – 2:45</span></td>
+            <td>Simulated Deletion &amp; Timed Restore</td>
+            <td>Delete test dataset, restore via Restic, run sha256sum diff.</td>
+            <td>Walk through point-in-time file recovery and cryptographic verification against baseline checksums.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:45 – 3:35</span></td>
+            <td>Zabbix Freshness Alerting</td>
+            <td>Show Zabbix backup-age trigger and recovery clearance.</td>
+            <td>Explain dead-man-switch alerting so silent backup failures never go unnoticed.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:35 – 4:10</span></td>
+            <td>RTO/RPO Review</td>
+            <td>Display recorded drill timings table and BCP checklist.</td>
+            <td>Summarize how structured DR testing translates into predictable enterprise continuity.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-03.html"><span class="lab-pager__dir">← Previous Lab (03)</span><span class="lab-pager__t">Enterprise Virtualization &amp; Private Cloud Infrastructure</span></a>
+    <a class="lab-pager__next" href="project-05.html"><span class="lab-pager__dir">Next Lab (05) →</span><span class="lab-pager__t">Enterprise Multi-Site Network Engineering &amp; Security</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 08: Enterprise Containerization, Kubernetes &amp; DevOps Infrastructure | Yasir Hamadelnil</title>
+  <meta name="description" content="A self-hosted enterprise container and DevOps platform running a multi-node K3s Kubernetes cluster on Ubuntu Server, managed via Rancher, backed by a private Harbor container registry, automated Jenkins CI/CD pipelines from GitHub Free, Nginx reverse proxy/ingress, OpenTofu + Ansible automation, and Prometheus/Grafana cluster observability.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 08 · Linux, Kubernetes &amp; DevOps</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Linux, Kubernetes &amp; DevOps</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Containerization, Kubernetes &amp; DevOps Infrastructure</h1>
+      <p class="lab-hero__sub">A self-hosted enterprise container and DevOps platform running a multi-node K3s Kubernetes cluster on Ubuntu Server, managed via Rancher, backed by a private Harbor container registry, automated Jenkins CI/CD pipelines from GitHub Free, Nginx reverse proxy/ingress, OpenTofu + Ansible automation, and Prometheus/Grafana cluster observability.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Ubuntu Server</li><li>Kubernetes / K3s</li><li>Docker Engine</li><li>Rancher</li><li>Harbor</li><li>Jenkins CI/CD</li><li>OpenTofu</li><li>Ansible</li><li>Prometheus &amp; Grafana</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Demonstrates modern Linux administration, Kubernetes operations, container security registries, CI/CD release automation, rolling updates, and rollback governance for Cloud Engineer, Infrastructure Lead, and DevOps-adjacent IT PM roles.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Organizations adopting containers often suffer from manual SSH deployments, untrusted public Docker Hub image pulls, zero rollback repeatability, ephemeral storage data loss, and opaque pod failures.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Provision multiple Ubuntu Linux nodes cleanly using OpenTofu and Ansible baseline hardening.</li><li>Build a multi-node Kubernetes (K3s) cluster with persistent storage, Nginx Ingress routing, and centralized Rancher management.</li><li>Deploy Harbor as a private, authenticated container registry with vulnerability scanning enabled.</li><li>Build a Jenkins CI/CD pipeline triggered from GitHub Free that builds, scans/pushes to Harbor, and rolls out zero-downtime Kubernetes deployments with tested rollback procedures.</li><li>Instrument cluster nodes and pods with Prometheus + Grafana and validate controlled worker-node failure rescheduling.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Right-sizing Kubernetes (K3s) control plane, Rancher, Harbor, and Jenkins memory footprints cleanly within homelab hardware constraints.</li><li>Configuring TLS trust between K3s containerd runtime and the private Harbor registry cleanly without resorting to insecure registry shortcuts.</li><li>Ensuring stateful container workloads retain persistent data across pod rescheduling during simulated worker-node failures.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated corporate platform-engineering assumptions establish cluster topology, release governance, and recovery goals.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Apex Digital Platform Team (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Cluster Topology</dt><dd>1 K3s Control Plane + 2 K3s Worker Nodes + 1 DevOps Tooling Node</dd></div>
+        <div class="assump"><dt>Registry &amp; CI/CD</dt><dd>GitHub Free Repo -&gt; Jenkins Pipeline -&gt; Harbor Private Registry -&gt; K3s</dd></div>
+        <div class="assump"><dt>Release Strategy</dt><dd>Kubernetes RollingUpdate (maxUnavailable: 0) + Instant kubectl Rollback</dd></div>
+        <div class="assump"><dt>Persistent Storage</dt><dd>StorageClass Backed PVCs Validated Across Pod Restarts</dd></div>
+        <div class="assump"><dt>Observability</dt><dd>kube-prometheus-stack (Prometheus + Grafana) Monitoring Nodes &amp; Pods</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Zero manual docker run deployments on production namespaces—every release flows through GitHub -&gt; Jenkins -&gt; Harbor -&gt; K3s.</li><li>Immutable semantic image tags (git commit SHA) pushed to Harbor with vulnerability scan gate.</li><li>Automated rolling update with readiness probes preventing traffic from hitting unhealthy pods.</li><li>Documented single-command rollback and verified pod rescheduling when a worker node goes offline.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>OpenTofu and Ansible provision Ubuntu nodes cleanly. Developers push code to GitHub Free, triggering Jenkins to build container images and push signed/tagged artifacts into private Harbor. K3s pulls images over TLS from Harbor, serves apps via Nginx Ingress with persistent volumes, and exports cluster telemetry to Prometheus/Grafana while Rancher provides RBAC cluster management.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  DEV["GitHub Free Repository"] -->|"Webhook / Poll"| JEN["Jenkins CI/CD Pipeline"]
+  JEN -->|"Build & Push Image"| HAR["Harbor Private Registry"]
+  subgraph K8S["Private Cloud K3s Cluster (Rancher Managed)"]
+    ING["Nginx Ingress Controller"]
+    PODS["App Deployments + Persistent Storage"]
+    OBS["Prometheus & Grafana"]
+  end
+  JEN -->|"Rolling Deploy Manifest"| K8S
+  HAR -->|"Authenticated Image Pull"| PODS
+  ING --> PODS
+  PODS --> OBS</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph IAC["IaC Control Layer"]
+    TF["OpenTofu + Ansible<br/>Ubuntu Node Provisioning"]
+  end
+  subgraph DEVOPS["DevOps Services Node · 172.16.80.10"]
+    JK["Jenkins CI/CD"]
+    HB["Harbor Registry (TLS + Trivy Scan)"]
+    RN["Rancher Cluster Manager"]
+  end
+  subgraph CLUSTER["K3s Cluster · 172.16.80.20–22"]
+    CP["k3s-cp01 · Control Plane + etcd"]
+    W1["k3s-wk01 · Worker Node (Pods + PVC)"]
+    W2["k3s-wk02 · Worker Node (Pods + PVC)"]
+    NG["Nginx Ingress + kube-prometheus-stack"]
+  end
+  GH["GitHub Free (Source Repo)"]
+  TF -.-> CLUSTER
+  GH --> JK
+  JK -->|"Push :git-sha"| HB
+  JK -->|"kubectl apply / rollout"| CP
+  RN -->|"Cluster RBAC & UI"| CP
+  CP --> W1
+  CP --> W2
+  HB -->|"TLS Pull"| W1
+  HB -->|"TLS Pull"| W2
+  NG --> W1
+  NG --> W2</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Ubuntu Server LTS</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Hardened Linux OS baseline for K3s nodes and DevOps tooling</td>
+            <td>All Lab VMs</td>
+            <td>Open Source (GPL/Canonical)</td>
+            <td>Clean systemd/kernel support for containerd, K3s, and Docker Engine.</td>
+          </tr>
+          <tr>
+            <td>Docker Engine</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Container image builds inside Jenkins &amp; Harbor/Rancher hosting</td>
+            <td>DevOps Tooling Node</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Standard OCI image build engine for CI pipelines.</td>
+          </tr>
+          <tr>
+            <td>Kubernetes (K3s)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Lightweight CNCF-certified Kubernetes cluster for app workloads</td>
+            <td>k3s-cp01, k3s-wk01, k3s-wk02</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Full Kubernetes API parity with low RAM footprint ideal for lab hardware.</td>
+          </tr>
+          <tr>
+            <td>Rancher</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Multi-cluster Kubernetes RBAC, workload UI, and lifecycle visibility</td>
+            <td>DevOps Tooling Node</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Demonstrates enterprise Kubernetes governance beyond raw kubectl.</td>
+          </tr>
+          <tr>
+            <td>Harbor</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Private OCI container registry with RBAC and Trivy image scanning</td>
+            <td>DevOps Tooling Node</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Eliminates reliance on unverified public images and enforces supply-chain hygiene.</td>
+          </tr>
+          <tr>
+            <td>Jenkins &amp; GitHub Free</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Declarative Jenkinsfile CI/CD pipelines triggered from Git commits</td>
+            <td>DevOps Node + GitHub Cloud</td>
+            <td>Open Source (MIT) / Free Tier</td>
+            <td>Enterprise-standard CI/CD orchestrator with explicit pipeline-as-code stages.</td>
+          </tr>
+          <tr>
+            <td>Nginx</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Kubernetes Ingress controller &amp; TLS reverse proxy</td>
+            <td>K3s Cluster &amp; Edge Proxy</td>
+            <td>Open Source (BSD-2)</td>
+            <td>Predictable HTTP routing, TLS termination, and health-based load balancing.</td>
+          </tr>
+          <tr>
+            <td>OpenTofu &amp; Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Automated Ubuntu VM creation and K3s/OS configuration</td>
+            <td>Automation Control Host</td>
+            <td>Open Source (MPL-2.0 / GPLv3)</td>
+            <td>Reproducible zero-drift cluster bootstrap.</td>
+          </tr>
+          <tr>
+            <td>Prometheus &amp; Grafana</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Cluster CPU/RAM/pod health monitoring and rollout visibility</td>
+            <td>K3s Monitoring Namespace</td>
+            <td>Open Source (Apache 2.0 / AGPLv3)</td>
+            <td>Provides live telemetry during rolling updates and node failure drills.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Proxmox VE host (or nested lab nodes) with 4 Ubuntu VMs (1 DevOps node, 1 K3s control plane, 2 K3s workers), GitHub Free repo, and internal CA cert for Harbor TLS.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>IaC Node Provisioning &amp; Multi-Node K3s Cluster Bootstrap</h3>
+          </div>
+          <p>Provision Ubuntu VMs with OpenTofu, harden via Ansible (UFW, SSH keys, swap off, containerd CA trust), install K3s with Nginx Ingress, and import the cluster into Rancher.</p>
+          <ul class="lab-list"><li>Provision k3s-cp01, k3s-wk01, k3s-wk02, and devops01 via OpenTofu from the cloud-init template.</li><li>Bootstrap K3s server on k3s-cp01 disabling default Traefik so Nginx Ingress Controller is deployed cleanly.</li><li>Join k3s-wk01 and k3s-wk02 using the node token and import the cluster into Rancher for RBAC management.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized K3s Control Plane &amp; Worker Join (Ansible-Managed)
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC=&quot;--disable traefik --write-kubeconfig-mode 644&quot; sh -
+# On workers (token injected via Ansible Vault, never hardcoded):
+curl -sfL https://get.k3s.io | K3S_URL=&quot;https://172.16.80.20:6443&quot; K3S_TOKEN=&quot;&lt;K3S_NODE_TOKEN&gt;&quot; sh -
+kubectl get nodes -o wide</code></pre>
+          <p><b>Validation:</b> Confirm kubectl get nodes reports all 3 nodes Ready and Rancher dashboard displays cluster health Active.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Harbor Private Registry &amp; Jenkins CI/CD Pipeline</h3>
+          </div>
+          <p>Stand up Harbor with TLS and image vulnerability scanning, configure Kubernetes imagePullSecrets, and create a declarative Jenkinsfile pipeline building and deploying on git push.</p>
+          <ul class="lab-list"><li>Deploy Harbor on devops01 with internal CA certificate trusted by containerd on every K3s node.</li><li>Create scoped Harbor robot account credentials stored inside Jenkins Credentials Store and Kubernetes Secret (regcred).</li><li>Configure declarative Jenkinsfile: Checkout -&gt; Build OCI Image (:BUILD_SHA) -&gt; Push to Harbor -&gt; Deploy K8s Manifest -&gt; Verify Rollout Status.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code>// Sanitized Declarative Jenkinsfile Excerpt
+pipeline {
+  agent any
+  environment {
+    REGISTRY = &quot;harbor.lab.internal/corp-apps&quot;
+    TAG      = &quot;${env.GIT_COMMIT.take(7)}&quot;
+  }
+  stages {
+    stage('Build &amp; Push') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'harbor-robot', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'docker login harbor.lab.internal -u &quot;$U&quot; -p &quot;$P&quot;'
+          sh 'docker build -t $REGISTRY/demo-web:$TAG . &amp;&amp; docker push $REGISTRY/demo-web:$TAG'
+        }
+      }
+    }
+    stage('Rolling Deploy') {
+      steps {
+        sh 'kubectl set image deployment/demo-web web=$REGISTRY/demo-web:$TAG -n prod'
+        sh 'kubectl rollout status deployment/demo-web -n prod --timeout=120s'
+      }
+    }
+  }
+}</code></pre>
+          <p><b>Validation:</b> Push a sample HTML version bump to GitHub Free; confirm Jenkins builds, Harbor stores/scans the tagged image, and kubectl rollout status succeeds with zero dropped requests.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>Persistent Storage, Observability &amp; Rollback Verification</h3>
+          </div>
+          <p>Deploy kube-prometheus-stack for cluster telemetry, attach persistent volume claims (PVCs) for stateful workloads, and validate instant rollback and worker-node failure recovery.</p>
+          <ul class="lab-list"><li>Configure Deployment readinessProbe/livenessProbe and RollingUpdate strategy (maxSurge: 1, maxUnavailable: 0).</li><li>Deploy a stateful workload with PVC and verify data survives pod deletion.</li><li>Install kube-prometheus-stack via Helm and test kubectl rollout undo deployment/demo-web -n prod.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Rollback &amp; Node Drain Validation Commands
+kubectl rollout history deployment/demo-web -n prod
+kubectl rollout undo deployment/demo-web -n prod
+kubectl drain k3s-wk01 --ignore-daemonsets --delete-emptydir-data</code></pre>
+          <p><b>Validation:</b> Confirm instant rollback restores prior healthy revision and drained worker pods reschedule cleanly onto k3s-wk02.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>ImagePullBackOff from private Harbor is usually caused by missing containerd CA trust (/etc/rancher/k3s/registries.yaml) or a namespace-mismatched imagePullSecret.</li><li>Always set explicit CPU/memory requests and limits on every Deployment so a single misbehaving container cannot starve K3s kubelet.</li><li>Never leave Jenkins admin or K3s API port 6443 exposed outside the internal management subnet.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Bad Release Rollout Caught by Readiness Probe &amp; Instant Rollback</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated faulty commit breaks the application /healthz endpoint and triggers the Jenkins pipeline.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>New pod enters CrashLoopBackOff / unready state during rolling deployment.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect kubectl rollout status timeout, kubectl describe pod, and kubectl logs showing startup exception.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Confirm RollingUpdate (maxUnavailable: 0) kept existing healthy pods serving traffic with zero user downtime; run kubectl rollout undo deployment/demo-web -n prod.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify HTTP 200 continuity throughout the failed rollout and immediate stabilization on the previous Harbor image tag.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Readiness probes paired with immutable image tags turn bad deployments into non-events.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>Simulated Worker Node (k3s-wk01) Hard Failure &amp; Pod Rescheduling</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Worker node k3s-wk01 is abruptly powered off in Proxmox to simulate hardware failure.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Application replicas scheduled on k3s-wk01 become unreachable.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Watch kubectl get nodes transition k3s-wk01 to NotReady and monitor pod eviction timer in Rancher and Grafana.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Verify Kubernetes controller manager reschedules affected stateless replicas onto healthy worker k3s-wk02 automatically.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Nginx Ingress routes 100% of traffic to rescheduled pods on k3s-wk02 and record measured failover duration.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Running at least 2 replicas with PodAntiAffinity across workers prevents single-node hardware outages from stopping apps.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Private Harbor ImagePullBackOff After Certificate Rotation</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>After renewing Harbor TLS certificates, new pod deployments on k3s-wk02 fail with x509 unknown authority errors.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Deployments stall in ImagePullBackOff on one worker node.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Run kubectl describe pod &lt;POD&gt; to spot x509 certificate error and compare /etc/rancher/k3s/registries.yaml across nodes.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Push updated CA bundle consistently to all K3s nodes via Ansible playbook and restart k3s-agent cleanly.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm pod pulls image from Harbor and transitions to Running Ready 1/1.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Managing CA trust bundles via Ansible prevents asymmetric node-by-node drift.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Harbor Trivy Scan Flagging Critical CVE in Base Image</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A Jenkins build uses an outdated base image containing a simulated high/critical vulnerability.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Deploying vulnerable base layers introduces avoidable exposure into the private cluster.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review Harbor vulnerability tab displaying CVE breakdown and affected OS package layer.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Update Dockerfile to a patched slim/distroless base image, commit to GitHub, and re-run Jenkins build.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Harbor scan report shows critical CVE cleared before promoting image to prod namespace.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Automated registry scanning shifts vulnerability detection left before workloads ever reach Kubernetes.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Persistent Volume Data Survival Across Pod Deletion</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A stateful database/app pod is terminated unexpectedly during maintenance.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Risk of losing runtime application state if storage was configured as ephemeral emptyDir.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect kubectl get pvc,pv confirming Bound persistent volume claim attached to the Deployment/StatefulSet.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Delete pod intentionally and allow Kubernetes to recreate it mounting the same PVC.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm pre-deletion test records remain intact after the replacement pod starts.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Separating persistent storage lifecycle from ephemeral pod lifecycles is fundamental to reliable Kubernetes operations.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>Cluster IaC design, Harbor TLS/registry model, Jenkinsfile pipeline, and failure drills are complete; live Rancher, Harbor, Jenkins, and Grafana captures remain pending lab execution.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>K3s Multi-Node &amp; Rancher Cluster Health Proof</td>
+            <td>kubectl get nodes output &amp; Rancher UI screenshot</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Jenkins Pipeline &amp; Harbor Scanned Artifact</td>
+            <td>Jenkins stage view + Harbor Trivy scan screenshot</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Zero-Downtime Rollout &amp; Rollback Trace</td>
+            <td>kubectl rollout history + continuous curl log</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Worker Node Failure Rescheduling Log</td>
+            <td>Timestamped kubectl get pods -o wide capture</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Grafana Kubernetes Cluster Dashboard</td>
+            <td>Node/pod CPU &amp; memory dashboard capture</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Linux Server Administration (Ubuntu)</li><li>Docker Engine &amp; OCI Containers</li><li>Kubernetes (K3s) Administration</li><li>Rancher Cluster Management</li><li>Harbor Private Registry &amp; Image Scanning</li><li>Jenkins CI/CD Pipelines</li><li>Nginx Ingress &amp; Reverse Proxy</li><li>OpenTofu &amp; Ansible IaC</li><li>Rolling Updates &amp; Rollbacks</li><li>Kubernetes Observability (Prometheus/Grafana)</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Building a complete, enterprise-aligned private Kubernetes and CI/CD platform on open-source tooling—covering private registry security, automated rollouts, persistent storage, and node failure recovery.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Automate Linux node setup, deploy multi-node K3s + Rancher + Harbor + Jenkins, validate rolling updates/rollbacks, and monitor cluster health in Grafana.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>OpenTofu/Ansible provision Ubuntu nodes running a 3-node K3s cluster managed by Rancher, fed exclusively by Jenkins -&gt; Harbor TLS pipelines and monitored by kube-prometheus-stack.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering IaC cluster bootstrap, Harbor + declarative Jenkinsfile CI/CD, and PVC/rollback/observability verification.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Managing TLS CA trust cleanly across containerd nodes, sizing JVM/registry footprints for lab RAM, and validating genuine zero-downtime rollouts.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented resolutions for CrashLoopBackOff rollbacks, worker node failures, Harbor x509 ImagePullBackOff, base image CVEs, and PVC state verification.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Complete platform architecture, Jenkinsfile, K3s bootstrap runbooks, and five operational scenarios are authored; live pipeline screenshots and failover metrics await lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Combining readiness probes, immutable image tags, and private registry scanning creates safe, auditable release velocity.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Adopt GitOps pull-based reconciliation with Argo CD alongside Jenkins CI for declarative cluster state enforcement.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4.5-minute Kubernetes &amp; DevOps demonstration walking through a real code commit flowing from GitHub -&gt; Jenkins -&gt; Harbor -&gt; K3s, followed by a rollback and worker failover.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Private Cloud DevOps Architecture</td>
+            <td>Show Mermaid CI/CD flow and Rancher cluster overview.</td>
+            <td>Walk through how OpenTofu, Ansible, Jenkins, Harbor, and K3s form an end-to-end delivery pipeline.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:50</span></td>
+            <td>Git Commit to Harbor Private Registry</td>
+            <td>Push commit to GitHub Free, show Jenkins build stages and Harbor Trivy scan.</td>
+            <td>Demonstrate immutable SHA tagging and automated vulnerability scanning before deployment.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:50 – 2:45</span></td>
+            <td>Zero-Downtime Rolling Update &amp; Rollback</td>
+            <td>Watch kubectl rollout status, inspect live app change, then execute kubectl rollout undo.</td>
+            <td>Show readiness-gated rolling deployments and instant single-command rollback.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:45 – 3:45</span></td>
+            <td>Worker Node Failure &amp; Rescheduling</td>
+            <td>Power down k3s-wk01, watch pods reschedule to k3s-wk02 in Rancher/Grafana.</td>
+            <td>Demonstrate automated pod recovery and cluster telemetry visibility.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:45 – 4:25</span></td>
+            <td>Governance &amp; Takeaway Summary</td>
+            <td>Display Grafana cluster dashboard and PVC verification.</td>
+            <td>Summarize Linux, Kubernetes, and CI/CD governance practices demonstrated.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-07.html"><span class="lab-pager__dir">← Previous Lab (07)</span><span class="lab-pager__t">Enterprise Network Operations Centre (NOC) &amp; Infrastructure Monitoring</span></a>
+    <a class="lab-pager__next" href="project-09.html"><span class="lab-pager__dir">Next Lab (09) →</span><span class="lab-pager__t">Enterprise Identity, Access Management &amp; Zero Trust Security</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

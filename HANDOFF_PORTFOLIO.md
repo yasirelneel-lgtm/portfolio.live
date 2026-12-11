@@ -1,27 +1,11 @@
-# Portfolio Handoff
+# Portfolio v2 Handoff
 
 ## Delivered
-- Rebuilt `index.html`, new `styles.css` and `app.js`. Tailwind and Lucide removed; Google Fonts is the only external dependency.
-- Concept: "as-built drawings". Each case study is a clickable system schematic with an animated key link.
-- Portrait plate amended for warm-white graded canvas: high-key white studio background seamlessly integrates into the light canvas with clean executive color grading and soft double bezel.
-- Contact channels: Verified email composition drawer and direct copy (phone number, GitHub link, and contact card/vCard removed).
-- The form composes an email in Gmail, Outlook or a mail app. There is no backend, so nothing is stored.
-- Resume download option removed per direction.
+- Promoted Portfolio v2 (dark optical-fibre design system, WebGL hero, GSAP/ScrollTrigger, Lenis, interactive as-built schematics) into `portfolio.live`.
+- Added **Entrepreneurship & Technology Leadership** section for **Sagittarius IT Services Inc.** (Founder & CEO, consultancy in development for SMBs) with recruiter-first career positioning, updated hero summary, SEO/JSON-LD metadata, and 3-way project distinction (Enterprise Employment vs. Sagittarius Initiative vs. Independent Technology Project).
+- Synced verified LinkedIn career history (Anabia, Earlier Foundation 2008–2015, enriched QAST/Home Express/Mnour Optics roles), credentials (CCNA, ICDL, Windows Server assessment, Coursera verification link), languages (`English · Arabic`), and 3 colleague endorsements.
+- Added **Enterprise IT Labs & Technical Projects** section with 8-category filtering and 9 standalone technical project pages (`labs/project-01.html` through `labs/project-09.html`), each with Sections A–J, 2 dark-theme Mermaid architecture diagrams, sanitized configs, 5 failure scenarios, honest pending-validation ledgers, and 3–5 minute video scripts.
 
 ## Verified (Playwright Chromium, 320/390/768/1024/1440)
-- Zero console errors and no horizontal overflow at all five widths; no schematic node overlaps or escapes its stage.
-- Passed: tabs and arrow keys, node readouts, HUD, form validation, compose popup, drawer Esc close, mobile menu jump.
-- Passed: reduced-motion values, skip link is first tab stop.
-- No banned cliches and no `#000`. Not tested: real iOS/Android devices, Safari, Firefox.
-
-## Yasir to confirm before publishing
-1. `$1.8M+`, `100% Zero-Defect Phase-Gate Sign-offs`, `100% SLA` (KTN): from CLAUDE.md, not in the master resume. The old page said 99.98% SLA.
-2. 60% OpEx: the resume credits the SAP to Odoo migration at Mnour Optics, so Case 3 shows it with that label, not as an M365 result.
-3. AZ-104 and PMP are shown as in progress, per the master resume. Update them when earned.
-4. Intune MDM, Kanban, Proxmox and the "Senior" title come from CLAUDE.md or MEMORY.md, not resume delivery bullets.
-5. AIDOMS copy comes from MEMORY.md (the blueprint PDF could not be read). Check "a person approving what leaves the building".
-6. Phone, GitHub link, Contact Card (vCard), and Resume download removed as directed.
-7. Sagittarius is not in the timeline: no verified dates or title were available.
-
-## Not done
-- No git commit or push (Rule #6). `profile.jpg.jpg` is an unused duplicate, left in place.
+- Zero console errors, zero horizontal overflow, zero schematic node overlaps, and 18/18 Mermaid SVG diagrams verified cleanly across all 9 lab pages.
+- Zero banned AI clichés, zero fabricated version numbers/metrics, and zero private IPs, credentials, phone numbers, or resume downloads exposed.

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 06: Enterprise Endpoint Management &amp; Microsoft Infrastructure Administration | Yasir Hamadelnil</title>
+  <meta name="description" content="A multi-department corporate endpoint and identity lifecycle lab automating user onboarding, Group Policy software/security baseline deployment, OS imaging, IT asset inventory via GLPI, and cross-platform Linux endpoint management via Ansible.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 06 · Microsoft Enterprise Administration</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Microsoft Enterprise Administration</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Endpoint Management &amp; Microsoft Infrastructure Administration</h1>
+      <p class="lab-hero__sub">A multi-department corporate endpoint and identity lifecycle lab automating user onboarding, Group Policy software/security baseline deployment, OS imaging, IT asset inventory via GLPI, and cross-platform Linux endpoint management via Ansible.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Windows Server</li><li>Active Directory</li><li>PowerShell</li><li>Group Policy</li><li>Microsoft Entra ID Free</li><li>GLPI</li><li>WDS</li><li>Ansible</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Showcases practical Systems Administrator, IT Operations, and End-User Computing (EUC) leadership skills: repeatable joiner-mover-leaver automation, zero-touch standardization, asset governance, and crisp license awareness.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Manual employee onboarding creates inconsistent permissions, missed security baselines, orphaned accounts during offboarding, and inaccurate hardware/software asset inventories across Windows and Linux fleets.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Structure departmental Active Directory OUs, RBAC security groups, and standardized Group Policy baselines.</li><li>Build PowerShell automation for CSV-driven employee onboarding (account creation, group assignment, home directory, audit log) and instant offboarding (disable, group strip, OU move).</li><li>Deploy OS imaging and software packaging workflows using Windows Deployment Services (WDS) and GPO/PowerShell scripts.</li><li>Implement centralized hardware/software inventory and ticketing/asset reporting using GLPI with automated endpoint agents.</li><li>Manage Linux developer workstations alongside Windows endpoints using Ansible playbooks, clearly noting native Microsoft vs. open-source simulation boundaries.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Clearly distinguishing native Microsoft administration capabilities (AD DS, GPO, WDS, PowerShell, Entra ID Free) from open-source equivalents (GLPI for asset/inventory, Ansible for Linux) when Intune/SCCM/M365 commercial licenses are not present.</li><li>Ensuring automated offboarding revokes active Kerberos sessions and preserves audit trails without accidentally deleting shared data.</li><li>Designing idempotent PowerShell scripts that validate inputs, handle duplicate usernames gracefully, and log every action.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated corporate EUC design assumptions establish realistic departmental policies, lifecycle automation workflows, and asset reporting goals.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Clearpath Advisory Group (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Departments</dt><dd>5 Departments (Executive, Finance, IT, Operations, Engineering)</dd></div>
+        <div class="assump"><dt>Simulated Fleet Mix</dt><dd>Windows Domain Workstations + Ubuntu Engineering Endpoints</dd></div>
+        <div class="assump"><dt>Lifecycle Automation</dt><dd>CSV-Driven PowerShell Joiner / Mover / Leaver Scripts</dd></div>
+        <div class="assump"><dt>Asset &amp; Inventory System</dt><dd>GLPI Server + Automated Windows/Linux Inventory Agents</dd></div>
+        <div class="assump"><dt>Licensing Transparency</dt><dd>Native AD/GPO/WDS/Entra Free + Open-Source GLPI/Ansible (Intune Optional)</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Automated onboarding script provisions a compliant AD account, departmental security groups, and audit entry in under 30 seconds.</li><li>Automated offboarding disables account, clears group memberships (logging prior groups for audit), moves object to DisabledUsers OU, and revokes sessions.</li><li>GLPI asset inventory automatically captures hostname, OS patch level, hardware specs, and installed software across Windows and Linux endpoints.</li><li>Group Policy enforces BitLocker/firewall baselines, drive mappings, and restricted local administrator privileges.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Active Directory, Group Policy, and WDS govern Windows endpoints natively while Entra ID Free provides cloud directory exposure. PowerShell automates identity lifecycle tasks, GLPI aggregates cross-platform hardware/software inventory, and Ansible enforces configuration standards on Linux workstations.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph MS["Native Microsoft Infrastructure"]
+    AD["Active Directory & GPO"]
+    WDS["WDS OS Deployment"]
+    PS["PowerShell Lifecycle Automation"]
+    ENTRA["Entra ID Free (Optional Intune/M365)"]
+  end
+  subgraph OSS["Open-Source Fleet & Asset Layer"]
+    GLPI["GLPI Asset & Inventory Server"]
+    ANS["Ansible Linux Endpoint Mgmt"]
+  end
+  subgraph FLEET["Simulated Departmental Endpoints"]
+    WIN["Windows Workstations"]
+    LIN["Ubuntu Engineering Endpoints"]
+  end
+  PS --> AD
+  AD --> WIN
+  WDS --> WIN
+  AD -.-> ENTRA
+  ANS --> LIN
+  WIN -->|"GLPI Agent"| GLPI
+  LIN -->|"GLPI Agent"| GLPI</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph CORE["Infrastructure Subnet · 172.16.60.0/24"]
+    DC["EUC-DC01 · Windows Server<br/>AD DS / GPO / PowerShell JML"]
+    IMG["EUC-WDS01 · Windows Server<br/>WDS PXE Imaging + Software Share"]
+    INV["EUC-GLPI01 · Ubuntu Server<br/>GLPI Asset DB + Ansible Control"]
+  end
+  subgraph CLIENTS["Departmental Endpoints"]
+    W_FIN["FIN-WS01 · Windows (Finance OU)<br/>GPO Hardened + GLPI Agent"]
+    W_OPS["OPS-WS01 · Windows (Ops OU)<br/>WDS Imaged + GLPI Agent"]
+    L_ENG["ENG-LNX01 · Ubuntu Workstation<br/>Ansible Managed + GLPI Agent"]
+  end
+  ENTRA["Microsoft Entra ID Free (Cloud)"]
+  DC -->|"GPO Policies & Auth"| W_FIN
+  DC -->|"GPO Policies & Auth"| W_OPS
+  IMG -.->|"PXE Boot / WIM Image"| W_OPS
+  DC -.->|"Scoped Sync"| ENTRA
+  INV -->|"SSH Ansible Playbooks"| L_ENG
+  W_FIN -->|"HTTPS Inventory XML/JSON"| INV
+  W_OPS -->|"HTTPS Inventory XML/JSON"| INV
+  L_ENG -->|"HTTPS Inventory XML/JSON"| INV</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> Native Microsoft vs. Open-Source Boundary: Active Directory, Group Policy, PowerShell, WDS, and Microsoft Entra ID Free run natively on Microsoft platforms. IT asset inventory/reporting uses GLPI (open source) and Linux endpoint management uses Ansible (open source) to simulate enterprise fleet governance without commercial licensing barriers. Microsoft Intune, Configuration Manager (SCCM), M365, Windows Autopilot, and Defender for Endpoint are documented strictly as optional commercial extensions when licenses permit.</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Windows Server &amp; Active Directory</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Native departmental OUs, RBAC groups, and Kerberos identity</td>
+            <td>EUC-DC01</td>
+            <td>Microsoft 180-Day Evaluation (Native)</td>
+            <td>Authoritative directory core for Windows corporate environments.</td>
+          </tr>
+          <tr>
+            <td>PowerShell</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Automated employee onboarding, offboarding &amp; compliance reporting</td>
+            <td>EUC-DC01 / Admin Host</td>
+            <td>Built-in / Open Source (MIT)</td>
+            <td>Eliminates manual ADUC errors and produces auditable JML logs.</td>
+          </tr>
+          <tr>
+            <td>Group Policy (GPO)</td>
+            <td><span class="ver-pending">Native Windows Role</span></td>
+            <td>Security baselines, restricted admin rights, software &amp; printer config</td>
+            <td>EUC-DC01</td>
+            <td>Included with Windows Server (Native)</td>
+            <td>Zero-cost native enterprise policy engine for domain-joined Windows.</td>
+          </tr>
+          <tr>
+            <td>Windows Deployment Services (WDS)</td>
+            <td><span class="ver-pending">Native Windows Role</span></td>
+            <td>Network PXE OS image deployment for standardized workstations</td>
+            <td>EUC-WDS01</td>
+            <td>Included with Windows Server (Native)</td>
+            <td>Demonstrates repeatable bare-metal Windows imaging over LAN.</td>
+          </tr>
+          <tr>
+            <td>Microsoft Entra ID Free</td>
+            <td><span class="ver-pending">Cloud SaaS (Free Tier)</span></td>
+            <td>Cloud identity registration &amp; directory alignment</td>
+            <td>Microsoft Cloud</td>
+            <td>Microsoft Free Tier (Native)</td>
+            <td>Demonstrates cloud-ready identity hygiene within free tier limits.</td>
+          </tr>
+          <tr>
+            <td>GLPI (ITAM &amp; Inventory)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Hardware/software endpoint inventory &amp; management reports</td>
+            <td>EUC-GLPI01 (Ubuntu)</td>
+            <td>Open Source (GPLv2) — Simulated ITAM</td>
+            <td>Replaces commercial SCCM/Intune asset inventory reporting transparently.</td>
+          </tr>
+          <tr>
+            <td>Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Automated patching, sudoers hardening &amp; package rollout on Linux</td>
+            <td>EUC-GLPI01 -&gt; ENG-LNX01</td>
+            <td>Open Source (GPLv3) — Linux EUC</td>
+            <td>Provides GPO-equivalent configuration control for Linux workstations.</td>
+          </tr>
+          <tr>
+            <td>Intune / SCCM / Autopilot / M365 / Defender</td>
+            <td><span class="ver-pending">Optional (Licensing Dependent)</span></td>
+            <td>Cloud MDM, zero-touch OOBE &amp; EDR extensions when licensed</td>
+            <td>Commercial Extension Scope</td>
+            <td>Microsoft Commercial (Optional)</td>
+            <td>Documented transparently as commercial upgrades—not claimed unless licensed.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Isolated EUC lab subnet (172.16.60.0/24), Windows Server Evaluation ISO, Windows client evaluation ISO, Ubuntu Server &amp; workstation ISOs, and GLPI agent installers.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Departmental OU Architecture &amp; PowerShell JML Automation</h3>
+          </div>
+          <p>Create departmental OUs and write idempotent PowerShell scripts for HR CSV-driven onboarding and immediate security-compliant offboarding.</p>
+          <ul class="lab-list"><li>Build OUs for Executive, Finance, IT, Operations, Engineering, and DisabledUsers.</li><li>Write New-CorpOnboarding.ps1 reading HR CSV fields (First, Last, Department, Title, Manager), generating unique SamAccountName, temporary password, OU placement, and CSV audit log.</li><li>Write Invoke-CorpOffboarding.ps1 disabling the user, exporting prior group memberships to JSON for audit retention, removing non-default groups, and moving the object to DisabledUsers.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized PowerShell Offboarding Snippet (Invoke-CorpOffboarding.ps1)
+param([Parameter(Mandatory)][string]$SamAccountName)
+$user = Get-ADUser -Identity $SamAccountName -Properties MemberOf
+$groups = $user.MemberOf | Where-Object { $_ -notmatch &quot;Domain Users&quot; }
+[PSCustomObject]@{ User=$SamAccountName; Timestamp=(Get-Date -Format s); PriorGroups=$groups } |
+  ConvertTo-Json | Out-File &quot;C:\Audit\Offboard_$SamAccountName.json&quot;
+Disable-ADAccount -Identity $SamAccountName
+foreach ($g in $groups) { Remove-ADGroupMember -Identity $g -Members $SamAccountName -Confirm:$false }
+Move-ADObject -Identity $user.DistinguishedName -TargetPath &quot;OU=DisabledUsers,DC=corp,DC=lab,DC=local&quot;</code></pre>
+          <p><b>Validation:</b> Run onboarding + offboarding against test user CSV; confirm JSON audit artifact created, account disabled, and group memberships stripped.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>WDS PXE Imaging &amp; Group Policy Baseline Hardening</h3>
+          </div>
+          <p>Configure WDS boot/install images for standardized workstation provisioning and deploy departmental GPOs for firewall, local admin restriction (LAPS-style hygiene), and MSI software rollout.</p>
+          <ul class="lab-list"><li>Configure WDS role on EUC-WDS01 with Windows boot.wim and standardized install.wim plus DHCP options 66/67 where required.</li><li>Link GPOs restricting standard users from Local Administrators, enforcing screen lock timeouts, and deploying GLPI Agent MSI cleanly via startup script/GPO.</li><li>Deploy Ansible role to ENG-LNX01 enforcing unattended security updates, UFW firewall, and GLPI Linux agent.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Ansible Linux Workstation Baseline (euc_linux.yml)
+- name: Standardize Engineering Linux endpoints
+  hosts: linux_workstations
+  become: true
+  tasks:
+    - ansible.builtin.apt:
+        name: [unattended-upgrades, ufw, glpi-agent]
+        state: present
+        update_cache: true
+    - community.general.ufw:
+        state: enabled
+        policy: deny</code></pre>
+          <p><b>Validation:</b> Verify test Windows VM boots via PXE into WDS menu, GPO applies via gpresult /r, and ENG-LNX01 passes Ansible check mode with zero drift.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>GLPI Asset Inventory &amp; Management Reporting</h3>
+          </div>
+          <p>Aggregate automated hardware, OS version, and installed software telemetry from both Windows and Linux endpoints inside GLPI and export executive compliance reports.</p>
+          <ul class="lab-list"><li>Deploy GLPI web stack on EUC-GLPI01 with TLS and native inventory endpoint enabled.</li><li>Verify Windows (FIN-WS01, OPS-WS01) and Linux (ENG-LNX01) agents check in automatically.</li><li>Generate fleet summary reports: OS distribution, missing patch indicators, unauthorized software inventory, and disabled vs. active user counts.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized PowerShell Active vs. Disabled Account Compliance Report
+Get-ADUser -Filter * -Properties Department, LastLogonDate, Enabled |
+  Select-Object SamAccountName, Department, Enabled, LastLogonDate |
+  Export-Csv &quot;C:\Audit\AD_Lifecycle_Report.csv&quot; -NoTypeInformation</code></pre>
+          <p><b>Validation:</b> Confirm all 3 lab endpoints appear in GLPI Computers view with accurate CPU/RAM/OS and software lists.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>GPO MSI deployments fail silently if the distribution share lacks Read permissions for Domain Computers (not just Domain Users).</li><li>WDS PXE across routed VLANs requires IP Helper / DHCP Relay configured on the router—avoid DHCP options 66/67 when IP helpers are available.</li><li>Always handle special characters and name collisions cleanly in PowerShell onboarding scripts before calling New-ADUser.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Bulk Onboarding of 15 Simulated New Hires Across 3 Departments</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>HR submits a CSV roster for a simulated hiring cohort spanning Finance, Operations, and Engineering.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Manual account creation risks inconsistent naming, wrong departmental groups, and missing audit records.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Validate CSV headers, duplicate UPN checks, and target OU existence in a dry-run (-WhatIf) pass before execution.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Execute New-CorpOnboarding.ps1 against the validated CSV to provision all 15 accounts with correct OUs, security groups, and onboarding summary report.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Get-ADUser counts match exactly 15 new accounts across the 3 target OUs with zero naming collisions.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Dry-run validation (-WhatIf) catches CSV formatting defects before touching production Active Directory.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>Urgent Same-Hour Employee Offboarding &amp; Audit Trail Preservation</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>HR requests immediate access revocation for a departing Finance employee while requiring a record of former permissions.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Deleting the account destroys audit history, while leaving groups attached risks residual access.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review user active group memberships and last logon timestamp before taking action.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Execute Invoke-CorpOffboarding.ps1 to archive group memberships to JSON, disable account, strip groups, and relocate object to DisabledUsers OU.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm test login fails immediately with Account Disabled error and JSON audit artifact is readable.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Automated offboarding converts a high-risk security handoff into a consistent, auditable 10-second procedure.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>GPO Software Deployment Failing on Finance Workstations</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A newly linked MSI deployment GPO fails to install the GLPI inventory agent on FIN-WS01.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Finance endpoints do not appear in the central GLPI asset dashboard.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Event Viewer Application and GroupPolicy logs (Event ID 1274 / AppMgmt errors) and verify network share NTFS/SMB permissions.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Grant Domain Computers Read &amp; Execute permissions on the software distribution share and enable Always wait for the network at computer startup GPO.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Reboot FIN-WS01, verify agent installs cleanly, and confirm FIN-WS01 checks into GLPI.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Computer-scoped GPOs execute under the SYSTEM / Domain Computers context, not the logged-in user.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Unauthorized Local Administrator Privilege Drift</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A compliance scan reveals a standard Finance user was manually added to the local Administrators group on FIN-WS01.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Excessive local admin privileges increase malware and unauthorized software installation risk.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Check GLPI/PowerShell local group audit report identifying the unauthorized member.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Enforce Group Policy Restricted Groups / Local Users and Groups preference replacing local Administrators with only approved IT Admin group.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Run gpupdate /force and net localgroup administrators on FIN-WS01 confirming unauthorized account removal.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Enforcing least privilege through declarative GPO preferences eliminates permanent privilege creep.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Unpatched Linux Engineering Workstation Flagged in Inventory</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>GLPI inventory report flags ENG-LNX01 running an outdated OpenSSH/kernel package compared to security baseline.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Linux developer endpoints outside Active Directory GPO often lag behind Windows patch compliance.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review GLPI installed software report and run Ansible in --check mode against linux_workstations.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Execute Ansible security-patch playbook updating packages and confirming unattended-upgrades timer is enabled.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Force GLPI agent inventory refresh and confirm updated package versions reflect in GLPI.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Unified inventory (GLPI) paired with cross-platform automation (GPO + Ansible) closes the Windows/Linux management gap.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>PowerShell JML scripts, GPO baseline architecture, and GLPI/Ansible workflows are ready for execution; native vs. open-source boundaries are explicitly documented with zero unverified claims.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>PowerShell Bulk Onboarding &amp; Offboarding Audit Logs</td>
+            <td>Sanitized CSV/JSON outputs + ADUC OU tree capture</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>GPO Precedence &amp; Hardening Report</td>
+            <td>gpresult /h export from FIN-WS01</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>WDS PXE Boot Capture</td>
+            <td>Proxmox console screenshot of WDS imaging menu</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>GLPI Cross-Platform Asset Report</td>
+            <td>GLPI screenshot listing Windows &amp; Linux inventory</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Ansible Linux Endpoint Convergence Log</td>
+            <td>Sanitized ansible-playbook summary output</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Windows Server &amp; Active Directory</li><li>PowerShell Lifecycle Automation</li><li>Group Policy Engineering</li><li>Windows Deployment Services (WDS)</li><li>Microsoft Entra ID Administration</li><li>IT Asset Management (GLPI)</li><li>Linux Endpoint Automation (Ansible)</li><li>User Joiner-Mover-Leaver Governance</li><li>Endpoint Security Baselines</li><li>Enterprise EUC Reporting</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Standardizing Windows and Linux endpoint administration, user lifecycle automation, and hardware/software asset reporting in a home lab while remaining completely transparent about native Microsoft vs. open-source simulation boundaries.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Automate employee onboarding/offboarding via PowerShell, standardize workstation imaging and GPO hardening, deploy GLPI fleet inventory, and manage Linux workstations via Ansible.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Native AD DS, GPO, WDS, and Entra ID Free manage Windows clients while GLPI centralizes cross-platform ITAM reporting and Ansible governs Linux workstations.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering PowerShell JML automation, WDS + GPO/Ansible endpoint baselines, and automated GLPI asset reporting.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Managing computer-context permissions for GPO software installs, preserving offboarding audit logs, and unifying mixed Windows/Linux visibility.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented resolutions for MSI share permission failures, local admin drift, bulk CSV onboarding validation, and Linux patch compliance.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Complete automation scripts, GPO baseline designs, and licensing transparency matrix are ready; lab execution screenshots and GLPI reports remain pending run completion.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Treating employee lifecycle and endpoint baselines as versioned code (PowerShell + Ansible) eliminates repetitive helpdesk errors and audit gaps.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>When an M365 Developer/Business Premium sandbox is available, extend the lab with Microsoft Intune compliance policies and Windows Autopilot enrollment.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4-minute Microsoft &amp; Endpoint Management demonstration showcasing live PowerShell onboarding/offboarding, GPO enforcement, and cross-platform GLPI inventory.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>EUC Architecture &amp; Tooling Scope</td>
+            <td>Show Mermaid diagram highlighting Native Microsoft vs. GLPI/Ansible layers.</td>
+            <td>Outline the departmental endpoint fleet and explain transparently which functions use native Microsoft roles versus open-source equivalents.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:50</span></td>
+            <td>Live PowerShell Onboarding &amp; Offboarding</td>
+            <td>Run New-CorpOnboarding.ps1 then Invoke-CorpOffboarding.ps1 with JSON audit log.</td>
+            <td>Demonstrate repeatable CSV-driven provisioning and instant, auditable access revocation.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:50 – 2:45</span></td>
+            <td>GPO Hardening &amp; Local Admin Control</td>
+            <td>Show gpresult report and restricted Administrators verification on FIN-WS01.</td>
+            <td>Walk through least-privilege workstation policies and automated agent rollout.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:45 – 3:35</span></td>
+            <td>GLPI Cross-Platform Inventory &amp; Ansible</td>
+            <td>Open GLPI Computers dashboard showing both Windows and Ubuntu endpoints.</td>
+            <td>Show unified hardware/software visibility across Windows and Linux endpoints.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:35 – 4:10</span></td>
+            <td>Operational Value Summary</td>
+            <td>Display AD lifecycle CSV compliance report.</td>
+            <td>Summarize how automation reduces onboarding lead time and tightens audit compliance.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-05.html"><span class="lab-pager__dir">← Previous Lab (05)</span><span class="lab-pager__t">Enterprise Multi-Site Network Engineering &amp; Security</span></a>
+    <a class="lab-pager__next" href="project-07.html"><span class="lab-pager__dir">Next Lab (07) →</span><span class="lab-pager__t">Enterprise Network Operations Centre (NOC) &amp; Infrastructure Monitoring</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

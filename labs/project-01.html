@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 01: Enterprise Hybrid Infrastructure &amp; Cloud Integration | Yasir Hamadelnil</title>
+  <meta name="description" content="A simulated mid-market enterprise environment uniting on-premises Active Directory Domain Services on Proxmox VE with Microsoft Azure virtual workloads over encrypted WireGuard connectivity, governed by centralized Zabbix monitoring and Ansible automation.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 01 · Enterprise Infrastructure &amp; Cloud</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Enterprise Infrastructure &amp; Cloud</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Hybrid Infrastructure &amp; Cloud Integration</h1>
+      <p class="lab-hero__sub">A simulated mid-market enterprise environment uniting on-premises Active Directory Domain Services on Proxmox VE with Microsoft Azure virtual workloads over encrypted WireGuard connectivity, governed by centralized Zabbix monitoring and Ansible automation.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Proxmox VE</li><li>Windows Server</li><li>Active Directory</li><li>Microsoft Entra ID</li><li>Azure VNet</li><li>WireGuard</li><li>Zabbix</li><li>Ansible</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Designed to mirror the hybrid reality of Canadian mid-sized organizations modernizing legacy on-premises Active Directory estates into Microsoft Azure without disrupting daily authentication, file services, or line-of-business applications.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Organizations transitioning to cloud services often face identity fragmentation, inconsistent Group Policy enforcement, blind spots between on-premises servers and cloud VMs, and fragile single-domain-controller topologies that stall operations during hardware failures.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Deploy a structured multi-OU Active Directory forest with redundant DNS, DHCP, and hardened Group Policy baselines.</li><li>Establish encrypted site-to-site routing between local Proxmox subnets and an Azure Virtual Network using WireGuard.</li><li>Integrate hybrid identity into Microsoft Entra ID within supported free-tier licensing constraints.</li><li>Instrument both on-premises Windows/Linux servers and Azure VMs inside a unified Zabbix monitoring plane.</li><li>Validate automated Ansible configuration management, system state backups, and primary domain controller failure recovery.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Maintaining deterministic split-horizon DNS resolution across local AD DNS zones and Azure Private DNS.</li><li>Preserving secure WireGuard tunnel routing without exposing inbound administrative ports on the home lab router.</li><li>Designing realistic FSMO role seizure and authoritative vs. non-authoritative AD restore runbooks inside constrained single-host lab resources.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>The following simulated enterprise parameters serve as engineering design assumptions for sizing subnets, OU structures, authentication flows, and recovery targets—not an actual customer deployment.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Northbridge Logistics Corp. (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Headcount</dt><dd>250 Employees · 5 Departments</dd></div>
+        <div class="assump"><dt>Simulated Locations</dt><dd>1 Primary HQ + 1 Azure Canada Central Region</dd></div>
+        <div class="assump"><dt>Availability Target</dt><dd>99.9% Core Auth &amp; DNS Availability (Simulated)</dd></div>
+        <div class="assump"><dt>Backup &amp; Recovery Target</dt><dd>RPO &lt;= 24h System State · RTO &lt;= 60 min (Simulated)</dd></div>
+        <div class="assump"><dt>Network Addressing</dt><dd>RFC 1918 Lab Subnets (172.16.10.0/24 &lt;-&gt; 10.60.0.0/16)</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Centralized Kerberos/LDAP authentication with role-scoped OU hierarchy (IT, Finance, Operations, HR, Service Accounts).</li><li>Zero direct RDP/SSH exposure from the public internet to domain controllers or cloud workloads.</li><li>Encrypted site-to-site tunnel carrying AD replication, LDAP queries, and Zabbix agent metrics to Azure.</li><li>Automated daily system-state backup of primary AD DS and reproducible Ansible server baseline hardening.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>The architecture separates on-premises identity and management subnets on Proxmox VE from cloud compute subnets in Microsoft Azure, connected by an Ubuntu WireGuard gateway pair. Microsoft Entra ID receives scoped directory synchronization where supported, while Zabbix polls both environments through the tunnel.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph ONPREM["On-Premises Lab (Proxmox VE)"]
+    AD["Active Directory / DNS / DHCP"]
+    MGMT["Ansible & Zabbix Control"]
+    WG1["WireGuard Edge Gateway"]
+  end
+  subgraph CLOUD["Microsoft Azure (Canada Central)"]
+    WG2["Azure WireGuard VM"]
+    APP["Azure Workloads (Win/Linux)"]
+    ENTRA["Microsoft Entra ID"]
+  end
+  AD --> WG1
+  MGMT --> WG1
+  WG1 <==>|"Encrypted Site-to-Site VPN"| WG2
+  WG2 --> APP
+  AD -.->|"Scoped Hybrid Identity Sync"| ENTRA</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph PVE["Proxmox VE 9.1.4 · vmbr1 (172.16.10.0/24)"]
+    DC1["DC01 · Windows Server Eval<br/>AD DS / DNS / DHCP / FSMO"]
+    DC2["DC02 · Windows Server Eval<br/>Secondary AD DS / DNS"]
+    UBU["OPS01 · Ubuntu Server<br/>Ansible + Zabbix Server"]
+    WG_L["GW01 · Ubuntu WireGuard<br/>172.16.10.254 / wg0 10.200.0.1"]
+  end
+  subgraph AZ["Azure VNet (10.60.0.0/16)"]
+    WG_R["AZ-GW01 · Ubuntu WireGuard<br/>10.60.1.4 / wg0 10.200.0.2"]
+    AZ_APP["AZ-APP01 · Azure VM<br/>Domain-Joined Member"]
+    NSG["Azure NSG · UDP 51820 Only"]
+  end
+  ENTRA["Microsoft Entra ID Free Tenant"]
+  DC1 <-->|"AD Replication"| DC2
+  DC1 -->|"Entra Connect (Supported Scope)"| ENTRA
+  UBU -->|"ICMP / Zabbix Agent 10050"| DC1
+  UBU -->|"ICMP / Zabbix Agent 10050"| DC2
+  WG_L <==>|"WireGuard UDP 51820"| NSG
+  NSG --> WG_R
+  WG_R -->|"Static Route to 172.16.10.0/24"| AZ_APP
+  UBU -->|"Zabbix & Ansible over wg0"| AZ_APP</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> Proxmox VE 9.1.4 is verified on the existing lab host. Windows Server Evaluation (180-day eval), Azure Free/Pay-As-You-Go VMs, and Microsoft Entra ID Free operate within documented evaluation and free-tier boundaries; features requiring Entra ID P1/P2 (such as Conditional Access or SSPR writeback) are excluded unless licensed.</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Proxmox VE</td>
+            <td><span class="ver-real">9.1.4 (Host Verified)</span></td>
+            <td>Type-1 KVM/LXC hypervisor hosting on-prem lab VMs</td>
+            <td>Local Homelab Host</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Enterprise virtualization parity with low overhead on lab hardware.</td>
+          </tr>
+          <tr>
+            <td>Windows Server Evaluation</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Primary &amp; secondary Active Directory, DNS, DHCP, GPO</td>
+            <td>Proxmox VMs (DC01, DC02)</td>
+            <td>Microsoft 180-Day Evaluation</td>
+            <td>Provides authentic enterprise AD DS, Kerberos, and Group Policy behavior.</td>
+          </tr>
+          <tr>
+            <td>Ubuntu Server LTS</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>WireGuard gateways, Ansible control node, Zabbix server</td>
+            <td>Proxmox VM &amp; Azure VM</td>
+            <td>Open Source (GPL/Canonical)</td>
+            <td>Lightweight, predictable Linux baseline with native WireGuard kernel support.</td>
+          </tr>
+          <tr>
+            <td>Microsoft Entra ID</td>
+            <td><span class="ver-pending">Cloud SaaS (Free Tier)</span></td>
+            <td>Cloud identity plane &amp; scoped hybrid directory sync</td>
+            <td>Microsoft Azure Cloud</td>
+            <td>Entra ID Free Tier</td>
+            <td>Standard enterprise cloud identity provider for hybrid Microsoft estates.</td>
+          </tr>
+          <tr>
+            <td>Azure Virtual Machines &amp; VNet</td>
+            <td><span class="ver-pending">Cloud SaaS</span></td>
+            <td>Cloud subnet, NSG security boundaries, member workloads</td>
+            <td>Azure Canada Central</td>
+            <td>Azure Free / Pay-As-You-Go</td>
+            <td>Real-world cloud routing, NSG enforcement, and hybrid domain-join testing.</td>
+          </tr>
+          <tr>
+            <td>WireGuard</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Encrypted L3 site-to-site VPN tunnel (on-prem &lt;-&gt; Azure)</td>
+            <td>GW01 &amp; AZ-GW01</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Fast, auditable cryptography avoiding Azure VPN Gateway hourly cost in a lab.</td>
+          </tr>
+          <tr>
+            <td>Zabbix</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Centralized infrastructure monitoring and outage alerting</td>
+            <td>OPS01 (Proxmox)</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Unified agent-based monitoring across both Windows Server and Linux cloud VMs.</td>
+          </tr>
+          <tr>
+            <td>Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Agentless Linux/Windows configuration automation</td>
+            <td>OPS01 Control Node</td>
+            <td>Open Source (GPLv3)</td>
+            <td>Enforces repeatable OS hardening, WireGuard config, and Zabbix agent rollout.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Proxmox VE 9.1.4 host with isolated vmbr1 bridge (172.16.10.0/24), Windows Server Evaluation ISO, Ubuntu Server LTS ISO, and an Azure subscription with a dedicated resource group and budget alert.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Active Directory Forest, OU Design &amp; Group Policy</h3>
+          </div>
+          <p>Provision DC01 and DC02 on isolated Proxmox bridge vmbr1, promote the corporate lab forest (corp.lab.local), configure DNS/DHCP scopes, and apply tiered OU and GPO structures.</p>
+          <ul class="lab-list"><li>Install AD-Domain-Services, DNS, and DHCP roles on DC01; promote new forest and configure reverse lookup zones.</li><li>Build departmental OUs (IT, Finance, Operations, HR, Workstations, Tier0-Servers) and security groups following AGDLP conventions.</li><li>Promote DC02 as secondary domain controller and verify bidirectional SYSVOL/DFSR replication.</li><li>Link hardened baseline GPOs: password complexity, account lockout, SMB signing, and Windows Firewall logging.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized PowerShell — OU &amp; Security Group Bootstrap (DC01)
+$baseDN = &quot;DC=corp,DC=lab,DC=local&quot;
+$depts  = @(&quot;IT&quot;,&quot;Finance&quot;,&quot;Operations&quot;,&quot;HR&quot;)
+New-ADOrganizationalUnit -Name &quot;CorpUsers&quot; -Path $baseDN -ProtectedFromAccidentalDeletion $true
+foreach ($d in $depts) {
+  New-ADOrganizationalUnit -Name $d -Path &quot;OU=CorpUsers,$baseDN&quot;
+  New-ADGroup -Name &quot;GRP-$d-Users&quot; -GroupScope Global -GroupCategory Security -Path &quot;OU=$d,OU=CorpUsers,$baseDN&quot;
+}
+dcdiag /v /c /d /e /s:DC01
+repadmin /replsummary</code></pre>
+          <p><b>Validation:</b> Confirm dcdiag passes all critical tests, repadmin reports zero replication errors, and test domain-joined workstation receives DHCP lease and GPO settings via gpresult /r.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Azure VNet &amp; WireGuard Site-to-Site Tunnel</h3>
+          </div>
+          <p>Deploy an Azure VNet (10.60.0.0/16) with NSG restricting inbound traffic strictly to WireGuard UDP/51820, then configure persistent routing between local GW01 and AZ-GW01.</p>
+          <ul class="lab-list"><li>Provision Azure VNet with gateway subnet (10.60.1.0/24) and workload subnet (10.60.2.0/24) plus Azure User Defined Route (UDR) pointing 172.16.10.0/24 to AZ-GW01.</li><li>Enable IP forwarding on both AZ-GW01 NIC (Azure portal + sysctl net.ipv4.ip_forward=1) and local GW01.</li><li>Generate WireGuard keypairs on each gateway (never committed to git) and establish wg0 tunnel (10.200.0.1 &lt;-&gt; 10.200.0.2).</li><li>Point Azure VNet custom DNS to DC01/DC02 over the tunnel and domain-join AZ-APP01.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized /etc/wireguard/wg0.conf (Local GW01)
+[Interface]
+Address = 10.200.0.1/30
+PrivateKey = &lt;LOCAL_WG_PRIVATE_KEY&gt;
+PostUp = sysctl -w net.ipv4.ip_forward=1
+
+[Peer]
+PublicKey = &lt;AZURE_WG_PUBLIC_KEY&gt;
+Endpoint = &lt;AZURE_GW_PUBLIC_IP&gt;:51820
+AllowedIPs = 10.200.0.2/32, 10.60.0.0/16
+PersistentKeepalive = 25</code></pre>
+          <p><b>Validation:</b> Verify wg show displays active handshake, ping succeeds from 172.16.10.10 to 10.60.2.4, and nltest /sc_verify:corp.lab.local succeeds on AZ-APP01.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>Scoped Entra ID Sync, Zabbix Monitoring &amp; Ansible Automation</h3>
+          </div>
+          <p>Connect supported Entra ID hybrid synchronization (filtered to non-privileged OUs), deploy Zabbix agents via Ansible across on-prem and cloud hosts, and configure Windows Server Backup.</p>
+          <ul class="lab-list"><li>Install Microsoft Entra Connect on a dedicated staging/sync member server using Password Hash Synchronization filtered to OU=CorpUsers.</li><li>Run Ansible playbook to deploy Zabbix Agent 2 across Ubuntu and Windows nodes with PSK encryption.</li><li>Configure Zabbix triggers for AD replication lag, WireGuard tunnel packet loss, and DC service downtime.</li><li>Configure automated Windows Server Backup of System State to isolated backup storage.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Ansible task — Zabbix Agent 2 Deployment
+- name: Install and enable Zabbix Agent 2 on hybrid Linux nodes
+  hosts: hybrid_linux
+  become: true
+  tasks:
+    - ansible.builtin.apt:
+        name: zabbix-agent2
+        state: present
+        update_cache: true
+    - ansible.builtin.lineinfile:
+        path: /etc/zabbix/zabbix_agent2.conf
+        regexp: '^Server='
+        line: 'Server=172.16.10.30'
+    - ansible.builtin.systemd:
+        name: zabbix-agent2
+        enabled: true
+        state: restarted</code></pre>
+          <p><b>Validation:</b> Confirm Zabbix UI shows green availability for DC01, DC02, GW01, AZ-GW01, and AZ-APP01, and Entra ID portal reflects scoped synced lab users.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>Asymmetric routing between Azure UDR and local gateways causes silent TCP drops; always verify IP forwarding is enabled in both Azure NIC settings and Linux sysctl.</li><li>MTU fragmentation over WireGuard breaks Kerberos/LDAP over TCP; set wg0 MTU to 1380–1420 if domain-join hangs during GPO transfer.</li><li>Never sync Tier-0 Domain Admin accounts into Entra ID; scope Entra Connect strictly to standard user OUs.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Primary Domain Controller (DC01) Hard Failure &amp; FSMO Failover</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>During peak morning logins, the primary domain controller hosting all five FSMO roles suffers an unrecoverable disk corruption.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>New workstation logins stall, DHCP renewals fail for new leases, and password changes time out across both on-prem and Azure VMs.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Check Zabbix triggers confirming DC01 unreachable; run netdom query fsmo and repadmin /showrepl on DC02 to confirm role ownership and replication timestamps.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>If DC01 is recoverable, boot into Directory Services Restore Mode (DSRM) and restore System State backup. For total loss simulation, seize FSMO roles onto DC02 via ntdsutil, perform metadata cleanup, and reallocate DHCP failover scope.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Run dcdiag /test:KnowsOfRoleHolders on DC02, verify new user creation succeeds, and confirm AZ-APP01 authenticates users with zero residual DC01 errors.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Always maintain at least two domain controllers across separate storage/hosts and test DSRM passwords quarterly.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>WireGuard Site-to-Site Tunnel Outage &amp; Azure DNS Fallback</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>An upstream firewall rule change drops UDP/51820 between the local gateway and Azure Canada Central.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Azure-hosted application servers lose DNS resolution for internal AD zones and cannot validate Kerberos tickets.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review Zabbix ICMP/tunnel alerts; execute wg show and tcpdump -i eth0 udp port 51820 on GW01 and AZ-GW01; inspect Azure NSG flow rules.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Correct the misconfigured NSG/firewall rule, restart wg-quick@wg0, and verify route table convergence on AZ-GW01.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm WireGuard latest handshake refreshes within seconds, Zabbix alerts auto-clear, and Resolve-DnsName dc01.corp.lab.local succeeds from AZ-APP01.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Dedicated tunnel health checks and documented NSG change procedures prevent prolonged hybrid outages.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Broken Group Policy Object Blocking Helpdesk Administration</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A newly linked Workstation Hardening GPO accidentally restricts Remote Desktop and WinRM access on a server OU.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Ansible playbooks targeting Windows member servers fail with WinRM connection refused errors.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Run gpresult /h report.html on an affected host to identify the winning GPO; inspect Event Viewer GroupPolicy Operational logs.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Unlink the misapplied GPO from Tier0-Servers, apply WMI/security filtering so it targets Workstations only, and force gpupdate /force.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm WinRM connectivity returns via Ansible win_ping and gpresult verifies expected policy precedence.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Always stage GPO modifications in a pilot OU and back up GPOs before production edits.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Hybrid Entra Connect Synchronization Stall</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Newly onboarded lab users created in Active Directory fail to appear in Microsoft Entra ID after the scheduled 30-minute delta cycle.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Cloud portal sign-ins fail for new hires while on-premises logins continue working normally.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Synchronization Service Manager on the sync host and run Get-ADSyncScheduler to review delta cycle status and connector errors (such as duplicate UPN/proxyAddress).</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Resolve conflicting UPN suffix using IdFix principles, verify OU inclusion filter, and trigger Start-ADSyncSyncCycle -PolicyType Delta.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Verify Synchronization Service Manager shows Success on Export and test user appears in Entra ID Users blade.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Enforcing standardized UPN naming during automated onboarding eliminates the majority of hybrid sync failures.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>DHCP Scope Exhaustion on Corporate Workstation Subnet</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Rapid VM provisioning during a testing burst depletes all available IP addresses in the 172.16.10.0/24 workstation pool.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Newly booted endpoints receive APIPA (169.254.x.x) addresses and cannot reach DNS or domain controllers.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Confirm Zabbix DHCP pool utilization alert and inspect Get-DhcpServerv4ScopeStatistics on DC01.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Reclaim stale reservations, adjust lease duration appropriately for dynamic lab workloads, expand exclusion ranges safely, and configure DHCP failover between DC01 and DC02.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Renew lease on test endpoint (ipconfig /release &amp;&amp; ipconfig /renew) and confirm valid IP, gateway, and DNS assignment.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Proactive threshold alerting at 80% DHCP utilization prevents silent onboarding failures.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>All lab artifacts below are structured for capture upon full VM deployment on the Proxmox VE 9.1.4 host. No synthetic metrics or unverified screenshots are claimed.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Proxmox VE 9.1.4 Host Baseline</td>
+            <td>Verified hypervisor running on local node</td>
+            <td><span class="ver-real">Host Verified (PVE 9.1.4)</span></td>
+          </tr>
+          <tr>
+            <td>AD DS OU Tree, GPO Links &amp; dcdiag Output</td>
+            <td>PowerShell export &amp; screenshot from DC01/DC02</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>WireGuard Handshake &amp; Azure UDR Routing Proof</td>
+            <td>wg show output + cross-subnet latency trace</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Entra ID Scoped Sync Status</td>
+            <td>Sanitized Entra Connect &amp; portal sync screenshot</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Zabbix Unified Hybrid Dashboard &amp; DC Failover Log</td>
+            <td>Dashboard capture + measured FSMO recovery time</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Windows Server Administration</li><li>Active Directory Domain Services</li><li>DNS &amp; DHCP Architecture</li><li>Group Policy Management</li><li>Microsoft Azure VNet &amp; NSG</li><li>Microsoft Entra ID Hybrid Identity</li><li>WireGuard Site-to-Site VPN</li><li>Proxmox VE Virtualization</li><li>Zabbix Infrastructure Monitoring</li><li>Ansible Configuration Automation</li><li>FSMO Failover &amp; AD Recovery</li><li>Enterprise IT Project Planning</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Simulating an enterprise hybrid Windows/Linux/Azure environment on finite home lab hardware while preserving real-world identity security, clean routing, and realistic disaster recovery mechanics.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Deliver a reproducible hybrid infrastructure blueprint uniting local AD DS with Azure workloads over WireGuard, backed by centralized Zabbix monitoring and Ansible configuration standards.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Dual on-premises Windows domain controllers and an Ubuntu operations node sit on an isolated Proxmox bridge routed via WireGuard into an Azure Canada Central VNet with strict NSG boundaries and scoped Entra ID sync.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Structured across three reproducible phases: core AD forest/OU/GPO bootstrap, encrypted site-to-site VPN and Azure domain join, and automated Zabbix/Ansible operationalization.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Split-horizon DNS consistency, WireGuard MTU tuning for Kerberos traffic, and strict separation of Tier-0 accounts from cloud directory synchronization.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented end-to-end diagnostic trees for FSMO role seizure, tunnel packet drops, GPO misapplication, Entra Connect UPN conflicts, and DHCP scope exhaustion.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Architecture blueprints, Mermaid diagrams, sanitized runbooks, and five failure-injection playbooks are complete on the verified Proxmox VE 9.1.4 baseline; live execution benchmarks are queued for lab validation.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Treating a home lab with production governance—isolated bridges, zero exposed management ports, and automated backups—exposes subtle routing and identity edge cases early.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add automated OpenTofu provisioning for the Azure VNet side and integrate Windows Admin Center for centralized hybrid server management.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A focused 4-minute technical walkthrough designed for hiring managers and infrastructure interview panels—showing architecture clarity, live hybrid connectivity, and a controlled failure recovery.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Architecture Overview</td>
+            <td>Display Executive &amp; Technical Mermaid diagrams alongside Proxmox VM list.</td>
+            <td>Walk through the simulated 250-user hybrid enterprise topology uniting local AD DS on Proxmox VE with Microsoft Azure over WireGuard.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:45</span></td>
+            <td>AD DS, GPO &amp; Hybrid Sync</td>
+            <td>Show OU tree, repadmin /replsummary, and scoped Entra ID users.</td>
+            <td>Explain tiered OU design, AGDLP group scoping, and why Tier-0 admin accounts are excluded from cloud sync.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:45 – 2:30</span></td>
+            <td>WireGuard &amp; Azure Domain Join</td>
+            <td>Run wg show on GW01 and nltest /sc_verify on AZ-APP01.</td>
+            <td>Demonstrate encrypted site-to-site routing, Azure UDRs, and domain-joined cloud VM authentication.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:30 – 3:30</span></td>
+            <td>Failure Injection &amp; Recovery</td>
+            <td>Power down DC01, show Zabbix alert trigger, validate DC02 authentication continuity.</td>
+            <td>Walk through real-time alert detection in Zabbix and verify uninterrupted login continuity via secondary DC02.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:30 – 4:15</span></td>
+            <td>Validation &amp; Takeaways</td>
+            <td>Bring DC01 back online, verify replication recovery and green Zabbix board.</td>
+            <td>Summarize monitoring takeaways, backup cadence, and how this translates directly to enterprise hybrid operations.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="../index.html#labs"><span class="lab-pager__dir">← Portfolio Index</span><span class="lab-pager__t">All Enterprise IT Labs</span></a>
+    <a class="lab-pager__next" href="project-02.html"><span class="lab-pager__dir">Next Lab (02) →</span><span class="lab-pager__t">Enterprise Active Directory Security &amp; Threat Detection Environment</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

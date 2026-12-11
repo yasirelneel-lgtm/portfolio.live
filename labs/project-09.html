@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 09: Enterprise Identity, Access Management &amp; Zero Trust Security | Yasir Hamadelnil</title>
+  <meta name="description" content="A centralized identity, access governance, and Zero Trust concepts lab integrating directory-backed Keycloak Single Sign-On with mandatory MFA, short-lived Smallstep CA certificates (mTLS / SSH certs), WireGuard + OPNsense micro-segmentation, OpenBao secrets management, and Wazuh authentication auditing.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 09 · Identity &amp; Access Management</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Identity &amp; Access Management</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Identity, Access Management &amp; Zero Trust Security</h1>
+      <p class="lab-hero__sub">A centralized identity, access governance, and Zero Trust concepts lab integrating directory-backed Keycloak Single Sign-On with mandatory MFA, short-lived Smallstep CA certificates (mTLS / SSH certs), WireGuard + OPNsense micro-segmentation, OpenBao secrets management, and Wazuh authentication auditing.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Keycloak (SSO/MFA)</li><li>Smallstep CA</li><li>OpenBao</li><li>OPNsense</li><li>WireGuard</li><li>Active Directory / Samba AD</li><li>Nginx</li><li>Wazuh</li><li>Ansible</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Demonstrates modern Identity &amp; Access Management (IAM), least-privilege architecture, PKI/certificate automation, and Zero Trust security principles for Systems Leadership, Cloud Security, and IT Architecture roles.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Traditional perimeter-only security trusts every host inside the corporate LAN, relies on static long-lived SSH keys and shared passwords, and scatters user logins across disconnected web applications with inconsistent MFA enforcement.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Federate Active Directory (or Samba AD) identities into Keycloak to provide centralized OIDC/SAML Single Sign-On with mandatory TOTP/WebAuthn MFA.</li><li>Deploy Smallstep CA (step-ca) to issue short-lived X.509 and SSH certificates, replacing static long-lived credentials and self-signed warnings.</li><li>Enforce micro-segmented network access using OPNsense policies, WireGuard administrative access tunnels, and Nginx reverse-proxy authentication gateways.</li><li>Centralize operational secrets and dynamic credentials inside OpenBao (open-source Vault fork) with audited access.</li><li>Stream all Keycloak, SSH, OPNsense, and OpenBao authentication events into Wazuh SIEM and automate identity provisioning via Ansible.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Explicitly distinguishing Zero Trust principles demonstrated in an open-source home lab (explicit verification, least privilege, short-lived certificates, micro-segmentation) from fully certified commercial Zero Trust suites (such as Microsoft Entra Global Secure Access, Zscaler, or Cloudflare Zero Trust Enterprise).</li><li>Coordinating clean LDAP/LDAPS federation between AD/Samba AD and Keycloak while keeping privileged Tier-0 accounts strictly separated from standard web SSO.</li><li>Automating short-lived certificate renewal via Smallstep ACME/systemd timers so internal TLS never expires unexpectedly.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated IAM and Zero Trust design assumptions establish clear identity boundaries, MFA enforcement, and certificate lifecycles.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Northstar Health &amp; Advisory Systems (Fictional)</dd></div>
+        <div class="assump"><dt>Identity Architecture</dt><dd>AD / Samba AD Directory -&gt; Keycloak OIDC/SAML SSO + Mandatory MFA</dd></div>
+        <div class="assump"><dt>PKI &amp; Credential Standard</dt><dd>Smallstep CA Short-Lived TLS (24h–7d) &amp; SSH Certificates (8h)</dd></div>
+        <div class="assump"><dt>Admin Access Model</dt><dd>Zero Direct SSH · WireGuard Admin Tunnel + Separate Privileged Accounts</dd></div>
+        <div class="assump"><dt>Secrets Governance</dt><dd>OpenBao Encrypted KV &amp; Audited Secret Access</dd></div>
+        <div class="assump"><dt>Scope Transparency</dt><dd>Demonstrates Zero Trust Principles in Lab (Not Vendor-Certified ZTNA Suite)</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>All internal web applications sit behind Nginx enforcing HTTPS (Smallstep CA) and Keycloak OIDC/MFA authentication.</li><li>Zero static SSH keys for administrative access—admins authenticate using short-lived Smallstep SSH certificates over WireGuard.</li><li>Privileged admin accounts are strictly separate from standard user accounts and enforce mandatory MFA.</li><li>Every login success, MFA failure, token issuance, and secret read is logged into Wazuh for audit review.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Users and administrators authenticate through WireGuard and OPNsense micro-segmented zones. Nginx terminates TLS backed by Smallstep CA and enforces Keycloak OIDC + MFA federated from AD/Samba AD. OpenBao governs application secrets, Ansible automates identity/certificate configuration, and Wazuh correlates authentication telemetry across every component.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  USER["User / Admin (WireGuard Tunnel)"] --> FW["OPNsense Micro-Segmentation"]
+  FW --> NG["Nginx Auth Gateway (TLS via Smallstep CA)"]
+  NG <-->|"OIDC + Mandatory MFA"| KC["Keycloak Identity Provider"]
+  KC <-->|"LDAPS Federation"| AD["Active Directory / Samba AD"]
+  NG --> APP["Protected Internal Apps & Admin Tools"]
+  CA["Smallstep CA (Short-Lived TLS & SSH Certs)"] -.-> NG
+  CA -.-> APP
+  BAO["OpenBao Secrets Engine"] -.-> APP
+  KC -->|"Auth Audit Logs"| WAZ["Wazuh SIEM"]
+  BAO -->|"Access Audit Logs"| WAZ</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph EDGE["Access Edge · OPNsense + WireGuard"]
+    WG["WireGuard Admin & User VPN"]
+    OPN["OPNsense Default-Deny Inter-Zone ACLs"]
+  end
+  subgraph IAM["Identity & PKI Zone · 172.16.90.0/24"]
+    AD["IAM-AD01 · AD / Samba AD<br/>Authoritative User & Group Store"]
+    KC["IAM-KC01 · Keycloak<br/>OIDC/SAML + RBAC + TOTP MFA"]
+    CA["IAM-CA01 · Smallstep CA<br/>ACME TLS + Short-Lived SSH Certs"]
+    BAO["IAM-BAO01 · OpenBao<br/>Encrypted Secrets + Audit Log"]
+  end
+  subgraph APPZ["Protected App Zone · 172.16.91.0/24"]
+    NG["APP-NGX01 · Nginx + OAuth2 Proxy<br/>mTLS / OIDC Enforcement"]
+    APPS["Internal Web Services"]
+  end
+  SOC["SOC-WAZ01 · Wazuh SIEM + Ansible"]
+  WG --> OPN
+  OPN --> NG
+  NG <-->|"OIDC Token Verify"| KC
+  KC <-->|"LDAPS :636"| AD
+  CA -.->|"Short-Lived Certs"| NG
+  CA -.->|"8h SSH Certs"| WG
+  BAO -.->|"Scoped Token"| APPS
+  KC --> SOC
+  BAO --> SOC
+  OPN --> SOC</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> Zero Trust Scope Distinction: This lab demonstrates foundational Zero Trust architectural principles—verify explicitly (Keycloak OIDC + MFA), least-privilege RBAC, short-lived cryptographic identity (Smallstep CA), micro-segmentation (OPNsense/WireGuard), centralized secrets (OpenBao), and continuous monitoring (Wazuh)—using open-source software. It is explicitly distinguished from vendor-certified enterprise Zero Trust suites (e.g., Microsoft Entra Suite / Zscaler / Okta Enterprise).</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Active Directory or Samba AD</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Authoritative corporate user directory &amp; RBAC group source</td>
+            <td>IAM-AD01</td>
+            <td>Windows Eval / Open Source (GPLv3)</td>
+            <td>Mirrors enterprise directory federation reality behind modern SSO.</td>
+          </tr>
+          <tr>
+            <td>Keycloak</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Centralized OIDC/SAML Single Sign-On, RBAC claims &amp; mandatory MFA</td>
+            <td>IAM-KC01</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Enterprise-grade open-source IdP demonstrating full federation and MFA flows.</td>
+          </tr>
+          <tr>
+            <td>Smallstep CA (step-ca)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Internal ACME PKI issuing short-lived X.509 TLS and SSH certificates</td>
+            <td>IAM-CA01</td>
+            <td>Open Source (Apache 2.0)</td>
+            <td>Eliminates static SSH keys and long-lived self-signed certs cleanly.</td>
+          </tr>
+          <tr>
+            <td>OPNsense &amp; WireGuard</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Micro-segmented firewall zones &amp; encrypted zero-exposure admin access</td>
+            <td>Edge Gateway</td>
+            <td>Open Source (BSD / GPLv2)</td>
+            <td>Enforces explicit L3/L4 policy boundaries around IAM and application zones.</td>
+          </tr>
+          <tr>
+            <td>Nginx (with OAuth2 Proxy)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>TLS termination, mTLS validation &amp; OIDC authentication proxy</td>
+            <td>APP-NGX01</td>
+            <td>Open Source (BSD-2 / MIT)</td>
+            <td>Protects legacy internal tools that lack native OIDC/MFA support.</td>
+          </tr>
+          <tr>
+            <td>OpenBao</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Centralized secrets storage, scoped policies &amp; secret access auditing</td>
+            <td>IAM-BAO01</td>
+            <td>Open Source (MPL-2.0)</td>
+            <td>Community-governed open-source HashiCorp Vault fork avoiding plaintext secrets.</td>
+          </tr>
+          <tr>
+            <td>Wazuh</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Continuous authentication auditing across Keycloak, SSH, OpenBao &amp; OPNsense</td>
+            <td>SOC-WAZ01</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Completes the Zero Trust &quot;assume breach / monitor continuously&quot; pillar.</td>
+          </tr>
+          <tr>
+            <td>Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Automated CA trust distribution, SSH certificate config &amp; identity provisioning</td>
+            <td>SOC-WAZ01 Control Host</td>
+            <td>Open Source (GPLv3)</td>
+            <td>Guarantees consistent cryptographic and RBAC configuration across every host.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Segmented Proxmox bridges (IAM 172.16.90.0/24 and App 172.16.91.0/24) fronted by OPNsense + WireGuard, Ubuntu Server LTS hosts, and isolated Wazuh instance.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Internal PKI (Smallstep CA) &amp; Short-Lived Certificates</h3>
+          </div>
+          <p>Initialize Smallstep CA with an ACME provisioner for automated Nginx TLS and an OIDC-backed SSH certificate provisioner issuing 8-hour admin SSH certs.</p>
+          <ul class="lab-list"><li>Initialize step-ca on IAM-CA01 with offline root key hygiene and intermediate signing certificate.</li><li>Distribute root CA certificate to all lab hosts via Ansible playbook.</li><li>Configure sshd on target Linux servers to trust the Smallstep SSH User CA (TrustedUserCAKeys) and disable password authentication.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Smallstep SSH Certificate Trust &amp; Short-Lived Issuance
+# On managed Linux servers (/etc/ssh/sshd_config.d/99-zerotrust.conf):
+PasswordAuthentication no
+PubkeyAuthentication yes
+TrustedUserCAKeys /etc/ssh/ssh_user_key.pub
+# Admin workflow (obtains 8-hour cert authenticated via Keycloak OIDC):
+step ssh login adm-yasir@corp.lab.local --provisioner keycloak-oidc
+step ssh list --raw</code></pre>
+          <p><b>Validation:</b> Confirm ssh login succeeds using an 8-hour certificate, password SSH fails immediately, and expired certs are rejected automatically.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>Keycloak AD Federation, Mandatory MFA &amp; Nginx OIDC Gateway</h3>
+          </div>
+          <p>Connect Keycloak to AD/Samba AD over LDAPS, enforce TOTP MFA for all realms, map directory groups to RBAC roles, and front internal web apps with Nginx + OAuth2 Proxy.</p>
+          <ul class="lab-list"><li>Configure LDAPS User Federation in Keycloak bound with a read-only service account and map AD security groups into Keycloak roles.</li><li>Set Required Action: Configure OTP for all users and enforce stricter session timeouts on Admin roles.</li><li>Configure Nginx reverse proxy forwarding auth_request to OAuth2 Proxy backed by Keycloak OIDC.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Nginx OIDC Auth-Request Snippet (/etc/nginx/conf.d/app.conf)
+server {
+  listen 443 ssl http2;
+  server_name portal.lab.internal;
+  ssl_certificate     /etc/ssl/step/portal.crt;
+  ssl_certificate_key /etc/ssl/step/portal.key;
+
+  location / {
+    auth_request /oauth2/auth;
+    error_page 401 =403 /oauth2/sign_in;
+    proxy_pass http://172.16.91.20:8080;
+  }
+}</code></pre>
+          <p><b>Validation:</b> Verify unauthenticated browser requests to https://portal.lab.internal redirect to Keycloak login + TOTP MFA before reaching the backend app.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>OpenBao Secrets Governance &amp; Wazuh Authentication Auditing</h3>
+          </div>
+          <p>Initialize OpenBao with least-privilege HCL policies and file audit logging, then forward Keycloak, OpenBao, sshd, and OPNsense logs into Wazuh.</p>
+          <ul class="lab-list"><li>Enable OpenBao audit log device (/var/log/openbao/audit.log) and create read-only scoped policies per application.</li><li>Verify zero plaintext credentials remain in Ansible inventories or application environment files.</li><li>Forward Keycloak login events, OpenBao audit logs, and sshd certificate auth logs to Wazuh with alerting on repeated MFA failures or privilege escalation.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized OpenBao Least-Privilege HCL Policy (app-readonly.hcl)
+path &quot;secret/data/corp-apps/portal&quot; {
+  capabilities = [&quot;read&quot;]
+}</code></pre>
+          <p><b>Validation:</b> Confirm application token can read only secret/data/corp-apps/portal, receives 403 Permission Denied on other paths, and every read appears in Wazuh.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>Clock drift breaks both TOTP MFA codes and short-lived Smallstep certificates; synchronize all IAM nodes to one authoritative internal NTP source.</li><li>LDAPS federation fails if Keycloak JVM truststore does not import the internal CA certificate signing the AD/Samba LDAPS cert.</li><li>Always maintain a documented break-glass local console recovery account sealed offline in case Keycloak or OPNsense becomes unreachable during testing.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Expired Short-Lived Admin SSH Certificate Rejected Automatically</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>An administrator attempts to SSH into a server 9 hours after obtaining an 8-hour Smallstep SSH certificate.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Access must fail closed without manual admin intervention to revoke static keys.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect ssh -v output and /var/log/auth.log showing &quot;Certificate invalid: expired&quot; plus matching Wazuh event.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Admin re-authenticates explicitly through Keycloak + MFA via WireGuard to mint a fresh 8-hour certificate.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm expired cert is denied cleanly and newly minted cert restores SSH access with fresh audit trail.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Short-lived certificates eliminate the sprawling key-revocation burden of static ~/.ssh/authorized_keys files.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>User Removed from AD Group Loses SSO App Access Immediately</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated Finance employee transfers roles and is removed from the GRP-Finance-Apps AD group.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>User must no longer access the protected Finance portal behind Nginx/Keycloak.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Verify LDAP group sync in Keycloak and inspect active user sessions.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Trigger AD sync / revoke active Keycloak session; user attempting to reload Finance portal receives HTTP 403 Forbidden from RBAC claim check.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Wazuh logs the denied access attempt and user retains access only to permitted general apps.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Centralizing RBAC claims in one federated IdP prevents orphaned permissions across scattered apps.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Repeated MFA Failure Triggering Wazuh Security Alert</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated attacker with a valid test password repeatedly enters invalid TOTP codes at the Keycloak login screen.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Compromised password attempt blocked by MFA must still alert security operations immediately.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Wazuh alerts on Keycloak LOGIN_ERROR / invalid_user_credentials events showing source IP, username, and MFA failure count.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Trigger temporary account lock/brute-force protector in Keycloak, verify WireGuard peer identity, and rotate test user password.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm zero successful sessions issued and Keycloak brute-force detector blocks subsequent retries.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>MFA blocks the intrusion, while SIEM alerting on MFA failures exposes that the underlying password is already compromised.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Least-Privilege OpenBao Token Denied Out-of-Scope Secret Read</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated compromised application tries to use its OpenBao token to read secrets belonging to another department.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Lateral secret harvesting must be blocked cryptographically and logged.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect OpenBao audit log and Wazuh alert recording HTTP 403 permission denied on secret/data/corp-apps/finance.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Verify HCL policy isolation contained the blast radius, revoke the compromised app token, and issue a rotated token via Ansible.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm revoked token returns 403 on all paths and rotated token restores only its narrow authorized secret.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Scoped, revocable secret tokens prevent a single app vulnerability from exposing organization-wide credentials.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Direct Access Bypass Attempt Around Nginx Auth Gateway Blocked</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A user attempts to connect directly to backend app port 8080 on 172.16.91.20 bypassing the Nginx OIDC/MFA gateway.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>If backend apps are directly reachable across subnets, SSO/MFA enforcement can be bypassed.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Review OPNsense firewall live logs showing blocked TCP/8080 connection from user subnet to 172.16.91.20.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Verify OPNsense micro-segmentation allows traffic to 172.16.91.20:8080 exclusively from APP-NGX01 (172.16.91.10).</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm direct curl to 172.16.91.20:8080 times out/blocks while https://portal.lab.internal enforces full Keycloak + MFA.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Zero Trust requires pairing identity-layer gates (Keycloak/Nginx) with strict network micro-segmentation (OPNsense).</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>IAM federation architecture, Smallstep SSH/TLS configs, OpenBao HCL policies, and Zero Trust boundary drills are documented; live screenshots and Wazuh auth captures await lab execution.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Keycloak AD Federation &amp; Mandatory MFA Flow</td>
+            <td>Sanitized Keycloak realm/federation &amp; login prompt captures</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Smallstep 8-Hour SSH Certificate Verification</td>
+            <td>step ssh inspect output + sshd auth log showing cert auth</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Nginx OIDC Gateway &amp; OPNsense Direct-Bypass Block</td>
+            <td>Browser redirect proof + OPNsense firewall block log</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>OpenBao Least-Privilege 403 Denial &amp; Audit Entry</td>
+            <td>Sanitized CLI output + OpenBao audit JSON</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Wazuh Centralized Auth &amp; MFA Alert Dashboard</td>
+            <td>Screenshot correlating Keycloak, SSH, and OpenBao logs</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Identity &amp; Access Management (IAM)</li><li>Zero Trust Architecture Principles</li><li>Keycloak OIDC / SAML SSO &amp; MFA</li><li>Active Directory / Samba AD Federation</li><li>PKI &amp; Short-Lived Certificates (Smallstep CA)</li><li>Secrets Management (OpenBao)</li><li>OPNsense Micro-Segmentation &amp; WireGuard</li><li>Nginx OIDC / mTLS Reverse Proxy</li><li>Wazuh Authentication Auditing</li><li>Least-Privilege Security Governance</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Demonstrating practical Zero Trust identity, short-lived certificate authentication, micro-segmentation, and secrets governance in an open-source lab without conflating lab architecture with commercial vendor certifications.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Unify directory-backed SSO/MFA in Keycloak, eliminate static SSH keys via Smallstep CA, isolate apps behind OPNsense + Nginx, govern secrets in OpenBao, and audit all auth events in Wazuh.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Segmented IAM and App zones behind OPNsense/WireGuard enforce explicit OIDC+MFA authentication, short-lived X.509/SSH certs, scoped OpenBao policies, and centralized Wazuh telemetry.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering Smallstep PKI/SSH certs, Keycloak LDAPS federation + Nginx auth gateway, and OpenBao + Wazuh continuous auditing.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Maintaining tight NTP sync across TOTP and short-lived certs, managing LDAPS CA trust cleanly, and documenting offline break-glass recovery safely.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented verification drills for expired SSH certs, immediate RBAC offboarding, MFA brute-force alerting, out-of-scope secret denials, and network bypass blocking.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Complete Zero Trust architecture, sanitized configs, and five verification playbooks are authored with explicit lab-vs-vendor transparency; live captures remain pending lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>True Zero Trust is an architecture across identity, cryptography, network policy, and logging—not a single checkbox product.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add FIDO2/WebAuthn hardware security key enforcement in Keycloak and automated mTLS client-certificate checks on internal admin endpoints.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4.5-minute IAM &amp; Zero Trust walkthrough demonstrating federated SSO + MFA, short-lived SSH certificates, OpenBao least-privilege enforcement, and Wazuh auditing.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Zero Trust Lab Architecture &amp; Scope</td>
+            <td>Show Mermaid diagram separating Edge, IAM/PKI, and Protected App zones.</td>
+            <td>Introduce the open-source Zero Trust architecture and distinguish lab principles from commercial ZTNA suites.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:45</span></td>
+            <td>Keycloak Federated SSO &amp; Mandatory MFA</td>
+            <td>Hit https://portal.lab.internal, redirect to Keycloak, complete TOTP MFA, enter app.</td>
+            <td>Demonstrate explicit verification and AD-backed RBAC claims fronting internal applications.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:45 – 2:45</span></td>
+            <td>Short-Lived Smallstep SSH Certificates</td>
+            <td>Run step ssh login, inspect 8-hour cert, verify password SSH denied.</td>
+            <td>Show how short-lived certificates eliminate static SSH key sprawl across Linux fleets.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:45 – 3:40</span></td>
+            <td>OpenBao Least Privilege &amp; Bypass Block</td>
+            <td>Show OpenBao 403 out-of-scope denial and OPNsense blocking direct backend port 8080.</td>
+            <td>Prove defense-in-depth across secrets governance and network micro-segmentation.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:40 – 4:25</span></td>
+            <td>Wazuh Auth Telemetry Wrap-Up</td>
+            <td>Open Wazuh showing unified Keycloak, SSH, and OpenBao authentication logs.</td>
+            <td>Close on continuous authentication monitoring and enterprise IAM governance.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-08.html"><span class="lab-pager__dir">← Previous Lab (08)</span><span class="lab-pager__t">Enterprise Containerization, Kubernetes &amp; DevOps Infrastructure</span></a>
+    <a class="lab-pager__next" href="../index.html#labs"><span class="lab-pager__dir">Portfolio Index →</span><span class="lab-pager__t">Return to All Labs</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

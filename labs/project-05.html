@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 05: Enterprise Multi-Site Network Engineering &amp; Security | Yasir Hamadelnil</title>
+  <meta name="description" content="A multi-site corporate network simulation connecting a headquarters and three regional branches using legally available open-source network operating systems—OPNsense firewalls, FRRouting dynamic routing (OSPF/BGP), VLAN segmentation, WireGuard site-to-site tunnels, and Zabbix SNMP visibility.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 05 · Networking &amp; Security</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Networking &amp; Security</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Multi-Site Network Engineering &amp; Security</h1>
+      <p class="lab-hero__sub">A multi-site corporate network simulation connecting a headquarters and three regional branches using legally available open-source network operating systems—OPNsense firewalls, FRRouting dynamic routing (OSPF/BGP), VLAN segmentation, WireGuard site-to-site tunnels, and Zabbix SNMP visibility.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>GNS3</li><li>OPNsense</li><li>FRRouting (OSPF/BGP)</li><li>WireGuard VPN</li><li>VLANs</li><li>Wireshark</li><li>Nmap</li><li>Zabbix</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Demonstrates practical enterprise network design, L2/L3 segmentation, dynamic routing convergence, firewall policy governance, WAN failover, and packet-level troubleshooting for Network Engineer, Infrastructure Lead, and Technical PM roles.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Growing multi-branch organizations frequently struggle with flat unsegmented LANs, static routing sprawl that breaks during WAN outages, inconsistent branch firewall policies, and slow root-cause isolation when inter-site connectivity degrades.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Design a clean, hierarchical IP addressing plan across HQ and three branch offices using non-overlapping RFC 1918 allocations.</li><li>Segment HQ and branch LANs into dedicated VLANs (Management, Corporate Users, Servers, Guest/IoT) with inter-VLAN routing and stateful OPNsense ACLs.</li><li>Deploy encrypted WireGuard site-to-site mesh/hub-and-spoke tunnels carrying OSPF/BGP dynamic routing via FRRouting.</li><li>Configure dual-WAN simulated ISP links at HQ to validate automated routing convergence during WAN outages.</li><li>Instrument all firewalls and routers into Zabbix via SNMP and validate security boundaries with Nmap and Wireshark.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Designing clean OSPF area boundaries and BGP autonomous systems over encrypted WireGuard interfaces without asymmetric routing loops.</li><li>Enforcing strict default-deny inter-VLAN policies while permitting essential DNS, DHCP relay, NTP, and Zabbix SNMP traffic.</li><li>Building the entire multi-site topology exclusively on legally free, open-source images (OPNsense, FRRouting on Alpine/Ubuntu, Linux hosts) with zero proprietary ROM dependencies.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated corporate network parameters define the multi-site addressing plan, VLAN segmentation, and failover criteria.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>MapleCore Regional Operations (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Topology</dt><dd>1 Head Office (Toronto HQ) + 3 Branches (Milton, Ottawa, Calgary)</dd></div>
+        <div class="assump"><dt>IP Supernet Plan</dt><dd>HQ: 10.10.0.0/16 · BR1: 10.20.0.0/16 · BR2: 10.30.0.0/16 · BR3: 10.40.0.0/16</dd></div>
+        <div class="assump"><dt>VLAN Standard</dt><dd>VLAN 10 Mgmt · VLAN 20 Users · VLAN 30 Servers · VLAN 40 Guest</dd></div>
+        <div class="assump"><dt>Routing Protocols</dt><dd>OSPF Area 0 (Internal Core) + eBGP over Dual Simulated ISPs</dd></div>
+        <div class="assump"><dt>Image Compliance</dt><dd>100% Legal Open-Source Images (OPNsense, FRRouting, Linux)</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Strict zero-trust Guest VLAN isolation (internet access only, blocked from all RFC 1918 corporate subnets).</li><li>Encrypted WireGuard site-to-site VPNs connecting all three branches to HQ with dynamic route propagation via FRRouting.</li><li>Automated WAN failover at HQ when primary ISP link drops, verified via continuous ping and routing table convergence.</li><li>Centralized SNMP/ICMP monitoring of all 4 OPNsense firewalls and core FRR routers inside Zabbix.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>A simulated dual-ISP WAN core in GNS3 interconnects the HQ OPNsense/FRR cluster with three regional branch OPNsense firewalls over WireGuard tunnels. Each site enforces identical VLAN IDs and default-deny inter-VLAN firewall zones, verified with Nmap boundary scans and Wireshark captures.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TB
+  subgraph WAN["Simulated Dual-ISP WAN Core (FRRouting BGP)"]
+    ISP1["ISP-A · AS 65100"]
+    ISP2["ISP-B · AS 65200"]
+  end
+  HQ["Toronto HQ · AS 65001<br/>OPNsense + Core VLANs + Zabbix"]
+  BR1["Branch 1 (Milton)<br/>OPNsense + VLANs 10/20/40"]
+  BR2["Branch 2 (Ottawa)<br/>OPNsense + VLANs 10/20/40"]
+  BR3["Branch 3 (Calgary)<br/>OPNsense + VLANs 10/20/40"]
+  HQ <==>|"Primary BGP + WG"| ISP1
+  HQ <==>|"Backup BGP + WG"| ISP2
+  ISP1 <--> BR1
+  ISP1 <--> BR2
+  ISP2 <--> BR3
+  BR1 -.->|"Encrypted WireGuard + OSPF"| HQ
+  BR2 -.->|"Encrypted WireGuard + OSPF"| HQ
+  BR3 -.->|"Encrypted WireGuard + OSPF"| HQ</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph HQ_LAN["HQ 10.10.0.0/16"]
+    V10["VLAN 10 Mgmt<br/>10.10.10.0/24"]
+    V20["VLAN 20 Users<br/>10.10.20.0/24"]
+    V30["VLAN 30 Servers<br/>10.10.30.0/24"]
+    V40["VLAN 40 Guest<br/>10.10.40.0/24"]
+    FW_HQ["OPNsense HQ<br/>FRR OSPF/BGP + WireGuard"]
+  end
+  subgraph CORE["GNS3 Simulated WAN"]
+    R_ISP1["FRR ISP-1<br/>198.51.100.0/24"]
+    R_ISP2["FRR ISP-2<br/>203.0.113.0/24"]
+  end
+  subgraph BRANCHES["Remote Branches (WireGuard Spoke Tunnels)"]
+    FW_B1["OPNsense BR1 · 10.20.0.0/16"]
+    FW_B2["OPNsense BR2 · 10.30.0.0/16"]
+    FW_B3["OPNsense BR3 · 10.40.0.0/16"]
+  end
+  V10 --> FW_HQ
+  V20 --> FW_HQ
+  V30 --> FW_HQ
+  V40 --> FW_HQ
+  FW_HQ <--> R_ISP1
+  FW_HQ <--> R_ISP2
+  R_ISP1 <--> FW_B1
+  R_ISP1 <--> FW_B2
+  R_ISP2 <--> FW_B3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> All virtual routers, firewalls, and test nodes use legally free, open-source operating systems (OPNsense, FRRouting on Linux, Alpine/Ubuntu endpoints)—zero proprietary vendor ROMs required.</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>GNS3 (or EVE-NG Community)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Multi-site L2/L3 network emulation &amp; link-failure testing canvas</td>
+            <td>Lab Workstation / Proxmox VM</td>
+            <td>Open Source (GPLv3) / Community</td>
+            <td>Allows realistic multi-router topologies with inline Wireshark packet taps.</td>
+          </tr>
+          <tr>
+            <td>OPNsense</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Stateful enterprise firewalls, VLAN gateways, DHCP, WireGuard, FRR</td>
+            <td>HQ + 3 Branch Nodes</td>
+            <td>Open Source (BSD)</td>
+            <td>Production-grade FreeBSD firewall with native WireGuard, FRR, and SNMP plugins.</td>
+          </tr>
+          <tr>
+            <td>FRRouting (FRR)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>OSPF and BGP dynamic routing on core WAN routers &amp; OPNsense</td>
+            <td>ISP-1, ISP-2, OPNsense Nodes</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Industry-standard Linux/BSD routing suite using familiar vtysh CLI syntax.</td>
+          </tr>
+          <tr>
+            <td>WireGuard</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Site-to-site encrypted VPN tunnels between HQ and 3 branches</td>
+            <td>All 4 OPNsense Firewalls</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Clean routed interfaces ideal for running dynamic OSPF over VPN links.</td>
+          </tr>
+          <tr>
+            <td>Wireshark</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Inline GNS3 link packet capture for OSPF, BGP, DNS &amp; VLAN tags</td>
+            <td>GNS3 Capture Links</td>
+            <td>Open Source (GPLv2)</td>
+            <td>Visualizes 802.1Q tags, OSPF LSAs, BGP updates, and firewall drops directly.</td>
+          </tr>
+          <tr>
+            <td>Nmap</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Firewall rule verification and VLAN segmentation boundary testing</td>
+            <td>Admin Test Node</td>
+            <td>Open Source (NPSL)</td>
+            <td>Proves default-deny ACLs actually block unauthorized cross-VLAN ports.</td>
+          </tr>
+          <tr>
+            <td>Zabbix</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>SNMP interface throughput, tunnel uptime, and WAN outage alerting</td>
+            <td>HQ VLAN 10 Mgmt</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Monitors link states and alerts automatically during simulated WAN cuts.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> GNS3 server with KVM nested virtualization enabled, official OPNsense ISO/img, FRRouting Alpine/Ubuntu container image, and Zabbix server VM on HQ Management VLAN 10.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Multi-Site Addressing, VLANs &amp; Stateful Firewall Policy</h3>
+          </div>
+          <p>Stand up HQ and three branch OPNsense firewalls with uniform VLAN 10/20/30/40 trunks, DHCP pools, and strict zone-based firewall rules.</p>
+          <ul class="lab-list"><li>Build GNS3 topology with 802.1Q VLAN switches at HQ and each branch.</li><li>Configure RFC 1918 alias in OPNsense and place an explicit Block rule on VLAN 40 (Guest) to RFC1918_Subnets above the Allow-Any-WAN rule.</li><li>Restrict VLAN 10 (Management) access to Admin jump hosts only; validate isolation using Nmap from VLAN 40.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Nmap Segmentation Validation (Run from Guest VLAN 40)
+nmap -Pn -sT -p 22,80,443,445,3389 10.10.10.1 10.10.30.10
+# Expected result: 100% filtered / zero open internal ports from Guest VLAN</code></pre>
+          <p><b>Validation:</b> Confirm Nmap from VLAN 40 shows 0 open ports on VLAN 10/20/30 while outbound DNS/HTTPS succeeds.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>WireGuard Site-to-Site Tunnels &amp; Dynamic OSPF/BGP Routing</h3>
+          </div>
+          <p>Connect HQ to BR1, BR2, and BR3 over routed WireGuard point-to-point interfaces and run FRRouting OSPF across tunnels plus eBGP to simulated dual ISPs.</p>
+          <ul class="lab-list"><li>Configure routed WireGuard tunnels (10.255.1.0/30, 10.255.2.0/30, 10.255.3.0/30) with AllowedIPs = 0.0.0.0/0 so FRRouting controls route selection.</li><li>Enable OSPF Area 0 across WireGuard interfaces with point-to-point network type and MD5/cryptographic neighbor checks where supported.</li><li>Configure eBGP peering from HQ OPNsense to ISP-1 (AS 65100) and ISP-2 (AS 65200) using Local Preference for primary/backup path control.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code>! Sanitized FRRouting Configuration Snippet (HQ Core Router — vtysh)
+router ospf
+ ospf router-id 10.10.10.1
+ network 10.10.0.0/16 area 0
+ network 10.255.0.0/16 area 0
+ passive-interface default
+ no passive-interface wg0
+ no passive-interface wg1
+ no passive-interface wg2
+!
+router bgp 65001
+ bgp router-id 10.10.10.1
+ neighbor 198.51.100.1 remote-as 65100
+ neighbor 203.0.113.1 remote-as 65200</code></pre>
+          <p><b>Validation:</b> Run show ip ospf neighbor, show ip bgp summary, and show ip route in vtysh confirming all 3 branch subnets learned dynamically.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>SNMP Monitoring, Packet Verification &amp; WAN Outage Testing</h3>
+          </div>
+          <p>Enable SNMPv3 polling from Zabbix to all four OPNsense firewalls, capture OSPF/BGP frames in Wireshark, and test primary WAN failover.</p>
+          <ul class="lab-list"><li>Configure SNMPv3 (authPriv SHA/AES) on OPNsense restricted strictly to the HQ Zabbix IP.</li><li>Attach GNS3 Wireshark capture to HQ WAN and internal VLAN trunks to inspect 802.1Q headers and OSPF Hello packets.</li><li>Suspend the ISP-1 link in GNS3 and time BGP/tunnel convergence onto ISP-2.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized SNMPv3 Verification &amp; Path Trace (HQ Zabbix Host)
+snmpwalk -v3 -l authPriv -u zabbix-net -a SHA -A '&lt;AUTH_PASS&gt;' -x AES -X '&lt;PRIV_PASS&gt;' 10.10.10.1 sysName.0
+traceroute -n 10.20.20.10</code></pre>
+          <p><b>Validation:</b> Confirm Zabbix graphs interface utilization on all 4 sites and flags ISP-1 link-down while traffic shifts cleanly to ISP-2.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>OSPF Hello/Dead timer or MTU mismatches across WireGuard tunnels prevent adjacency past EXSTART; verify ip ospf mtu-ignore or uniform MTU 1420 on both peers.</li><li>Forgetting to set WireGuard AllowedIPs to 0.0.0.0/0 (while disabling wg-quick auto-routes) causes WireGuard cryptokey routing to drop dynamically learned OSPF prefixes.</li><li>Always verify OPNsense floating/interface reply-to behavior on multi-WAN setups so return traffic does not exit the wrong ISP.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>HQ Primary ISP (ISP-1) WAN Outage &amp; BGP Failover</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated fiber cut disconnects HQ from ISP-1 during business hours.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Primary BGP session drops and branch tunnels anchored to ISP-1 lose connectivity.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Zabbix WAN down alert, run show ip bgp summary and show ip route on HQ FRR, and capture BGP Hold-Timer expiration in Wireshark.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Confirm eBGP converges traffic to secondary ISP-2 path (AS 65200) and branch WireGuard backup endpoints re-establish handshakes.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm continuous traceroute from HQ VLAN 20 to Branch 3 shifts cleanly via 203.0.113.1 with recorded convergence time.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Tuned BGP keepalive/hold timers (or BFD) reduce failover windows from minutes to seconds.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>OSPF Adjacency Stuck in EXSTART/EXCHANGE on Branch 2 Tunnel</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>After a tunnel reconfiguration, Branch 2 loses dynamic route exchange with HQ even though ping across the WireGuard /30 succeeds.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Branch 2 users cannot reach HQ VLAN 30 application servers.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Execute show ip ospf neighbor (showing EXSTART) and capture OSPF Database Description (DBD) packets in Wireshark revealing mismatched MTU fields.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Standardize WireGuard interface MTU to 1420 on both HQ and Branch 2 OPNsense nodes and clear OSPF process.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm show ip ospf neighbor transitions to FULL and 10.30.0.0/16 reappears in HQ routing table.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Layer-3 ICMP reachability does not guarantee OSPF convergence—MTU consistency is mandatory on tunneled links.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Misconfigured VLAN Trunk Dropping Branch 1 User Traffic</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A switch port connecting Branch 1 access switch to OPNsense drops 802.1Q tag 20.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Branch 1 workstations receive no DHCP offers and fail to ping their default gateway.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Capture trunk frames in Wireshark (confirming missing/mismatched VLAN IDs) and inspect OPNsense DHCP logs.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Restore tagged VLAN 20 membership on the GNS3 switch trunk port and verify OPNsense parent interface mapping.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm endpoint receives 10.20.20.x DHCP lease and pings HQ server 10.10.30.10.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Inline packet capture immediately separates L2 tagging faults from L3 firewall or DHCP failures.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Guest Wi-Fi / VLAN 40 Lateral Movement Attempt Blocked</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated unauthorized device on HQ Guest VLAN 40 scans internal Server VLAN 30 and Management VLAN 10.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Potential internal reconnaissance from an untrusted network segment.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Run Nmap scan from Guest endpoint while reviewing OPNsense Live Firewall Logs.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Verify stateful Block-RFC1918 rule drops all internal probes before NAT and logs source IP/port cleanly to syslog.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm 0 open internal ports reported by Nmap and explicit block entries logged in OPNsense.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Explicit RFC 1918 egress blocking on guest zones is non-negotiable in multi-VLAN enterprise networks.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>DNS Forwarding Loop &amp; Branch Resolution Failure</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A conditional forwarder on Branch 3 Unbound DNS points back to HQ while HQ forwards an overlapping zone back to Branch 3.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Internal hostname lookups time out and CPU spikes on OPNsense Unbound DNS.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Wireshark UDP/53 query storm between 10.10.10.1 and 10.40.10.1 and review Unbound query logs.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Remove circular domain override on HQ, enforce strict hierarchical authoritative delegation, and restart Unbound.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm dig @10.40.10.1 server01.hq.lab resolves in milliseconds with a single upstream query.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Hierarchical DNS architecture with explicit non-overlapping zones prevents cascading WAN latency.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>Multi-site IP plan, FRRouting/OPNsense templates, and segmentation tests are documented for GNS3 execution; packet captures and convergence metrics remain pending lab run.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>GNS3 Multi-Site Topology &amp; Link Capture Diagram</td>
+            <td>Exported GNS3 canvas + Wireshark OSPF/BGP captures</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>FRRouting OSPF/BGP Routing Tables</td>
+            <td>vtysh show ip ospf neighbor &amp; show ip bgp summary outputs</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Nmap Guest-to-Corporate Segmentation Proof</td>
+            <td>Sanitized Nmap scan + OPNsense firewall block log</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Dual-WAN Failover Convergence Trace</td>
+            <td>Continuous ping/traceroute timestamped during ISP-1 cut</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Zabbix Multi-Site SNMP Network Dashboard</td>
+            <td>Screenshot of 4-site firewall availability &amp; link graphs</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Enterprise Multi-Site Network Design</li><li>VLANs &amp; Inter-VLAN Routing</li><li>OPNsense Firewall Administration</li><li>OSPF &amp; BGP Dynamic Routing (FRRouting)</li><li>WireGuard Site-to-Site VPN</li><li>Dual-WAN Failover Engineering</li><li>Wireshark Packet Analysis</li><li>Nmap Security Verification</li><li>SNMPv3 Network Monitoring (Zabbix)</li><li>GNS3 Network Emulation</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Designing and validating a realistic four-site corporate WAN/LAN architecture with dynamic failover and strict firewall segmentation using exclusively legal, open-source network OS images.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Build HQ + 3 branches in GNS3 with uniform VLAN design, WireGuard + OSPF/BGP routing, SNMPv3 Zabbix telemetry, and five failure/security drills.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Dual-ISP BGP WAN core interconnecting four OPNsense firewalls across routed WireGuard tunnels, enforcing identical VLAN 10/20/30/40 segmentation policies.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Phased build covering IP/VLAN policy enforcement, WireGuard + FRRouting OSPF/BGP convergence, and SNMPv3 monitoring + WAN failover verification.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Tunnel MTU alignment for OSPF adjacency, WireGuard cryptokey routing interaction with dynamic routing tables, and multi-WAN return-path symmetry.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented packet-level diagnostics for BGP failover, OSPF EXSTART stalls, 802.1Q trunk mismatches, Guest VLAN probes, and DNS forwarding loops.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Complete four-site addressing blueprint, FRR configs, and validation playbooks are authored; GNS3 packet captures and failover timings await lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Standardizing VLAN IDs and firewall aliases across every branch dramatically cuts configuration errors and speeds troubleshooting.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Add BFD (Bidirectional Forwarding Detection) on FRRouting peers to demonstrate sub-second failover detection.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4.5-minute network engineering walkthrough inside GNS3 showing multi-site routing tables, firewall segmentation proof, and a live WAN outage failover.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:50</span></td>
+            <td>Four-Site Topology &amp; Addressing</td>
+            <td>Pan across GNS3 canvas (HQ + 3 Branches + 2 ISPs).</td>
+            <td>Explain the supernet plan, standardized VLAN 10/20/30/40 model, and legal open-source stack.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:50 – 1:45</span></td>
+            <td>OSPF/BGP over WireGuard</td>
+            <td>Run show ip ospf neighbor and show ip bgp summary in vtysh.</td>
+            <td>Show dynamic route propagation across encrypted branch tunnels with zero static route sprawl.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:45 – 2:40</span></td>
+            <td>Firewall Segmentation Verification</td>
+            <td>Run Nmap from Guest VLAN 40 and show OPNsense live block logs.</td>
+            <td>Prove default-deny RFC 1918 isolation protecting servers and management interfaces.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:40 – 3:45</span></td>
+            <td>Simulated ISP-1 Fiber Cut &amp; Failover</td>
+            <td>Suspend ISP-1 link in GNS3, show traceroute shifting to ISP-2 and Zabbix alert.</td>
+            <td>Demonstrate dynamic convergence onto secondary WAN path with live monitoring visibility.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:45 – 4:25</span></td>
+            <td>Wireshark &amp; Operations Wrap-Up</td>
+            <td>Show Wireshark OSPF/802.1Q capture and Zabbix 4-site SNMP dashboard.</td>
+            <td>Close on reproducible network governance and packet-level root-cause methodology.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-04.html"><span class="lab-pager__dir">← Previous Lab (04)</span><span class="lab-pager__t">Enterprise Backup, Disaster Recovery &amp; Business Continuity</span></a>
+    <a class="lab-pager__next" href="project-06.html"><span class="lab-pager__dir">Next Lab (06) →</span><span class="lab-pager__t">Enterprise Endpoint Management &amp; Microsoft Infrastructure Administration</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>

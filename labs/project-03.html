@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 03: Enterprise Virtualization &amp; Private Cloud Infrastructure | Yasir Hamadelnil</title>
+  <meta name="description" content="An enterprise private cloud and virtualization blueprint built on Proxmox VE 9.1.4, integrating Proxmox Backup Server, TrueNAS Community Edition shared storage, containerized services managed via Portainer CE, and repeatable OpenTofu + Ansible provisioning.">
+  <meta name="author" content="Yasir Hamadelnil">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E879F9'/%3E%3Cstop offset='.5' stop-color='%23818CF8'/%3E%3Cstop offset='1' stop-color='%2300D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23070A12'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='url(%23g)'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="labs.js" defer></script>
+</head>
+<body class="lab-body">
+  <a class="skip" href="#lab-main">Skip to lab documentation</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </svg>
+
+  <header class="lab-nav">
+    <div class="wrap lab-nav__in">
+      <a class="lab-back" href="../index.html#labs">
+        <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+        <span>Back to Portfolio &amp; Labs</span>
+      </a>
+      <span class="lab-crumb">Project 03 · Virtualization &amp; Data Centre</span>
+    </div>
+  </header>
+
+  <section class="lab-hero">
+    <div class="wrap">
+      <div class="lab-meta-row">
+        <span class="lab-pill lab-pill--cat">Virtualization &amp; Data Centre</span>
+        <span class="lab-pill lab-pill--class">Independent Home Lab / Technical Demonstration</span>
+        <span class="lab-pill lab-pill--status">Architecture &amp; Runbook Complete · Pending Lab Validation</span>
+      </div>
+      <h1>Enterprise Virtualization &amp; Private Cloud Infrastructure</h1>
+      <p class="lab-hero__sub">An enterprise private cloud and virtualization blueprint built on Proxmox VE 9.1.4, integrating Proxmox Backup Server, TrueNAS Community Edition shared storage, containerized services managed via Portainer CE, and repeatable OpenTofu + Ansible provisioning.</p>
+      <ul class="lab-hero__tags" aria-label="Technology stack"><li>Proxmox VE</li><li>Proxmox Backup Server</li><li>TrueNAS CE</li><li>Docker</li><li>Portainer CE</li><li>OpenTofu</li><li>Ansible</li><li>Ceph (Hardware-Dependent)</li></ul>
+      <div class="lab-notice">
+        <b>Transparency &amp; Lab Scope:</b> This project is an independent home lab designed for hands-on systems engineering practice and technical demonstration—not a commercial client deployment. Simulated enterprise assumptions, planned failure-injection playbooks, and pending validation metrics are explicitly labeled throughout.
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lab-layout">
+    <aside class="lab-toc" aria-label="Lab sections">
+      <p class="lab-toc__title">Documentation Index</p>
+      <ol>
+        <li><a href="#sec-a"><span>A</span>Project Overview</a></li>
+        <li><a href="#sec-b"><span>B</span>Business Requirements</a></li>
+        <li><a href="#sec-c"><span>C</span>Architecture &amp; Design</a></li>
+        <li><a href="#sec-d"><span>D</span>Technology Stack</a></li>
+        <li><a href="#sec-e"><span>E</span>Implementation Guide</a></li>
+        <li><a href="#sec-f"><span>F</span>Enterprise Scenarios</a></li>
+        <li><a href="#sec-g"><span>G</span>Results &amp; Evidence</a></li>
+        <li><a href="#sec-h"><span>H</span>Skills Demonstrated</a></li>
+        <li><a href="#sec-i"><span>I</span>Technical Case Study</a></li>
+        <li><a href="#sec-j"><span>J</span>Demo Video Script</a></li>
+      </ol>
+    </aside>
+
+    <main id="lab-main" class="lab-main">
+      <!-- A. Project Overview -->
+      <section class="lab-sec" id="sec-a" aria-labelledby="h-a">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section A</span>
+          <h2 id="h-a">Project Overview</h2>
+        </header>
+        <p>Demonstrates data centre virtualization architecture, template lifecycle management, storage tiering, capacity planning, and Infrastructure as Code workflows for Systems Administrator, Virtualization Engineer, and Infrastructure Manager roles.</p>
+        <div class="lab-cards">
+          <div class="lab-card">
+            <h3>Simulated Business Problem</h3>
+            <p>Manual VM provisioning, ad-hoc storage allocations, inconsistent server builds, and untested backups create configuration drift, slow project delivery, and unpredictable recovery times in private data centres.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Project Classification &amp; Status</h3>
+            <p><b>Classification:</b> Independent Home Lab / Technical Demonstration.<br><b>Current Status:</b> Architecture, security boundaries, and phased runbook authored on Proxmox VE 9.1.4 baseline; full guest provisioning, screenshots, and live validation metrics are scheduled for execution.</p>
+          </div>
+          <div class="lab-card">
+            <h3>Core Objectives</h3>
+            <ul class="lab-list"><li>Standardize Proxmox VE virtual networking (VLAN-aware bridges), storage pools, and cloud-init VM templates.</li><li>Integrate dedicated backup storage via Proxmox Backup Server (PBS) with deduplication, verification jobs, and restore testing.</li><li>Deploy TrueNAS Community Edition (ZFS/NFS/iSCSI) to demonstrate shared storage provisioning and snapshot workflows.</li><li>Automate VM cloning and OS configuration using OpenTofu and Ansible, plus Docker/Portainer CE container hosting.</li><li>Document honest capacity planning and single-node vs. multi-node hardware boundaries.</li></ul>
+          </div>
+          <div class="lab-card">
+            <h3>Technical Challenges Addressed</h3>
+            <ul class="lab-list"><li>Managing CPU, RAM, and NVMe/SSD IOPS contention realistically on single-node homelab hardware (4 vCPUs, 8 GB RAM host baseline) while documenting scale-out multi-node designs accurately.</li><li>Ensuring zero unverified claims: high availability (HA), Ceph quorum, and live migration are documented strictly as multi-node architectural patterns and never claimed as tested unless multi-node physical hardware is provisioned.</li><li>Integrating cloud-init templates cleanly with OpenTofu providers so VMs boot with deterministic static IPs and SSH keys.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Business Requirements & Scenario -->
+      <section class="lab-sec" id="sec-b" aria-labelledby="h-b">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section B · Simulated Design Assumptions</span>
+          <h2 id="h-b">Business Requirements &amp; Scenario</h2>
+        </header>
+        <p>Simulated corporate private-cloud assumptions establish clear capacity, storage, and automation design targets while distinguishing single-node lab execution from multi-node enterprise expansion.</p>
+        <dl class="assump-grid">
+        <div class="assump"><dt>Simulated Organization</dt><dd>Crestline Manufacturing IT Data Centre (Fictional)</dd></div>
+        <div class="assump"><dt>Simulated Workload Mix</dt><dd>Core Infrastructure VMs + Containerized Internal Apps</dd></div>
+        <div class="assump"><dt>Verified Lab Baseline</dt><dd>Proxmox VE 9.1.4 (Single Node: 4 vCPU, 8 GB RAM, local-lvm)</dd></div>
+        <div class="assump"><dt>Multi-Node / HA Scope</dt><dd>Ceph &amp; Live Migration Marked Hardware-Dependent (Not Claimed Until Tested)</dd></div>
+        <div class="assump"><dt>Backup Architecture</dt><dd>Proxmox Backup Server Deduplicated Snapshots + Restore Drills</dd></div>
+        <div class="assump"><dt>Provisioning Standard</dt><dd>100% Template-Driven via Cloud-Init, OpenTofu &amp; Ansible</dd></div>
+        </dl>
+        <h3>Target Operational &amp; Security Requirements (Simulated)</h3>
+        <ul class="lab-list"><li>Golden Ubuntu and Debian cloud-init templates rebuildable in under 5 minutes.</li><li>Segmented virtual networks for management, storage traffic, and application workloads.</li><li>Automated nightly VM/CT backups to Proxmox Backup Server with scheduled integrity verification.</li><li>Container host running Docker Engine + Portainer CE for lightweight internal tooling.</li></ul>
+      </section>
+
+      <!-- C. Architecture & Infrastructure Design -->
+      <section class="lab-sec" id="sec-c" aria-labelledby="h-c">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section C</span>
+          <h2 id="h-c">Architecture &amp; Infrastructure Design</h2>
+        </header>
+        <p>Proxmox VE 9.1.4 provides the KVM/LXC compute layer. OpenTofu communicates with the Proxmox API to stamp VMs from cloud-init templates, Ansible configures OS and Docker/Portainer stacks, TrueNAS supplies ZFS-backed shared storage (NFS/iSCSI), and Proxmox Backup Server handles deduplicated backups and bare-VM restoration.</p>
+        <div class="diag-wrap">
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Executive-Level Architecture Diagram</b>
+              <span>High-level business zones &amp; control boundaries</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart LR
+  subgraph IAC["Automation & Control Plane"]
+    TF["OpenTofu (IaC Provisioning)"]
+    ANS["Ansible (OS & App Config)"]
+  end
+  subgraph COMPUTE["Private Cloud Compute (Proxmox VE 9.1.4)"]
+    TPL["Cloud-Init Golden Templates"]
+    VMS["Enterprise VMs & LXC Containers"]
+    DOC["Docker + Portainer CE Host"]
+  end
+  subgraph STORAGE["Storage & Backup Plane"]
+    NAS["TrueNAS CE (ZFS / NFS / iSCSI)"]
+    PBS["Proxmox Backup Server"]
+  end
+  TF -->|"Proxmox API"| TPL
+  TPL --> VMS
+  ANS --> VMS
+  ANS --> DOC
+  VMS <--> NAS
+  VMS -->|"Deduplicated Backups"| PBS</div>
+            </div>
+          </div>
+          <div class="diag-box">
+            <div class="diag-box__top">
+              <b>Detailed Technical Topology &amp; Data Flow</b>
+              <span>Subnets, server roles, auth, monitoring &amp; backup paths</span>
+            </div>
+            <div class="diag-stage">
+              <div class="mermaid">flowchart TD
+  subgraph PVE["Proxmox VE 9.1.4 Host (VLAN-Aware vmbr0 / vmbr1)"]
+    TPL["VM 9000 · Ubuntu Cloud-Init Template"]
+    VM1["VM 110 · Docker + Portainer CE<br/>App VLAN 20"]
+    VM2["VM 111 · App/Utility VM<br/>App VLAN 20"]
+    CT1["LXC Containers · Lightweight Services"]
+  end
+  subgraph STOR["Storage & Backup (Storage VLAN 30)"]
+    NAS["TrueNAS CE · ZFS Pool<br/>NFS Datastore + Snapshots"]
+    PBS["Proxmox Backup Server<br/>Chunk Deduplication + Verify Jobs"]
+  end
+  subgraph AUTO["IaC Workstation"]
+    TF["OpenTofu State + bpg/proxmox Provider"]
+    ANS["Ansible Inventory + Hardening Roles"]
+  end
+  TF -->|"HTTPS API :8006"| TPL
+  TPL -.->|"Clone"| VM1
+  TPL -.->|"Clone"| VM2
+  ANS -->|"SSH Key Auth"| VM1
+  ANS -->|"SSH Key Auth"| VM2
+  VM1 <-->|"NFSv4 Storage Mount"| NAS
+  VM2 <-->|"NFSv4 Storage Mount"| NAS
+  VM1 -->|"TLS :8007 Encrypted Backup"| PBS
+  VM2 -->|"TLS :8007 Encrypted Backup"| PBS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technology Stack -->
+      <section class="lab-sec" id="sec-d" aria-labelledby="h-d">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section D</span>
+          <h2 id="h-d">Technology Stack</h2>
+        </header>
+        <p>Exact versions are recorded only for components already verified on the host hypervisor; all guest packages remain labeled pending discovery during lab execution to avoid fabricated version numbers.</p>
+        <div class="lab-notice"><b>Scope &amp; Licensing Distinction:</b> Honesty Guardrail: The verified local host is a single-node Proxmox VE 9.1.4 server (4 vCPUs, 8 GB RAM). Accordingly, Ceph distributed storage, Proxmox HA Cluster failover, and live VM migration are documented as multi-node expansion architectures and are NOT claimed as implemented or tested until three physical nodes are provisioned.</div>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Technology</th>
+                <th>Version</th>
+                <th>Purpose</th>
+                <th>Deployment Location</th>
+                <th>Licensing</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Proxmox VE</td>
+            <td><span class="ver-real">9.1.4 (Host Verified)</span></td>
+            <td>Enterprise KVM hypervisor &amp; LXC container platform</td>
+            <td>Local Homelab Host</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Proven open-source virtualization with native API, snapshots, and SDN.</td>
+          </tr>
+          <tr>
+            <td>Proxmox Backup Server (PBS)</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Deduplicated incremental VM/CT backups &amp; cryptographic verification</td>
+            <td>Dedicated Backup VM / Secondary Host</td>
+            <td>Open Source (AGPLv3)</td>
+            <td>Native dirty-bitmap incremental backups minimize backup windows and disk consumption.</td>
+          </tr>
+          <tr>
+            <td>TrueNAS Community Edition</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>ZFS-backed shared storage (NFS/iSCSI) &amp; storage snapshots</td>
+            <td>Storage VM / Dedicated NAS</td>
+            <td>Open Source (BSD/GPL)</td>
+            <td>Demonstrates enterprise ZFS copy-on-write integrity, datasets, and NFS exports.</td>
+          </tr>
+          <tr>
+            <td>Ceph (Optional Multi-Node)</td>
+            <td><span class="ver-pending">Hardware-Dependent (Planned)</span></td>
+            <td>Distributed block storage for 3+ node HA clusters</td>
+            <td>Planned Multi-Node Expansion</td>
+            <td>Open Source (LGPL)</td>
+            <td>Included strictly as documented scale-out architecture when 3 physical nodes are available.</td>
+          </tr>
+          <tr>
+            <td>Docker Engine &amp; Portainer CE</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Containerized application runtime and RBAC management UI</td>
+            <td>VM 110 (Ubuntu Server)</td>
+            <td>Open Source / Community Edition</td>
+            <td>Standard lightweight container hosting with clear operational visibility.</td>
+          </tr>
+          <tr>
+            <td>OpenTofu</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Declarative VM provisioning against Proxmox API</td>
+            <td>Automation Control Node</td>
+            <td>Open Source (MPL-2.0)</td>
+            <td>Vendor-neutral open-source Infrastructure as Code replacing manual click-ops.</td>
+          </tr>
+          <tr>
+            <td>Ansible</td>
+            <td><span class="ver-pending">Pending lab install</span></td>
+            <td>Post-provisioning OS hardening, Docker setup &amp; patching</td>
+            <td>Automation Control Node</td>
+            <td>Open Source (GPLv3)</td>
+            <td>Ensures every cloned VM converges to an identical, auditable baseline.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- E. Implementation & Configuration -->
+      <section class="lab-sec" id="sec-e" aria-labelledby="h-e">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section E · Sanitized Reproducible Runbook</span>
+          <h2 id="h-e">Implementation &amp; Configuration</h2>
+        </header>
+        <p><b>Prerequisites:</b> Proxmox VE 9.1.4 host with VLAN-aware bridge, dedicated API token scoped with least-privilege VM roles, Ubuntu Cloud Image, and secondary storage volume for TrueNAS/PBS testing.</p>
+        <div class="phases">
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 1</span>
+            <h3>Cloud-Init Golden Template &amp; Virtual Networking</h3>
+          </div>
+          <p>Build a reusable, minimal Ubuntu Server cloud-init template (VM 9000) with qemu-guest-agent pre-installed and configure VLAN-aware bridges separating management, app, and storage subnets.</p>
+          <ul class="lab-list"><li>Download official Ubuntu Cloud Image and import disk into Proxmox local-lvm storage.</li><li>Attach cloud-init drive, serial console, virtio-scsi controller, and enable qemu-guest-agent.</li><li>Convert VM 9000 into a locked template so all downstream builds clone identically in seconds.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Proxmox Cloud-Init Template Creation (PVE Shell)
+qm create 9000 --name ubuntu-cloud-tpl --memory 2048 --cores 2 --net0 virtio,bridge=vmbr0,tag=20
+qm importdisk 9000 ubuntu-lts-server-cloudimg-amd64.img local-lvm
+qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0
+qm set 9000 --ide2 local-lvm:cloudinit --boot c --bootdisk scsi0 --serial0 socket --vga serial0
+qm set 9000 --agent enabled=1
+qm template 9000</code></pre>
+          <p><b>Validation:</b> Confirm VM 9000 appears as a template in Proxmox UI and test clone boots with injected SSH key and DHCP/static IP.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 2</span>
+            <h3>OpenTofu Provisioning &amp; Ansible Docker/Portainer Stack</h3>
+          </div>
+          <p>Declare private-cloud VMs in OpenTofu using Proxmox API tokens and run Ansible playbooks to configure Docker Engine, Portainer CE, and host firewall rules.</p>
+          <ul class="lab-list"><li>Store Proxmox API endpoint and scoped token strictly in environment variables (TF_VAR_*), never in git.</li><li>Run tofu plan and tofu apply to stamp VM 110 (Docker host) and VM 111 from template 9000.</li><li>Execute Ansible playbook installing Docker Engine, enabling UFW, and launching Portainer CE with persistent volume.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized OpenTofu Resource Excerpt (main.tf)
+resource &quot;proxmox_virtual_environment_vm&quot; &quot;docker_host&quot; {
+  name      = &quot;lab-docker-01&quot;
+  node_name = &quot;Home&quot;
+  clone { vm_id = 9000 }
+  cpu    { cores = 2 }
+  memory { dedicated = 2048 }
+  initialization {
+    ip_config { ipv4 { address = &quot;172.16.20.110/24&quot;, gateway = &quot;172.16.20.1&quot; } }
+    user_account { username = &quot;opsadmin&quot;, keys = [var.ssh_public_key] }
+  }
+}</code></pre>
+          <p><b>Validation:</b> Run tofu plan confirming zero drift and verify Portainer CE web UI loads cleanly on internal management VLAN.</p>
+        </article>
+        <article class="phase">
+          <div class="phase__top">
+            <span class="phase__num">Phase 3</span>
+            <h3>TrueNAS Shared Storage &amp; Proxmox Backup Server Validation</h3>
+          </div>
+          <p>Mount a TrueNAS NFS dataset to Proxmox for shared VM disk storage and configure scheduled Proxmox Backup Server jobs with automatic verification and test restores.</p>
+          <ul class="lab-list"><li>Create ZFS dataset in TrueNAS with compression (lz4) and periodic snapshots; export over NFSv4 restricted to the storage subnet.</li><li>Register PBS datastore in Proxmox with encrypted client-side backup key (stored offline).</li><li>Configure retention policy (keep-daily=7, keep-weekly=4) and run an isolated restore test to a new VM ID.</li></ul>
+          <pre class="code-block"><button class="code-copy" type="button">Copy</button><code># Sanitized Proxmox Backup &amp; Restore Validation
+vzdump 110 --storage pbs-lab --mode snapshot --compress zstd
+proxmox-backup-manager verify-job list
+qmrestore pbs-lab:backup/vm/110/&lt;SNAPSHOT_TIMESTAMP&gt; 199 --storage local-lvm</code></pre>
+          <p><b>Validation:</b> Confirm restored VM 199 boots cleanly without impacting production VM 110 and PBS verify job returns OK.</p>
+        </article>
+        </div>
+        <div class="lab-card">
+          <h3>Troubleshooting &amp; Hardening Notes</h3>
+          <ul class="lab-list"><li>Never enable memory ballooning blindly on database or ZFS VMs; pin fixed RAM allocations for TrueNAS/PBS to avoid OOM kills.</li><li>If OpenTofu clone hangs waiting for an IP, confirm qemu-guest-agent is running inside the cloud-init template.</li><li>On single-node hardware, schedule heavy backup/verify jobs outside interactive lab windows to prevent disk I/O starvation.</li></ul>
+        </div>
+      </section>
+
+      <!-- F. Advanced Enterprise Scenarios -->
+      <section class="lab-sec" id="sec-f" aria-labelledby="h-f">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section F · Failure Injection &amp; Operational Playbooks (Pending Lab Execution)</span>
+          <h2 id="h-f">Five Advanced Enterprise Scenarios</h2>
+        </header>
+        <p>Each scenario models a realistic production incident, structured root-cause investigation, remediation procedure, and validation criteria designed for execution inside the isolated lab.</p>
+        <div class="scenarios">
+        <details class="scenario" open>
+          <summary>
+            <span><span class="scenario__id">SCENARIO 01</span>Accidental VM Deletion &amp; PBS Bare-Metal Restore</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>An administrator mistakenly removes the Docker application VM (VM 110) during cleanup.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>All containerized internal services hosted on VM 110 go offline immediately.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Confirm VM deletion in Proxmox Task History and locate the most recent verified PBS snapshot.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Execute qmrestore from PBS back to VM 110 on local-lvm, verify MAC/IP binding, and boot the restored guest.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm Docker daemon and Portainer CE containers return healthy and record actual restore duration.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Cryptographically verified PBS backups convert catastrophic operator errors into routine, timed recovery tasks.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 02</span>TrueNAS NFS Datastore Disconnection &amp; Storage Recovery</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A simulated network misconfiguration drops the storage VLAN between Proxmox and TrueNAS.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>VMs backed by NFS storage stall with I/O errors and Proxmox marks the datastore inactive.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Check Proxmox syslog (pvestatd), run showmount -e &lt;TRUENAS_IP&gt;, and inspect VLAN bridge settings.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Restore storage VLAN connectivity, verify NFS mount recovery (pvesm status), and run filesystem integrity checks on affected guests.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm pvesm status shows active NFS mount and guest disk writes complete cleanly without read-only remounts.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Separating storage traffic onto a dedicated network path simplifies root-cause isolation during I/O stalls.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 03</span>Host Memory Oversubscription &amp; Capacity Rebalancing</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>Spinning up multiple test VMs pushes single-node RAM usage past 90%, triggering Linux swap thrashing.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Guest SSH latency spikes and Proxmox web UI slows noticeably.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect Proxmox node RRD graphs, free -h, and per-VM memory allocation vs. actual guest working set.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Right-size over-allocated VMs via OpenTofu variables, migrate lightweight services from full VMs to LXC containers, and enforce documented RAM reserve buffer (15–20% for host/ZFS).</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm host memory stays below 80% under peak lab workload and swap usage returns to zero.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Documented capacity sheets prevent oversubscription from degrading hypervisor stability.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 04</span>Configuration Drift Detected by OpenTofu Plan</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>A team member manually edits VM CPU/network settings through the Proxmox GUI instead of IaC.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Live infrastructure diverges from version-controlled OpenTofu definitions.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Execute tofu plan to generate a line-by-line diff of manual GUI changes versus declarative state.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Review diff with change owner; either codify approved changes in main.tf or run tofu apply to revert unauthorized drift.</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm subsequent tofu plan returns &quot;No changes. Infrastructure matches configuration.&quot;</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Scheduled drift checks keep Infrastructure as Code authoritative rather than stale documentation.</dd></div>
+          </dl>
+        </details>
+        <details class="scenario">
+          <summary>
+            <span><span class="scenario__id">SCENARIO 05</span>Corrupted Container Stack Rollback via Portainer &amp; Snapshots</span>
+            <span class="scenario__chev" aria-hidden="true">+</span>
+          </summary>
+          <dl class="scenario__body">
+            <div class="scenario__step"><dt>1. Business Situation</dt><dd>An image tag upgrade breaks a containerized web utility running on VM 110.</dd></div>
+            <div class="scenario__step"><dt>2. Technical Problem</dt><dd>Service returns HTTP 502 errors after container redeployment.</dd></div>
+            <div class="scenario__step"><dt>3. Investigation Process</dt><dd>Inspect container stdout logs in Portainer CE and docker compose diff to identify breaking environment variable/schema change.</dd></div>
+            <div class="scenario__step"><dt>4. Resolution</dt><dd>Pin previous known-good immutable image digest in compose stack and redeploy (or roll back pre-change Proxmox VM snapshot if persistent data mutated).</dd></div>
+            <div class="scenario__step"><dt>5. Validation</dt><dd>Confirm service returns HTTP 200 and container healthcheck transitions to healthy.</dd></div>
+            <div class="scenario__step"><dt>6. Lessons Learned</dt><dd>Always pin immutable image versions instead of :latest and snapshot before stateful upgrades.</dd></div>
+          </dl>
+        </details>
+        </div>
+      </section>
+
+      <!-- G. Results & Evidence -->
+      <section class="lab-sec" id="sec-g" aria-labelledby="h-g">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section G · Honest Validation Ledger</span>
+          <h2 id="h-g">Results &amp; Evidence</h2>
+        </header>
+        <p>Proxmox VE 9.1.4 is verified on the local host; TrueNAS, PBS, OpenTofu, and Portainer deployment captures are queued for lab execution. Multi-node HA and Ceph remain explicitly un-claimed pending multi-node hardware.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Planned Evidence Artifact</th>
+                <th>Capture &amp; Verification Method</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>Proxmox VE 9.1.4 Node &amp; Storage Baseline</td>
+            <td>Verified live hypervisor node (&quot;Home&quot;)</td>
+            <td><span class="ver-real">Host Verified (PVE 9.1.4)</span></td>
+          </tr>
+          <tr>
+            <td>Cloud-Init Template &amp; OpenTofu Apply Output</td>
+            <td>Sanitized CLI plan/apply log &amp; VM clone timer</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>TrueNAS ZFS Pool &amp; Proxmox NFS Mount Proof</td>
+            <td>pvesm status output &amp; TrueNAS dataset screenshot</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>PBS Verification Job &amp; Timed VM Restore Log</td>
+            <td>PBS verification report + qmrestore output</td>
+            <td><span class="ver-pending">Planned · Pending Lab Execution</span></td>
+          </tr>
+          <tr>
+            <td>Capacity Planning Worksheet</td>
+            <td>Documented vCPU/RAM/storage allocation table</td>
+            <td><span class="ver-pending">Documented · Pending Live Load Test</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- H. Skills Demonstrated -->
+      <section class="lab-sec" id="sec-h" aria-labelledby="h-h">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section H</span>
+          <h2 id="h-h">Skills Demonstrated</h2>
+        </header>
+        <ul class="skill-chips"><li>Proxmox VE Virtualization</li><li>Private Cloud Architecture</li><li>Proxmox Backup Server</li><li>TrueNAS &amp; ZFS Storage Administration</li><li>OpenTofu Infrastructure as Code</li><li>Ansible Automation</li><li>Docker &amp; Portainer CE</li><li>Cloud-Init Template Engineering</li><li>Capacity Planning &amp; Resource Optimization</li><li>Disaster Recovery Testing</li></ul>
+      </section>
+
+      <!-- I. Professional Case Study -->
+      <section class="lab-sec" id="sec-i" aria-labelledby="h-i">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section I</span>
+          <h2 id="h-i">Professional Technical Case Study</h2>
+        </header>
+        <div class="cs-grid">
+        <div class="cs-box"><h3>Challenge</h3><p>Establishing disciplined private-cloud provisioning, storage separation, and verified backup operations using open-source enterprise tools without overstating single-node hardware capabilities.</p></div>
+        <div class="cs-box"><h3>Objectives</h3><p>Automate VM lifecycle with OpenTofu/cloud-init, integrate TrueNAS shared storage and PBS deduplicated backups, host containerized apps via Docker/Portainer, and document realistic capacity bounds.</p></div>
+        <div class="cs-box"><h3>Architecture</h3><p>Proxmox VE 9.1.4 compute host linked to TrueNAS NFS storage, PBS backup target, and an OpenTofu/Ansible control plane over VLAN-segmented bridges.</p></div>
+        <div class="cs-box"><h3>Implementation</h3><p>Three-phase runbook covering golden cloud-init templates, declarative OpenTofu + Ansible automation, and storage/backup restore verification.</p></div>
+        <div class="cs-box"><h3>Technical Challenges</h3><p>Balancing RAM allocations on an 8 GB host baseline, avoiding memory ballooning pitfalls on ZFS/backup guests, and keeping multi-node HA claims strictly honest.</p></div>
+        <div class="cs-box"><h3>Troubleshooting</h3><p>Documented recovery playbooks for VM deletion, NFS storage drops, RAM contention, IaC configuration drift, and container stack regressions.</p></div>
+        <div class="cs-box"><h3>Results</h3><p>Verified Proxmox VE 9.1.4 baseline is operational; full private-cloud IaC build, PBS restore timings, and Portainer dashboards are scheduled for lab execution.</p></div>
+        <div class="cs-box"><h3>Lessons Learned</h3><p>Pairing cloud-init templates with OpenTofu eliminates manual drift and turns VM rebuilds into fast, repeatable operations.</p></div>
+        <div class="cs-box"><h3>Future Improvements</h3><p>Expand to a 3-node Proxmox cluster with dedicated 10GbE Ceph replication network to benchmark genuine HA failover and live migration.</p></div>
+        </div>
+      </section>
+
+      <!-- J. Demonstration Video -->
+      <section class="lab-sec" id="sec-j" aria-labelledby="h-j">
+        <header class="lab-sec__head">
+          <span class="lab-sec__k">Section J · Proposed 3–5 Minute Walkthrough</span>
+          <h2 id="h-j">Demonstration Video Script</h2>
+        </header>
+        <p>A 4-minute private cloud engineering walkthrough showing IaC VM provisioning, TrueNAS/PBS integration, and a live VM restoration.</p>
+        <div class="tbl-wrap">
+          <table class="lab-tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Scene</th>
+                <th>On-Screen Demonstration</th>
+                <th>Suggested Narration</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><span class="ver-pending">0:00 – 0:45</span></td>
+            <td>Private Cloud Blueprint &amp; Hardware Honesty</td>
+            <td>Show Proxmox VE 9.1.4 summary and architecture diagram.</td>
+            <td>Introduce the single-node private cloud lab, capacity constraints, and how it scales cleanly to multi-node HA.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">0:45 – 1:45</span></td>
+            <td>OpenTofu + Cloud-Init Provisioning</td>
+            <td>Run tofu apply and show VM cloning live in Proxmox UI.</td>
+            <td>Demonstrate declarative provisioning from golden cloud-init templates with zero manual wizard clicks.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">1:45 – 2:35</span></td>
+            <td>TrueNAS Storage &amp; Portainer CE</td>
+            <td>Show NFS mount in pvesm status and running stacks in Portainer.</td>
+            <td>Walk through ZFS-backed shared storage and containerized workload management.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">2:35 – 3:35</span></td>
+            <td>PBS Backup &amp; Restore Drill</td>
+            <td>Trigger PBS backup verification and restore to a test VM ID.</td>
+            <td>Demonstrate deduplicated incremental backups and verify clean boot of a restored VM.</td>
+          </tr>
+          <tr>
+            <td><span class="ver-pending">3:35 – 4:10</span></td>
+            <td>Capacity &amp; Operations Summary</td>
+            <td>Display resource allocation sheet and Ansible convergence.</td>
+            <td>Summarize how IaC, backup verification, and capacity planning reduce operational risk.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="wrap lab-pager" aria-label="Adjacent lab projects">
+    <a href="project-02.html"><span class="lab-pager__dir">← Previous Lab (02)</span><span class="lab-pager__t">Enterprise Active Directory Security &amp; Threat Detection Environment</span></a>
+    <a class="lab-pager__next" href="project-04.html"><span class="lab-pager__dir">Next Lab (04) →</span><span class="lab-pager__t">Enterprise Backup, Disaster Recovery &amp; Business Continuity</span></a>
+  </nav>
+
+  <footer class="foot wrap">
+    <div>
+      <p class="foot__brand"><span class="chroma" aria-hidden="true"></span>Yasir Hamadelnil</p>
+      <p>Enterprise IT Labs &amp; Technical Projects · Independent Home Lab Documentation</p>
+    </div>
+    <p>© 2026 Yasir Hamadelnil</p>
+  </footer>
+</body>
+</html>
