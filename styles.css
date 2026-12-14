@@ -592,10 +592,3 @@ dialog.is-in::backdrop { background: rgba(3, 5, 10, .6); backdrop-filter: blur(6
   .hud__cell::before { right: 10px; }
 }
 
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .js .intro { display: none; }
-  .ticker__track { animation: none; }
-  .hero__title .w > span { background: none; color: var(--paper); }
-}

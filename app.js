@@ -5,18 +5,17 @@
   root.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const G = window.gsap, ST = window.ScrollTrigger;
   if (G && ST) G.registerPlugin(ST);
 
   /* Contact details are assembled at runtime to keep them away from simple scrapers. */
   const EMAIL = atob('eWFzaXIuaGFtYWRlbG5pbEBnbWFpbC5jb20=');
-  const INTRO = calm ? 0 : 1.75; // seconds until the intro curtain lifts (matches styles.css)
+  const INTRO = 1.75; // seconds until the intro curtain lifts (matches styles.css)
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
-  if (window.Lenis && !calm) {
+  if (window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
     if (G) {
       if (ST) lenis.on('scroll', ST.update);
@@ -30,7 +29,7 @@
   const scrollToEl = (el, offset = -84) => {
     if (!el) return;
     if (lenis) lenis.scrollTo(el, { offset, duration: 1.4 });
-    else el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    else el.scrollIntoView({ behavior: 'smooth' });
   };
   $$('a[href^="#"]:not([data-case])').forEach((a) => {
     if (a.closest('#menu')) return;
@@ -125,12 +124,12 @@ void main(){
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), m: gl.getUniformLocation(pr, 'm'), mob: gl.getUniformLocation(pr, 'mob') };
     const mouse = { x: .72, y: .5, tx: .72, ty: .5 };
-    let scale = 1, visible = true, raf = 0, last = 0, slow = 0;
+    let visible = true, raf = 0;
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.round(w * dpr * scale));
-      canvas.height = Math.max(1, Math.round(h * dpr * scale));
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(U.r, canvas.width, canvas.height);
       gl.uniform1f(U.mob, w < 960 ? 1 : 0);
@@ -142,16 +141,9 @@ void main(){
       gl.uniform1f(U.t, now / 1000);
       gl.uniform2f(U.m, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      // Adaptive resolution: drop render scale on slow machines.
-      if (last) {
-        const dt = now - last;
-        slow = dt > 24 ? slow + 1 : Math.max(0, slow - 1);
-        if (slow > 20 && scale > .5) { scale -= .15; slow = 0; resize(); }
-      }
-      last = now;
-      if (visible && !calm && !document.hidden) raf = requestAnimationFrame(frame);
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
-    const play = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+    const play = () => { if (!raf) raf = requestAnimationFrame(frame); };
     resize();
     addEventListener('resize', resize);
     addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth; mouse.ty = 1 - e.clientY / innerHeight; }, { passive: true });
@@ -189,7 +181,7 @@ void main(){
   title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
   words.forEach((w, i) => w.style.setProperty('--d', (INTRO + .55 + i * .07).toFixed(2)));
   title.classList.add('is-lit');
-  if (G && !calm) {
+  if (G) {
     G.from(words, { yPercent: 115, rotate: 4, duration: 1.15, ease: 'expo.out', stagger: .055, delay: INTRO - .1 });
     G.from(['.status', '.hero__lede', '.hero__cta > *'], { y: 26, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: INTRO + .25 });
     G.from('.lens', { scale: .86, opacity: 0, duration: 1.6, ease: 'expo.out', delay: INTRO + .1 });
@@ -200,10 +192,10 @@ void main(){
   /* ---------- Section headings rise as they enter ---------- */
   $$('[data-reveal]').forEach((h) => {
     const ws = split(h);
-    if (!G || !ST || calm) return;
+    if (!G || !ST) return;
     G.from(ws, { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: .045, scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
   });
-  if (G && ST && !calm) {
+  if (G && ST) {
     $$('.head > p, .disc__head > p, .contact__sub, .contact__row').forEach((el) => {
       G.from(el, { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
@@ -220,12 +212,12 @@ void main(){
   const read = $('.hud__read');
   cells.forEach((c) => c.addEventListener('click', () => {
     cells.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-    if (G && !calm) {
+    if (G) {
       G.fromTo(read, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'expo.out' });
     }
     read.textContent = c.dataset.read;
   }));
-  if (!calm) {
+  {
     const vals = $$('.hud__val');
     const fmt = (e, v) => `${e.dataset.prefix || ''}${v.toFixed(+e.dataset.dec || 0)}${e.dataset.suffix || ''}`;
     vals.forEach((e) => { e.textContent = fmt(e, 0); });
@@ -244,7 +236,7 @@ void main(){
   const disc = $('.disc'), track = $('.disc__track'), rail = $('.disc__rail');
   const setRail = (p) => rail.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(4));
   track.addEventListener('scroll', () => setRail(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)), { passive: true });
-  if (G && ST && !calm) {
+  if (G && ST) {
     const mm = G.matchMedia();
     mm.add('(min-width: 900px)', () => {
       disc.classList.add('is-pinned');
@@ -416,14 +408,14 @@ void main(){
       if (on) {
         if (focus) t.focus();
         const l = t.offsetLeft - 8, rr = l + t.offsetWidth + 16;
-        if (l < tablist.scrollLeft || rr > tablist.scrollLeft + tablist.clientWidth) tablist.scrollTo({ left: l, behavior: calm ? 'auto' : 'smooth' });
+        if (l < tablist.scrollLeft || rr > tablist.scrollLeft + tablist.clientWidth) tablist.scrollTo({ left: l, behavior: 'smooth' });
       }
     });
     panels.forEach((p) => {
       const on = p.id === id;
       p.hidden = !on;
       p.classList.remove('is-in');
-      if (on && casesSeen && !calm) { void p.offsetWidth; p.classList.add('is-in'); }
+      if (on && casesSeen) { void p.offsetWidth; p.classList.add('is-in'); }
     });
     moveInk();
   };
@@ -447,7 +439,7 @@ void main(){
     if (!en.isIntersecting) return;
     casesSeen = true;
     const cur = panels.find((p) => !p.hidden);
-    if (cur && !calm) cur.classList.add('is-in');
+    if (cur) cur.classList.add('is-in');
     ob.disconnect();
   }, { threshold: .2 }).observe($('.cases'));
 
@@ -485,7 +477,7 @@ void main(){
     if (y !== curYear) {
       curYear = y;
       yearEl.classList.add('is-swap');
-      setTimeout(() => { yearEl.textContent = y; yearEl.classList.remove('is-swap'); }, calm ? 0 : 180);
+      setTimeout(() => { yearEl.textContent = y; yearEl.classList.remove('is-swap'); }, 180);
     }
   };
 
@@ -550,7 +542,7 @@ void main(){
   showQ(0);
 
   /* ---------- Cursor, magnetic buttons, lens tilt ---------- */
-  if (fine && !calm) {
+  if (fine) {
     root.classList.add('has-cursor');
     const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
     const p = { x: innerWidth / 2, y: innerHeight / 2 }, rp = { ...p };
@@ -592,7 +584,7 @@ void main(){
   const closeD = (d, then) => {
     if (toastEl.parentElement === d) document.body.append(toastEl);
     d.classList.remove('is-in');
-    setTimeout(() => { d.close(); if (lenis) lenis.start(); if (then) then(); }, calm ? 0 : 420);
+    setTimeout(() => { d.close(); if (lenis) lenis.start(); if (then) then(); }, 420);
   };
   const drawer = $('#drawer'), menu = $('#menu');
   $$('[data-open-drawer]').forEach((b) => b.addEventListener('click', () => openD(drawer)));
