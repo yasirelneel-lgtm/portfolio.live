@@ -541,23 +541,8 @@ void main(){
   dots.forEach((d, i) => d.addEventListener('click', () => showQ(i)));
   showQ(0);
 
-  /* ---------- Cursor, magnetic buttons, lens tilt ---------- */
+  /* ---------- Magnetic buttons, lens tilt ---------- */
   if (fine) {
-    root.classList.add('has-cursor');
-    const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
-    const p = { x: innerWidth / 2, y: innerHeight / 2 }, rp = { ...p };
-    addEventListener('pointermove', (e) => { p.x = e.clientX; p.y = e.clientY; }, { passive: true });
-    addEventListener('pointerdown', () => cur.classList.add('is-down'));
-    addEventListener('pointerup', () => cur.classList.remove('is-down'));
-    document.addEventListener('pointerover', (e) => cur.classList.toggle('is-hover', !!e.target.closest('a, button, label, [role="tab"]')));
-    const loop = () => {
-      rp.x += (p.x - rp.x) * .18; rp.y += (p.y - rp.y) * .18;
-      dot.style.transform = `translate(${p.x}px, ${p.y}px)`;
-      ring.style.transform = `translate(${rp.x}px, ${rp.y}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-
     $$('.magnet').forEach((m) => {
       m.addEventListener('pointermove', (e) => {
         const r = m.getBoundingClientRect();
