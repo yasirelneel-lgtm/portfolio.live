@@ -231,8 +231,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .panel:hover::before { opacity: 1; }
 .panel:hover::after { transform: none; }
 .panel:active { transform: scale(.985); }
-.panel__art { height: 150px; margin: 4px 0 10px; display: grid; place-items: center start; }
-.art { width: 100%; max-width: 280px; height: 100%; overflow: visible; fill: none; stroke: var(--c); stroke-width: 1.4; }
+.panel__art { flex: none; height: 150px; margin: 4px 0 14px; display: flex; align-items: center; justify-content: flex-start; }
+.art { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 240 / 140; overflow: visible; fill: none; stroke: var(--c); stroke-width: 1.4; }
 .art rect, .art circle, .art ellipse { fill: color-mix(in srgb, var(--c) 8%, transparent); }
 .art--wbs rect { transform-box: fill-box; transform-origin: left; animation: grow 4s var(--ease-io) infinite alternate; }
 .art--wbs rect:nth-child(2) { animation-delay: .3s; } .art--wbs rect:nth-child(3) { animation-delay: .6s; } .art--wbs rect:nth-child(4) { animation-delay: .9s; } .art--wbs rect:nth-child(5) { animation-delay: 1.2s; }
